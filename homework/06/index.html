@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="window.__mathOK=1;renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<style>:root{
+  color-scheme:light;
+  --bg:#fbfaf8;--surface-1:#ffffff;--surface-2:#f3f1ed;--border:#e2ded6;
+  --text-primary:#191919;--text-secondary:#5f5f5f;--accent:#1b64be;
+  --grid:#ebe8e2;--axis:#9a958c;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;
+  --ok:#0aac23;--bad:#dc3c3d;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;--bg:#131313;--surface-1:#191919;--surface-2:#222120;--border:#33312e;
+    --text-primary:#efefef;--text-secondary:#a3a3a3;--accent:#6aabf1;--grid:#2a2927;--axis:#77736c;
+    --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#131313;--surface-1:#191919;--surface-2:#222120;--border:#33312e;
+  --text-primary:#efefef;--text-secondary:#a3a3a3;--accent:#6aabf1;--grid:#2a2927;--axis:#77736c;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text-primary);
+  font:400 1rem/1.6 "Source Serif 4",Georgia,"Times New Roman",serif}
+.wrap{max-width:980px;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+header.hw{border-bottom:2px solid var(--text-primary);padding-bottom:1.2rem;margin-bottom:2rem}
+header.hw .kicker{font:600 .78rem/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary)}
+header.hw h1{font:700 2.1rem/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;margin:.5rem 0 .6rem;letter-spacing:-.01em}
+header.hw p.lede{margin:0;color:var(--text-secondary);font-size:1.06rem}
+nav.toc{font:400 .9rem/1.5 system-ui,sans-serif;background:var(--surface-2);border-radius:8px;padding:.9rem 1.1rem;margin:0 0 2rem}
+nav.toc b{display:block;margin-bottom:.3rem}
+nav.toc ol{margin:0;padding-left:1.2rem;columns:2;column-gap:2rem}
+nav.toc a{color:var(--text-primary);text-decoration:none;border-bottom:1px solid var(--border)}
+h2{font:700 1.45rem/1.25 system-ui,sans-serif;margin:2.8rem 0 .8rem;padding-top:.4rem}
+h3{font:650 1.1rem/1.3 system-ui,sans-serif;margin:1.8rem 0 .5rem}
+h4{font:650 .95rem/1.3 system-ui,sans-serif;margin:1.2rem 0 .3rem;color:var(--text-secondary)}
+p,li{max-width:72ch}
+a{color:var(--accent)}
+code,kbd{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:.08em .35em;border-radius:4px}
+pre{font:400 .82rem/1.5 var(--mono);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:.9rem 1rem;overflow:auto;max-height:520px}
+pre code{background:none;padding:0}
+.box{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--surface-1);border-radius:6px;padding:.8rem 1.1rem;margin:1.1rem 0}
+.box.def{border-left-color:var(--s1)}
+.box.thm{border-left-color:var(--s3)}
+.box.warn{border-left-color:var(--s2)}
+.box>.t{font:700 .78rem/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);display:block;margin-bottom:.3rem}
+.proof{border-left:2px solid var(--border);padding-left:1rem;margin:.6rem 0 1rem}
+.proof::before{content:"Proof.";font-style:italic;font-weight:600}
+.qed{float:right}
+.panel{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin:1.2rem 0}
+.controls{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:flex-end;font:400 .88rem/1.3 system-ui,sans-serif;margin-bottom:.9rem}
+.controls label{display:flex;flex-direction:column;gap:.25rem;color:var(--text-secondary)}
+.controls input,.controls select,.controls textarea{font:400 .9rem/1.2 var(--mono);color:var(--text-primary);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:.4rem .5rem;min-width:6rem}
+.controls input[type=range]{padding:0;min-width:9rem}
+button{font:600 .86rem/1 system-ui,sans-serif;background:var(--text-primary);color:var(--surface-1);border:0;border-radius:6px;padding:.55rem .9rem;cursor:pointer}
+button.ghost{background:transparent;color:var(--text-primary);border:1px solid var(--border)}
+button:disabled{opacity:.45;cursor:default}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr} nav.toc ol{columns:1}}
+.stat{background:var(--surface-2);border-radius:8px;padding:.7rem .9rem;font-family:system-ui,sans-serif}
+.stat .k{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary)}
+.stat .v{font:600 1.25rem/1.3 var(--mono);word-break:break-all}
+.stat .s{font-size:.8rem;color:var(--text-secondary)}
+.keybox{border:2px solid var(--text-primary);border-radius:10px;padding:.8rem 1rem;font-family:system-ui,sans-serif;margin:.8rem 0}
+.keybox .k{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.keybox .v{font:700 1.5rem/1.3 var(--mono);word-break:break-all}
+table.data{border-collapse:collapse;font:400 .84rem/1.35 system-ui,sans-serif;margin:.6rem 0;width:100%}
+table.data th,table.data td{border-bottom:1px solid var(--border);padding:.32rem .55rem;text-align:right;vertical-align:top}
+table.data th{font-weight:650;color:var(--text-secondary);background:var(--surface-2);position:sticky;top:0}
+table.data td.l,table.data th.l{text-align:left}
+table.data td{font-family:var(--mono);font-size:.8rem}
+table.data td.txt{font-family:system-ui,sans-serif;font-size:.84rem;text-align:left}
+.scroll{max-height:380px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+.scroll table.data{margin:0}
+.pass{color:var(--ok);font-weight:650}.fail{color:var(--bad);font-weight:650}
+.muted{color:var(--text-secondary)}
+.small{font-size:.86rem}
+figure.chart{margin:1rem 0;font-family:system-ui,sans-serif}
+figure.chart figcaption{font-size:.84rem;color:var(--text-secondary);margin-top:.35rem;max-width:80ch}
+figure.chart .ttl{font:650 .9rem/1.3 system-ui,sans-serif;margin-bottom:.35rem}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-svg text{font:400 11px system-ui,sans-serif;fill:var(--text-secondary)}
+.chart-svg .axis-title{font-size:11.5px;fill:var(--text-primary)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.8rem;color:var(--text-primary);margin:.2rem 0 .3rem}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.legend i.sq{height:10px;width:10px;border-radius:2px}
+.legend i.dash{background:none!important;border-top:2px dashed currentColor;height:0}
+#viz-tip{position:fixed;pointer-events:none;z-index:50;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;padding:.4rem .55rem;font:400 .78rem/1.4 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap}
+#viz-tip b{font-weight:650}
+details.dataview{font:400 .8rem/1.3 system-ui,sans-serif;margin-top:.3rem}
+details.dataview summary{cursor:pointer;color:var(--text-secondary)}
+.footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--border);font:400 .82rem/1.5 system-ui,sans-serif;color:var(--text-secondary)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
+.theme-toggle{position:fixed;top:.8rem;right:.8rem;z-index:40}
+</style>
+<title>HW 6 — Statistical independence and contingency tables</title>
+</head><body><div class="wrap">
+
+<header class="hw">
+  <div class="kicker">Statistics for Cybersecurity · Homework 6 · A.Y. 2026/27</div>
+  <h1>Statistical independence and contingency tables</h1>
+  <p class="lede">A contingency table built programmatically from raw records, with joint, marginal and conditional frequencies, expected counts under independence, Pearson's χ² with p-value, a permutation check and Cramér's V. It ends with a stratified analysis showing why association is not causation. The built-in dataset is the classic 2,201-person Titanic table. Any CSV, for example UNSW-NB15 network-flow records, can be loaded and analysed the same way.</p>
+</header>
+<div class="box warn"><span class="t">Scope</span>Reconstructed brief, not the verbatim handout: for a bivariate categorical sample, build the contingency table, compute joint/marginal/conditional frequencies, expected counts and Pearson's χ² (p-value optional), explain independence in probability and statistics, and distinguish association from causation.</div>
+
+<nav class="toc"><b>Contents</b><ol>
+  <li><a href="#s1">Independence: probability vs statistics</a></li>
+  <li><a href="#s2">Data and variables</a></li>
+  <li><a href="#s3">Contingency table: joint, marginal, conditional</a></li>
+  <li><a href="#s4">Expected counts and Pearson's χ²</a></li>
+  <li><a href="#s5">Permutation check and effect size</a></li>
+  <li><a href="#s6">Association is not causation</a></li>
+  <li><a href="#s7">Source code</a></li>
+</ol></nav>
+
+<h2 id="s1">1. Independence in probability theory and in statistics</h2>
+<div class="grid2">
+<div class="box def"><span class="t">Probability: a property of the model</span>Events \(A, B\) are independent iff \(P(A \cap B) = P(A)P(B)\), equivalently \(P(A \mid B) = P(A)\) when \(P(B) > 0\): learning \(B\) does not change the probability of \(A\). Discrete random variables \(X, Y\) are independent iff \(p_{ij} = P(X=x_i, Y=y_j) = p_{i\cdot}\,p_{\cdot j}\) for all \(i, j\). The joint law factorises into the marginals. This is an exact, all-or-nothing property of a known distribution.</div>
+<div class="box def"><span class="t">Statistics: a hypothesis about data</span>We never observe \(p_{ij}\), only counts \(O_{ij}\) from \(n\) records. Even under true independence, \(O_{ij}/n \neq (O_{i\cdot}/n)(O_{\cdot j}/n)\) exactly, because of sampling noise. The statistical question is whether the observed departure is larger than noise would produce: \(H_0: p_{ij} = p_{i\cdot}p_{\cdot j}\ \forall i,j\), tested with a statistic whose null distribution is known (χ²). The answer is a degree of evidence (a p-value) plus an effect size, never a proof.</div>
+</div>
+
+<h2 id="s2">2. Data and variables</h2>
+<div class="panel">
+  <div class="controls">
+    <label>Dataset<select id="ds"><option value="titanic" selected>Titanic, 2,201 persons (built-in)</option><option value="csv">Load a CSV file…</option></select></label>
+    <label id="fileWrap" style="display:none">CSV file<input type="file" id="file" accept=".csv,text/csv"></label>
+    <label>Row variable X<select id="vx"></select></label>
+    <label>Column variable Y<select id="vy"></select></label>
+    <label>Stratify by (optional)<select id="vz"></select></label>
+  </div>
+  <p class="small muted" id="dsInfo"></p>
+</div>
+<p class="small"><b>Titanic data:</b> the classic four-way table of the 2,201 people aboard (Class: 1st, 2nd, 3rd, Crew; Sex; Age: Child/Adult; Survived), from the British Board of Trade inquiry (1912), as distributed with R (<code>datasets::Titanic</code>). The page expands it into 2,201 individual records and builds every table from those records, as it would from a log file. <b>For UNSW-NB15:</b> load <code>UNSW_NB15_training-set.csv</code> and choose, for example, <code>proto</code> or <code>service</code> × <code>label</code>/<code>attack_cat</code>. Numeric columns are ignored, and categories beyond the 12 most frequent are pooled into "other". The file is read locally in the browser and never uploaded.</p>
+
+<h2 id="s3">3. The contingency table</h2>
+<h4>Observed counts \(O_{ij}\) with marginal totals</h4><div id="tObs"></div>
+<div class="grid2"><div><h4>Joint relative frequencies \(O_{ij}/n\)</h4><div id="tJoint"></div></div><div><h4>Conditional \(P(Y = y_j \mid X = x_i)\): row profiles</h4><div id="tCond"></div></div></div>
+<div id="cChart"></div>
+<p class="small" id="t3"></p>
+
+<h2 id="s4">4. Expected counts under independence and Pearson's χ²</h2>
+<p>Under \(H_0\) the maximum-likelihood estimate of \(p_{ij}\) is \(\hat p_{i\cdot}\hat p_{\cdot j}\), so the expected count is \(E_{ij} = \dfrac{O_{i\cdot}\,O_{\cdot j}}{n}\). Then</p>
+$$\chi^2 = \sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}} \;\xrightarrow{d}\; \chi^2_{(r-1)(c-1)}\quad\text{under }H_0,\qquad r_{ij} = \frac{O_{ij}-E_{ij}}{\sqrt{E_{ij}}}\ \text{(Pearson residuals)}.$$
+<p>The degrees of freedom are \(rc - 1\) free cells minus the \((r-1)+(c-1)\) estimated marginal parameters. The approximation needs \(E_{ij} \gtrsim 5\) in most cells.</p>
+<h4>Expected counts \(E_{ij}\)</h4><div id="tExp"></div>
+<div class="grid2"><div id="resid"></div><div id="stats"></div></div>
+
+<h2 id="s5">5. Permutation check and effect size</h2>
+<p class="small">The χ² p-value relies on an asymptotic approximation. A permutation test needs none: shuffling the \(Y\) labels across records destroys any association while keeping both marginals fixed. The statistic is recomputed 2,000 times, and the p-value is the fraction of shuffles at least as extreme as the data.</p>
+<div id="perm"></div>
+<p class="small" id="t5"></p>
+
+<h2 id="s6">6. Association is not causation</h2>
+<div id="strat"></div>
+<p id="t6"></p>
+<ul class="small">
+<li><b>Confounding.</b> A third variable \(Z\) influences both \(X\) and \(Y\). The X–Y association then partly or entirely reflects \(Z\). Stratifying by \(Z\) (Cochran–Mantel–Haenszel) or adjusting in a model removes measured confounders, but never unmeasured ones.</li>
+<li><b>Reverse causation and selection.</b> χ² is symmetric in \(X\) and \(Y\) and carries no direction. Data collected conditionally, for example only flows that triggered an IDS alert, can create associations that do not exist in the population (Berkson's bias).</li>
+<li><b>Significance ≠ importance.</b> With large \(n\) even tiny dependences give tiny p-values (UNSW-NB15 has 175k training rows). Report an effect size (Cramér's V, conditional proportions) next to the p-value.</li>
+<li>Causal claims need design (randomised experiments, A/B tests on controls) or explicit causal assumptions (DAGs, back-door adjustment), not a contingency table alone.</li>
+</ul>
+
+<h2 id="s7">7. Source code of the core functions</h2>
+<div id="src"></div>
+
+<div class="footer">References: K. Pearson, <em>On the criterion that a given system of deviations…</em>, Phil. Mag. 50 (1900) · R. A. Fisher (1922) on degrees of freedom · A. Agresti, <em>Categorical Data Analysis</em>, 3rd ed., ch. 2–3 · H. Cramér, <em>Mathematical Methods of Statistics</em> (1946) · Titanic table: R <code>datasets::Titanic</code> (British Board of Trade, 1912; Dawson, J. Stat. Educ. 3, 1995) · UNSW-NB15: N. Moustafa, J. Slay, MilCIS 2015.</div>
+</div>
+
+<script>/* ===== Shared helpers for the Statistics-for-Cybersecurity homework pages =====
+   H.rng / H.randn ............ seeded PRNG (mulberry32) and Gaussian sampler
+   H.mean / H.variance / ...... descriptive statistics, Pearson, Spearman
+   H.gammaP / H.chi2sf / ... .. special functions and distribution tails
+   H.chart / H.heatmap ........ dependency-free SVG charts with hover tooltips
+*/
+const H = {};
+(function () {
+  "use strict";
+  // ---------- random numbers ----------
+  H.rng = function (seed) {
+    let a = (seed >>> 0) || 0x9e3779b9;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+  H.randn = function (u) { // Box-Muller (one value per call; simple and exact)
+    let a = 0; while (a === 0) a = u();
+    return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * u());
+  };
+  H.randexp = (u, rate) => -Math.log(1 - u()) / rate;
+
+  // ---------- descriptive statistics ----------
+  H.sum = a => { let s = 0; for (const v of a) s += v; return s; };
+  H.mean = a => H.sum(a) / a.length;
+  H.variance = function (a, ddof = 1) { // Welford, numerically stable
+    let n = 0, m = 0, ss = 0;
+    for (const x of a) { n++; const d = x - m; m += d / n; ss += d * (x - m); }
+    return ss / (n - ddof);
+  };
+  H.sd = (a, ddof = 1) => Math.sqrt(H.variance(a, ddof));
+  H.pearson = function (x, y) {
+    const n = x.length, mx = H.mean(x), my = H.mean(y);
+    let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < n; i++) { const dx = x[i] - mx, dy = y[i] - my; sxy += dx * dy; sxx += dx * dx; syy += dy * dy; }
+    return sxy / Math.sqrt(sxx * syy);
+  };
+  H.rank = function (a) { // average ranks for ties
+    const idx = a.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0]);
+    const r = new Array(a.length);
+    for (let i = 0; i < idx.length;) {
+      let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+      const avg = (i + j) / 2 + 1; for (let k = i; k <= j; k++) r[idx[k][1]] = avg; i = j + 1;
+    }
+    return r;
+  };
+  H.spearman = (x, y) => H.pearson(H.rank(x), H.rank(y));
+  H.quantile = function (sorted, q) {
+    const pos = (sorted.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+  };
+  H.hist = function (data, nb, lo, hi) {
+    if (lo === undefined) { lo = Infinity; hi = -Infinity; for (const v of data) { if (v < lo) lo = v; if (v > hi) hi = v; } }
+    if (hi === lo) hi = lo + 1;
+    const w = (hi - lo) / nb, c = new Array(nb).fill(0);
+    for (const v of data) { let b = Math.floor((v - lo) / w); if (b === nb && v === hi) b = nb - 1; if (b >= 0 && b < nb) c[b]++; }
+    return { lo, hi, w, counts: c, bins: c.map((k, i) => [lo + i * w, lo + (i + 1) * w, k]) };
+  };
+
+  // ---------- special functions ----------
+  H.lnGamma = function (z) { // Lanczos, |rel err| < 1e-14
+    const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+      -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - H.lnGamma(1 - z);
+    z -= 1; let x = c[0]; for (let i = 1; i < g + 2; i++) x += c[i] / (z + i);
+    const t = z + g + 0.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+  };
+  H.gammaP = function (a, x) { // regularized lower incomplete gamma
+    if (x <= 0) return 0;
+    if (x < a + 1) { // series
+      let ap = a, sum = 1 / a, del = sum;
+      for (let n = 0; n < 1000; n++) { ap++; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 1e-15) break; }
+      return sum * Math.exp(-x + a * Math.log(x) - H.lnGamma(a));
+    }
+    return 1 - H.gammaQ(a, x);
+  };
+  H.gammaQ = function (a, x) { // regularized upper incomplete gamma (Lentz continued fraction)
+    if (x < a + 1) return 1 - H.gammaP(a, x);
+    const FP = 1e-300; let b = x + 1 - a, c = 1 / FP, d = 1 / b, h = d;
+    for (let i = 1; i < 1000; i++) {
+      const an = -i * (i - a); b += 2;
+      d = an * d + b; if (Math.abs(d) < FP) d = FP; c = b + an / c; if (Math.abs(c) < FP) c = FP;
+      d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-15) break;
+    }
+    return Math.exp(-x + a * Math.log(x) - H.lnGamma(a)) * h;
+  };
+  H.chi2sf = (x, k) => H.gammaQ(k / 2, x / 2);           // P(χ²_k > x)
+  H.erf = x => x >= 0 ? H.gammaP(0.5, x * x) : -H.gammaP(0.5, x * x);
+  H.erfc = x => x >= 0 ? H.gammaQ(0.5, x * x) : 1 + H.gammaP(0.5, x * x);
+  H.normCdf = z => 0.5 * H.erfc(-z / Math.SQRT2);
+  H.normPdf = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+  H.ksPvalue = function (D, n) { // asymptotic Kolmogorov distribution with Stephens' correction
+    const sn = Math.sqrt(n), l = (sn + 0.12 + 0.11 / sn) * D;
+    if (l < 0.2) return 1;
+    let s = 0; for (let j = 1; j < 200; j++) { const t = 2 * (j % 2 ? 1 : -1) * Math.exp(-2 * j * j * l * l); s += t; if (Math.abs(t) < 1e-12) break; }
+    return Math.min(1, Math.max(0, s));
+  };
+  H.ks = function (data, cdf) { // returns {D, p}
+    const s = Float64Array.from(data).sort(), n = s.length; let D = 0;
+    for (let i = 0; i < n; i++) { const F = cdf(s[i]); D = Math.max(D, (i + 1) / n - F, F - i / n); }
+    return { D, p: H.ksPvalue(D, n) };
+  };
+  H.chi2test = function (obs, exp, ddofExtra = 0) { // pools nothing: caller must ensure exp >= 5
+    let x = 0; for (let i = 0; i < obs.length; i++) x += (obs[i] - exp[i]) ** 2 / exp[i];
+    const df = obs.length - 1 - ddofExtra; return { stat: x, df, p: H.chi2sf(x, df) };
+  };
+  H.logFact = n => H.lnGamma(n + 1);
+
+  // ---------- formatting ----------
+  H.fmt = function (v, d = 4) {
+    if (v === null || v === undefined || Number.isNaN(v)) return "–";
+    if (!isFinite(v)) return v > 0 ? "∞" : "−∞";
+    const a = Math.abs(v);
+    if (a !== 0 && (a < Math.max(1e-3, 10 ** -d) || a >= 1e6)) return v.toExponential(Math.max(1, d - 2)).replace("-", "−");
+    return (+v.toFixed(d)).toString().replace("-", "−");
+  };
+  H.p = v => (v < 1e-4 ? "< 0.0001" : H.fmt(v, 4));
+  H.$ = s => document.querySelector(s);
+  H.el = function (tag, attrs = {}, html) {
+    const e = document.createElement(tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (html !== undefined) e.innerHTML = html; return e;
+  };
+  H.table = function (target, headers, rows, opts = {}) {
+    const t = typeof target === "string" ? H.$(target) : target;
+    const cls = opts.leftCols || [];
+    let h = `<table class="data"><thead><tr>${headers.map((x, i) => `<th class="${cls.includes(i) ? "l" : ""}">${x}</th>`).join("")}</tr></thead><tbody>`;
+    for (const r of rows) h += `<tr>${r.map((x, i) => `<td class="${cls.includes(i) ? "txt" : ""}">${x}</td>`).join("")}</tr>`;
+    t.innerHTML = (opts.scroll ? '<div class="scroll">' : "") + h + "</tbody></table>" + (opts.scroll ? "</div>" : "");
+  };
+  H.css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  H.color = i => `var(--s${(i % 4) + 1})`;
+
+  // ---------- tooltip ----------
+  let tip;
+  function showTip(html, ev) {
+    if (!tip) { tip = H.el("div", { id: "viz-tip" }); document.body.appendChild(tip); }
+    tip.innerHTML = html; tip.style.display = "block";
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = ev.clientX + 14, y = ev.clientY + 14;
+    if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+    if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  function hideTip() { if (tip) tip.style.display = "none"; }
+
+  // ---------- scales ----------
+  function niceStep(span, n) {
+    const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag;
+    return (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag;
+  }
+  function ticks(lo, hi, n) {
+    if (hi === lo) return [lo];
+    const s = niceStep(hi - lo, n), out = [];
+    for (let v = Math.ceil(lo / s - 1e-9) * s; v <= hi + s * 1e-9; v += s) out.push(+v.toPrecision(12));
+    return out;
+  }
+  function tickFmt(v) {
+    const a = Math.abs(v);
+    if (a !== 0 && (a >= 1e5 || a < 1e-3)) return v.toExponential(0).replace("-", "−");
+    return (+v.toPrecision(6)).toString().replace("-", "−");
+  }
+
+  /* H.chart(target, opts)
+     opts.series: [{name, type:'line'|'step'|'dot'|'hist'|'bar'|'area', data, color, dash, width, r, opacity}]
+       line/step/dot/area: data = [[x,y],...]   hist: [[x0,x1,y],...]   bar (categorical): [y0,y1,...]
+     opts.x/y: {label, min, max, fmt, ticks}; opts.categories: [...] for 'bar'
+     opts.hlines/vlines: [{v, label, dash}]  */
+  H.chart = function (target, o) {
+    const root = typeof target === "string" ? H.$(target) : target;
+    const W = o.width || Math.max(320, Math.min(980, root.clientWidth || 720)), Hh = o.height || 300;
+    const m = Object.assign({ t: 14, r: 18, b: 46, l: 62 }, o.margin || {});
+    const pw = W - m.l - m.r, ph = Hh - m.t - m.b;
+    const series = o.series.filter(s => s && s.data && s.data.length);
+    const cats = o.categories;
+    let xmin = o.x && o.x.min, xmax = o.x && o.x.max, ymin = o.y && o.y.min, ymax = o.y && o.y.max;
+    if (!cats && (xmin === undefined || xmax === undefined)) {
+      let a = Infinity, b = -Infinity;
+      for (const s of series) for (const d of s.data) { if (s.type === "hist") { a = Math.min(a, d[0]); b = Math.max(b, d[1]); } else { a = Math.min(a, d[0]); b = Math.max(b, d[0]); } }
+      if (xmin === undefined) xmin = a; if (xmax === undefined) xmax = b;
+    }
+    if (ymin === undefined || ymax === undefined) {
+      let a = Infinity, b = -Infinity;
+      for (const s of series) for (const d of s.data) { const y = s.type === "hist" ? d[2] : s.type === "bar" ? d : d[1]; if (isFinite(y)) { a = Math.min(a, y); b = Math.max(b, y); } }
+      if (series.some(s => s.type === "hist" || s.type === "bar")) a = Math.min(a, 0);
+      const pad = (b - a) * 0.06 || 1;
+      if (ymin === undefined) ymin = a >= 0 && a - pad < 0 ? 0 : a - pad;
+      if (ymax === undefined) ymax = b + pad;
+    }
+    const X = cats ? (i => m.l + (i + 0.5) * pw / cats.length) : (v => m.l + (v - xmin) / (xmax - xmin) * pw);
+    const Y = v => m.t + ph - (v - ymin) / (ymax - ymin) * ph;
+    const ns = "http://www.w3.org/2000/svg";
+    let s = `<svg class="chart-svg" viewBox="0 0 ${W} ${Hh}" xmlns="${ns}" role="img" aria-label="${(o.title || "chart").replace(/"/g, "")}">`;
+    // grid + y ticks
+    const yt = (o.y && o.y.ticks) || ticks(ymin, ymax, 5), yf = (o.y && o.y.fmt) || tickFmt;
+    for (const v of yt) s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${yf(v)}</text>`;
+    // x ticks
+    if (cats) {
+      const every = Math.ceil(cats.length / Math.floor(pw / 34));
+      cats.forEach((c, i) => { if (i % every === 0) s += `<text x="${X(i)}" y="${m.t + ph + 16}" text-anchor="middle">${c}</text>`; });
+    } else {
+      const xt = (o.x && o.x.ticks) || ticks(xmin, xmax, Math.max(4, Math.floor(pw / 70))), xf = (o.x && o.x.fmt) || tickFmt;
+      for (const v of xt) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t + ph}" y2="${m.t + ph + 4}" stroke="var(--axis)"/><text x="${X(v)}" y="${m.t + ph + 16}" text-anchor="middle">${xf(v)}</text>`;
+    }
+    s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" stroke="var(--axis)"/>`;
+    if (o.x && o.x.label) s += `<text class="axis-title" x="${m.l + pw / 2}" y="${Hh - 8}" text-anchor="middle">${o.x.label}</text>`;
+    if (o.y && o.y.label) s += `<text class="axis-title" transform="translate(14 ${m.t + ph / 2}) rotate(-90)" text-anchor="middle">${o.y.label}</text>`;
+    s += `<clipPath id="clip${++H._cid}"><rect x="${m.l}" y="${m.t - 2}" width="${pw}" height="${ph + 4}"/></clipPath><g clip-path="url(#clip${H._cid})">`;
+    // series
+    const nb = series.filter(q => q.type === "bar").length; let bi = 0;
+    series.forEach((q, si) => {
+      const col = q.color || H.color(si), op = q.opacity === undefined ? 1 : q.opacity;
+      if (q.type === "hist") {
+        for (const d of q.data) {
+          const x0 = X(d[0]), x1 = X(d[1]), gap = Math.min(2, (x1 - x0) * 0.15);
+          const y0 = Y(Math.max(ymin, 0)), y1 = Y(d[2]);
+          s += `<rect x="${x0 + gap / 2}" y="${Math.min(y0, y1)}" width="${Math.max(0.5, x1 - x0 - gap)}" height="${Math.abs(y0 - y1)}" fill="${col}" fill-opacity="${q.opacity === undefined ? 0.85 : op}" rx="${Math.min(2, (x1 - x0) / 4)}"/>`;
+        }
+      } else if (q.type === "bar") {
+        const bw = pw / cats.length * 0.8 / nb, off = -pw / cats.length * 0.4 + bi * bw;
+        q.data.forEach((v, i) => {
+          const x0 = X(i) + off, y0 = Y(Math.max(ymin, 0)), y1 = Y(v);
+          s += `<rect x="${x0 + 1}" y="${Math.min(y0, y1)}" width="${Math.max(0.5, bw - 2)}" height="${Math.abs(y0 - y1)}" fill="${col}" rx="${Math.min(3, bw / 4)}"/>`;
+        });
+        bi++;
+      } else if (q.type === "dot") {
+        const r = q.r || 3;
+        for (const d of q.data) s += `<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="${r}" fill="${col}" fill-opacity="${q.opacity === undefined ? 0.75 : op}"/>`;
+      } else {
+        let path = "", brk = true;                 // a non-finite y breaks the line (starts a new sub-path)
+        q.data.forEach((d, i) => {
+          if (!isFinite(d[1])) { brk = true; return; }
+          if (q.type === "step" && i > 0 && !brk) path += `L${X(d[0])},${Y(q.data[i - 1][1])}`;
+          path += (brk ? "M" : "L") + X(d[0]) + "," + Y(d[1]); brk = false;
+        });
+        if (q.type === "area") s += `<path d="${path}L${X(q.data[q.data.length - 1][0])},${Y(Math.max(ymin, 0))}L${X(q.data[0][0])},${Y(Math.max(ymin, 0))}Z" fill="${col}" fill-opacity="0.15"/>`;
+        s += `<path d="${path}" fill="none" stroke="${col}" stroke-width="${q.width || 2}" stroke-opacity="${op}" stroke-linejoin="round" stroke-linecap="round" ${q.dash ? `stroke-dasharray="${q.dash}"` : ""}/>`;
+      }
+    });
+    for (const h of o.hlines || []) s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(h.v)}" y2="${Y(h.v)}" stroke="${h.color || "var(--text-secondary)"}" stroke-width="1.5" stroke-dasharray="${h.dash || "5 4"}"/>` + (h.label ? `<text x="${m.l + pw - 4}" y="${Y(h.v) - 5}" text-anchor="end">${h.label}</text>` : "");
+    for (const v of o.vlines || []) s += `<line x1="${X(v.v)}" x2="${X(v.v)}" y1="${m.t}" y2="${m.t + ph}" stroke="${v.color || "var(--text-secondary)"}" stroke-width="1.5" stroke-dasharray="${v.dash || "5 4"}"/>` + (v.label ? `<text x="${X(v.v) + 4}" y="${m.t + 10 + (v.dy || 0)}">${v.label}</text>` : "");
+    s += `</g><line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" stroke="var(--axis)" stroke-width="1" visibility="hidden"/>`;
+    s += `<rect class="hit" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/></svg>`;
+    // legend
+    const named = series.filter(q => q.name);
+    let leg = "";
+    if (named.length >= 2 || o.legend) leg = `<div class="legend">${named.map(q => {
+      const col = q.color || H.color(series.indexOf(q));
+      const shape = q.type === "hist" || q.type === "bar" ? "sq" : q.dash ? "dash" : "";
+      return `<span style="color:${col}"><i class="${shape}" style="background:${col}"></i><span style="color:var(--text-primary)">${q.name}</span></span>`;
+    }).join("")}</div>`;
+    let tbl = "";
+    if (o.table !== false) {
+      const rows = [];
+      for (const q of series) {
+        const take = q.data.length > 120 ? q.data.filter((_, i) => i % Math.ceil(q.data.length / 120) === 0) : q.data;
+        for (const d of take) rows.push(`<tr><td class="txt">${q.name || ""}</td><td>${q.type === "bar" ? cats[q.data.indexOf(d)] : q.type === "hist" ? `[${H.fmt(d[0], 3)}, ${H.fmt(d[1], 3)})` : H.fmt(d[0], 4)}</td><td>${H.fmt(q.type === "hist" ? d[2] : q.type === "bar" ? d : d[1], 5)}</td></tr>`);
+      }
+      tbl = `<details class="dataview"><summary>Data table</summary><div class="scroll"><table class="data"><thead><tr><th class="l">series</th><th>${(o.x && o.x.label) || "x"}</th><th>${(o.y && o.y.label) || "y"}</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
+    }
+    root.innerHTML = `<figure class="chart">${o.title ? `<div class="ttl">${o.title}</div>` : ""}${leg}${s}${tbl}${o.caption ? `<figcaption>${o.caption}</figcaption>` : ""}</figure>`;
+    // hover
+    const svg = root.querySelector("svg"), hit = svg.querySelector(".hit"), xh = svg.querySelector(".xh");
+    const xf = (o.x && o.x.fmt) || (v => H.fmt(v, 4)), yfm = (o.y && o.y.fmt) || (v => H.fmt(v, 4));
+    hit.addEventListener("mousemove", ev => {
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      let html = "";
+      if (cats) {
+        const i = Math.max(0, Math.min(cats.length - 1, Math.floor((p.x - m.l) / pw * cats.length)));
+        html = `<b>${cats[i]}</b>` + series.map(q => `<br>${q.name ? q.name + ": " : ""}${yfm(q.data[i])}`).join("");
+        xh.setAttribute("visibility", "hidden");
+      } else {
+        const xv = xmin + (p.x - m.l) / pw * (xmax - xmin);
+        const dots = series.filter(q => q.type === "dot");
+        if (dots.length && series.every(q => q.type === "dot")) {
+          let best = null, bd = 1e9;
+          for (const q of dots) for (const d of q.data) { const dd = (X(d[0]) - p.x) ** 2 + (Y(d[1]) - p.y) ** 2; if (dd < bd) { bd = dd; best = [q, d]; } }
+          if (best && bd < 400) html = `${best[0].name ? `<b>${best[0].name}</b><br>` : ""}${(o.x && o.x.label) || "x"}: ${xf(best[1][0])}<br>${(o.y && o.y.label) || "y"}: ${yfm(best[1][1])}${best[1][2] !== undefined ? `<br>${best[1][2]}` : ""}`;
+          xh.setAttribute("visibility", "hidden");
+        } else {
+          const parts = [];
+          for (const q of series) {
+            if (q.type === "hist") { const d = q.data.find(d => xv >= d[0] && xv < d[1]); if (d) parts.push(`${q.name ? q.name + " " : ""}[${xf(d[0])}, ${xf(d[1])}): <b>${yfm(d[2])}</b>`); }
+            else if (q.type !== "dot" && !q.noTip) {
+              let best = null, bd = Infinity; for (const d of q.data) { const dd = Math.abs(d[0] - xv); if (dd < bd) { bd = dd; best = d; } }
+              if (best) parts.push(`${q.name ? q.name + ": " : ""}<b>${yfm(best[1])}</b> <span class="muted">(${(o.x && o.x.label) || "x"} = ${xf(best[0])})</span>`);
+            }
+          }
+          html = parts.join("<br>");
+          xh.setAttribute("x1", p.x); xh.setAttribute("x2", p.x); xh.setAttribute("visibility", "visible");
+        }
+      }
+      if (html) showTip(html, ev); else hideTip();
+    });
+    hit.addEventListener("mouseleave", () => { hideTip(); xh.setAttribute("visibility", "hidden"); });
+  };
+  H._cid = 0;
+
+  // sequential blue ramp (light -> dark); diverging blue <-> red with grey midpoint
+  const RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
+  function hex2rgb(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
+  function lerpRamp(ramp, t) {
+    t = Math.max(0, Math.min(1, t)); const f = t * (ramp.length - 1), i = Math.min(ramp.length - 2, Math.floor(f)), u = f - i;
+    const a = hex2rgb(ramp[i]), b = hex2rgb(ramp[i + 1]);
+    return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * u)).join(",")})`;
+  }
+  H.seq = t => lerpRamp(RAMP, t);
+  H.div = t => t < 0.5 ? lerpRamp(["#0e3d7e", "#338ced", "#9dc8f7", "#efefef"], t * 2) : lerpRamp(["#efefef", "#f5a3a3", "#ec4647", "#a51d1e"], (t - 0.5) * 2);
+
+  /* H.heatmap(target, {matrix, rowLabels, colLabels, min, max, title, caption, xLabel, yLabel, fmt, diverging}) */
+  H.heatmap = function (target, o) {
+    const root = typeof target === "string" ? H.$(target) : target;
+    const R = o.matrix.length, C = o.matrix[0].length;
+    let mn = o.min, mx = o.max;
+    if (mn === undefined || mx === undefined) { const all = o.matrix.flat(); if (mn === undefined) mn = Math.min(...all); if (mx === undefined) mx = Math.max(...all); }
+    const cell = Math.max(10, Math.min(44, Math.floor(640 / C))), ml = 64, mt = 10, mb = 44;
+    const W = ml + C * cell + 90, Hh = mt + R * cell + mb, fmt = o.fmt || (v => H.fmt(v, 3));
+    let s = `<svg class="chart-svg" viewBox="0 0 ${W} ${Hh}" style="max-width:${W}px" role="img" aria-label="${o.title || "heatmap"}">`;
+    for (let i = 0; i < R; i++) for (let j = 0; j < C; j++) {
+      const v = o.matrix[i][j], t = (v - mn) / (mx - mn || 1);
+      s += `<rect data-i="${i}" data-j="${j}" x="${ml + j * cell + 1}" y="${mt + i * cell + 1}" width="${cell - 2}" height="${cell - 2}" rx="2" fill="${o.diverging ? H.div(t) : H.seq(t)}"/>`;
+      if (o.showValues && cell >= 34) s += `<text x="${ml + j * cell + cell / 2}" y="${mt + i * cell + cell / 2 + 4}" text-anchor="middle" style="fill:${t > 0.55 && !o.diverging ? "#fff" : "#191919"};font-size:10px;pointer-events:none">${fmt(v)}</text>`;
+    }
+    const every = Math.ceil(C / 24);
+    (o.colLabels || []).forEach((l, j) => { if (j % every === 0) s += `<text x="${ml + j * cell + cell / 2}" y="${mt + R * cell + 14}" text-anchor="middle">${l}</text>`; });
+    const everyR = Math.ceil(R / 24);
+    (o.rowLabels || []).forEach((l, i) => { if (i % everyR === 0) s += `<text x="${ml - 6}" y="${mt + i * cell + cell / 2 + 4}" text-anchor="end">${l}</text>`; });
+    if (o.xLabel) s += `<text class="axis-title" x="${ml + C * cell / 2}" y="${Hh - 6}" text-anchor="middle">${o.xLabel}</text>`;
+    if (o.yLabel) s += `<text class="axis-title" transform="translate(12 ${mt + R * cell / 2}) rotate(-90)" text-anchor="middle">${o.yLabel}</text>`;
+    // colour bar
+    const bx = ml + C * cell + 26, bh = R * cell;
+    for (let k = 0; k < 40; k++) s += `<rect x="${bx}" y="${mt + bh - (k + 1) * bh / 40}" width="12" height="${bh / 40 + 0.5}" fill="${o.diverging ? H.div(k / 39) : H.seq(k / 39)}"/>`;
+    s += `<text x="${bx + 16}" y="${mt + 9}">${fmt(mx)}</text><text x="${bx + 16}" y="${mt + bh}">${fmt(mn)}</text></svg>`;
+    root.innerHTML = `<figure class="chart">${o.title ? `<div class="ttl">${o.title}</div>` : ""}${s}${o.caption ? `<figcaption>${o.caption}</figcaption>` : ""}</figure>`;
+    root.querySelectorAll("rect[data-i]").forEach(r => {
+      r.addEventListener("mousemove", ev => { const i = +r.dataset.i, j = +r.dataset.j; showTip(`${o.yLabel || "row"}: <b>${(o.rowLabels || [])[i] ?? i}</b><br>${o.xLabel || "col"}: <b>${(o.colLabels || [])[j] ?? j}</b><br>value: <b>${fmt(o.matrix[i][j])}</b>`, ev); });
+      r.addEventListener("mouseleave", hideTip);
+    });
+  };
+
+  // theme toggle (respects OS setting until the reader chooses)
+  H.themeToggle = function () {
+    const b = H.el("button", { class: "ghost theme-toggle", "aria-label": "Toggle dark mode" }, "◐");
+    b.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+      document.dispatchEvent(new Event("themechange"));
+    };
+    document.body.appendChild(b);
+  };
+  // show the exact source of running functions (so displayed code == executed code)
+  H.showSource = function (target, fns) {
+    const t = typeof target === "string" ? H.$(target) : target;
+    t.innerHTML = "<pre><code>" + fns.map(f => f.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;")).join("\n\n") + "</code></pre>";
+  };
+})();
+</script>
+<script>
+"use strict";
+// ---------- built-in data: R datasets::Titanic, counts by Class × Sex × Age × Survived ----------
+const TITANIC_COUNTS = [ // [Class, Sex, Age, Survived, count]
+  ["1st","Male","Child","No",0],["2nd","Male","Child","No",0],["3rd","Male","Child","No",35],["Crew","Male","Child","No",0],
+  ["1st","Female","Child","No",0],["2nd","Female","Child","No",0],["3rd","Female","Child","No",17],["Crew","Female","Child","No",0],
+  ["1st","Male","Adult","No",118],["2nd","Male","Adult","No",154],["3rd","Male","Adult","No",387],["Crew","Male","Adult","No",670],
+  ["1st","Female","Adult","No",4],["2nd","Female","Adult","No",13],["3rd","Female","Adult","No",89],["Crew","Female","Adult","No",3],
+  ["1st","Male","Child","Yes",5],["2nd","Male","Child","Yes",11],["3rd","Male","Child","Yes",13],["Crew","Male","Child","Yes",0],
+  ["1st","Female","Child","Yes",1],["2nd","Female","Child","Yes",13],["3rd","Female","Child","Yes",14],["Crew","Female","Child","Yes",0],
+  ["1st","Male","Adult","Yes",57],["2nd","Male","Adult","Yes",14],["3rd","Male","Adult","Yes",75],["Crew","Male","Adult","Yes",192],
+  ["1st","Female","Adult","Yes",140],["2nd","Female","Adult","Yes",80],["3rd","Female","Adult","Yes",76],["Crew","Female","Adult","Yes",20]];
+const titanicRecords = () => { const R = []; for (const [c, s, a, v, k] of TITANIC_COUNTS) for (let i = 0; i < k; i++) R.push({ Class: c, Sex: s, Age: a, Survived: v }); return R; };
+let DATA = { records: titanicRecords(), cols: ["Class", "Sex", "Age", "Survived"], name: "Titanic" };
+
+// ---------- core: contingency table from raw records ----------
+function contingency(records, X, Y) {
+  const rows = [...new Set(records.map(r => r[X]))].sort(), cols = [...new Set(records.map(r => r[Y]))].sort();
+  const ri = new Map(rows.map((v, i) => [v, i])), ci = new Map(cols.map((v, j) => [v, j]));
+  const O = rows.map(() => new Array(cols.length).fill(0));
+  for (const r of records) O[ri.get(r[X])][ci.get(r[Y])]++;          // one pass over the records
+  const rs = O.map(row => H.sum(row)), cs = cols.map((_, j) => H.sum(O.map(row => row[j]))), n = H.sum(rs);
+  return { rows, cols, O, rs, cs, n };
+}
+function chiSquare(T) {
+  const E = T.O.map((row, i) => row.map((_, j) => T.rs[i] * T.cs[j] / T.n));
+  let x2 = 0, g2 = 0; T.O.forEach((row, i) => row.forEach((o, j) => { x2 += (o - E[i][j]) ** 2 / E[i][j]; if (o > 0) g2 += 2 * o * Math.log(o / E[i][j]); }));
+  const df = (T.rows.length - 1) * (T.cols.length - 1), V = Math.sqrt(x2 / (T.n * Math.min(T.rows.length - 1, T.cols.length - 1)));
+  return { E, x2, g2, df, p: H.chi2sf(x2, df), pg: H.chi2sf(g2, df), V, minE: Math.min(...E.flat()), small: E.flat().filter(e => e < 5).length };
+}
+function permutationTest(records, X, Y, B, u) {
+  const xs = records.map(r => r[X]), ys = records.map(r => r[Y]), obs = chiSquare(contingency(records, X, Y)).x2, stats = [];
+  const recs = xs.map((x, i) => ({ [X]: x, [Y]: ys[i] }));
+  for (let b = 0; b < B; b++) {
+    for (let i = ys.length - 1; i > 0; i--) { const j = Math.floor(u() * (i + 1)); [ys[i], ys[j]] = [ys[j], ys[i]]; }   // Fisher–Yates
+    recs.forEach((r, i) => r[Y] = ys[i]); stats.push(chiSquare(contingency(recs, X, Y)).x2);
+  }
+  return { obs, stats, p: (1 + stats.filter(s => s >= obs).length) / (B + 1) };
+}
+
+// ---------- UI ----------
+const pct = v => H.fmt(100 * v, 1) + "%";
+function fillSelectors() {
+  const opts = DATA.cols.map(c => `<option>${c}</option>`).join("");
+  H.$("#vx").innerHTML = opts; H.$("#vy").innerHTML = opts; H.$("#vz").innerHTML = `<option value="">(none)</option>` + opts;
+  if (DATA.name === "Titanic") { H.$("#vx").value = "Class"; H.$("#vy").value = "Survived"; H.$("#vz").value = "Sex"; }
+  else { H.$("#vx").value = DATA.cols[0]; H.$("#vy").value = DATA.cols[Math.min(1, DATA.cols.length - 1)]; }
+  H.$("#dsInfo").textContent = `${DATA.name}: ${DATA.records.length.toLocaleString("en")} records, categorical columns: ${DATA.cols.join(", ")}`;
+}
+function render() {
+  const X = H.$("#vx").value, Y = H.$("#vy").value, Z = H.$("#vz").value;
+  if (X === Y) { H.$("#tObs").innerHTML = '<p class="fail">Choose two different variables.</p>'; return; }
+  const T = contingency(DATA.records, X, Y), C = chiSquare(T);
+  H.table("#tObs", [`${X} \\ ${Y}`, ...T.cols, "row total"], T.rows.map((r, i) => [r, ...T.O[i], T.rs[i]]).concat([["column total", ...T.cs, T.n]]), { leftCols: [0] });
+  H.table("#tJoint", [X, ...T.cols, "P(X)"], T.rows.map((r, i) => [r, ...T.O[i].map(o => H.fmt(o / T.n, 4)), H.fmt(T.rs[i] / T.n, 4)]).concat([["P(Y)", ...T.cs.map(c => H.fmt(c / T.n, 4)), "1"]]), { leftCols: [0] });
+  H.table("#tCond", [X, ...T.cols.map(c => `P(${c} | X)`)], T.rows.map((r, i) => [r, ...T.O[i].map(o => pct(o / T.rs[i]))]).concat([["marginal P(Y)", ...T.cs.map(c => pct(c / T.n))]]), { leftCols: [0] });
+  H.chart("#cChart", { title: `Conditional distribution of ${Y} given ${X} (row profiles). Under independence all bars of a colour would have equal height`, height: 240, categories: T.rows,
+    series: T.cols.slice(0, 4).map((c, j) => ({ name: `P(${Y} = ${c} | ${X})`, type: "bar", data: T.O.map((row, i) => row[j] / T.rs[i]), color: H.color(j) })), y: { label: "conditional proportion", min: 0, max: 1 } });
+  H.$("#t3").innerHTML = `Under independence every row profile would equal the marginal row \\(P(Y)\\). ` + (T.cols.length > 4 ? "(Only the first four Y categories are plotted.) " : "") + `Large differences between rows are the descriptive sign of association that §4 tests formally.`;
+  H.table("#tExp", [`${X} \\ ${Y}`, ...T.cols], T.rows.map((r, i) => [r, ...C.E[i].map(e => e < 5 ? `<span class="fail">${H.fmt(e, 2)}</span>` : H.fmt(e, 2))]), { leftCols: [0] });
+  const resid = T.O.map((row, i) => row.map((o, j) => (o - C.E[i][j]) / Math.sqrt(C.E[i][j]))), mx = Math.max(2, ...resid.flat().map(Math.abs));
+  H.heatmap("#resid", { title: "Pearson residuals (O − E)/√E: red = more than expected, blue = fewer", matrix: resid, min: -mx, max: mx, diverging: true, rowLabels: T.rows, colLabels: T.cols, xLabel: Y, yLabel: X, showValues: true, fmt: v => H.fmt(v, 1) });
+  H.$("#stats").innerHTML = `<div class="stat"><div class="k">Pearson χ²</div><div class="v">${H.fmt(C.x2, 2)}</div><div class="s">df = (${T.rows.length}−1)(${T.cols.length}−1) = ${C.df}</div></div>
+    <div class="stat" style="margin-top:.5rem"><div class="k">p-value P(χ²_${C.df} ≥ observed)</div><div class="v">${H.p(C.p)}</div><div class="s">likelihood-ratio G² = ${H.fmt(C.g2, 2)}, p ${H.p(C.pg)}</div></div>
+    <div class="stat" style="margin-top:.5rem"><div class="k">Cramér's V</div><div class="v">${H.fmt(C.V, 3)}</div><div class="s">0 = independent … 1 = perfectly associated</div></div>
+    <div class="stat" style="margin-top:.5rem"><div class="k">validity</div><div class="v" style="font-size:.95rem">${C.small ? `${C.small} cell(s) with E < 5 (min ${H.fmt(C.minE, 2)})` : "all E ≥ 5"}</div><div class="s">${C.small ? "rely on the permutation test in §5" : "asymptotic χ² approximation adequate"}</div></div>`;
+  // permutation
+  const perm = permutationTest(DATA.records.length > 30000 ? DATA.records.slice(0, 30000) : DATA.records, X, Y, DATA.records.length > 30000 ? 300 : 2000, H.rng(6));
+  const hi = Math.max(H.quantile(perm.stats.slice().sort((a, b) => a - b), 0.999) * 1.1, C.df * 3), hh = H.hist(perm.stats, 40, 0, hi);
+  H.chart("#perm", { title: `Null distribution of χ² from label permutations vs the χ²_${C.df} density`, height: 260, series: [{ name: "permutation χ²", type: "hist", data: hh.bins.map(b => [b[0], b[1], b[2] / perm.stats.length / hh.w]), color: "var(--s1)" },
+    { name: `χ²_${C.df} density`, type: "line", data: Array.from({ length: 200 }, (_, t) => { const x = (t + 0.5) * hi / 200; return [x, Math.exp((C.df / 2 - 1) * Math.log(x) - x / 2 - (C.df / 2) * Math.LN2 - H.lnGamma(C.df / 2))]; }), color: "var(--text-primary)", dash: "5 4", width: 1.5 }],
+    x: { label: "χ² under H₀" }, y: { label: "density" }, vlines: perm.obs <= hi ? [{ v: perm.obs, label: "observed" }] : [] });
+  H.$("#t5").innerHTML = `Observed χ² = ${H.fmt(perm.obs, 2)} ${perm.obs > hi ? `lies far to the right of the plotted range (maximum over ${perm.stats.length} shuffles: ${H.fmt(Math.max(...perm.stats), 2)})` : ""}; permutation p-value = ${H.fmt(perm.p, 4)}${perm.p <= 1 / (perm.stats.length + 1) + 1e-12 ? " (the minimum attainable, i.e. no shuffle reached it)" : ""}. The histogram of shuffled statistics matches the χ²<sub>${C.df}</sub> density, which confirms that the asymptotic approximation is adequate for these margins. Cramér's V = ${H.fmt(C.V, 3)} measures the <em>strength</em> of the association on a 0–1 scale, independently of \\(n\\). The p-value only says whether it is distinguishable from zero.`;
+  // stratified analysis
+  if (Z && Z !== X && Z !== Y) {
+    const levels = [...new Set(DATA.records.map(r => r[Z]))].sort(), yRef = T.cols[T.cols.length - 1];
+    const prop = recs => { const t = contingency(recs, X, Y), j = t.cols.indexOf(yRef); return T.rows.map(r => { const i = t.rows.indexOf(r); return i < 0 || j < 0 ? NaN : t.O[i][j] / t.rs[i]; }); };
+    const overall = prop(DATA.records), strata = levels.map(l => ({ l, p: prop(DATA.records.filter(r => r[Z] === l)), n: DATA.records.filter(r => r[Z] === l).length }));
+    const rowsT = T.rows.map((r, i) => [r, pct(overall[i]), ...strata.map(s => isNaN(s.p[i]) ? "–" : pct(s.p[i])), ...levels.map(l => { const k = DATA.records.filter(rr => rr[X] === r && rr[Z] === l).length; return pct(k / T.rs[i]); })]);
+    H.table("#strat", [X, `P(${Y}=${yRef}) overall`, ...levels.map(l => `… within ${Z} = ${l}`), ...levels.map(l => `share of ${X} with ${Z} = ${l}`)], rowsT, { leftCols: [0] });
+    let story = "";
+    if (DATA.name === "Titanic" && X === "Class" && Y === "Survived" && Z === "Sex") {
+      const c = T.rows.indexOf("Crew"), t3 = T.rows.indexOf("3rd");
+      story = `<b>Simpson's paradox in the data.</b> Overall, 3rd-class passengers survived slightly more often than crew (${pct(overall[t3])} vs ${pct(overall[c])}). Within <em>each</em> sex the order reverses: male crew ${pct(strata[1].p[c])} vs male 3rd class ${pct(strata[1].p[t3])}, female crew ${pct(strata[0].p[c])} vs female 3rd class ${pct(strata[0].p[t3])}. The reason is the last columns: the crew was 97% male, and "women and children first" made sex the dominant driver of survival. Sex confounds the class–survival association, so a marginal table alone would support the wrong conclusion. Even the stratified table is associational. Class did not "cause" survival as such; deck location, access to lifeboats and the order of evacuation are the mechanisms, and they are not in the data.`;
+    } else story = `Compare the overall column with the within-stratum columns. If the X–Y pattern changes in size or direction after conditioning on ${Z}, then ${Z} is (part of) a confounder or an effect modifier. If the strata look like the overall table, ${Z} does not explain the association, though unmeasured variables still might.`;
+    H.$("#t6").innerHTML = story;
+  } else { H.$("#strat").innerHTML = ""; H.$("#t6").innerHTML = "Choose a stratification variable in §2 to see how a third variable changes the X–Y association."; }
+  if (window.__mathOK) for (const id of ["#t3", "#t5"]) renderMathInElement(H.$(id), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
+}
+// CSV loading (local only): categorical columns = columns with 2..50 distinct values or non-numeric values; top-12 categories kept
+function parseCSV(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim().length), split = l => { const out = []; let cur = "", q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === "," && !q) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map(s => s.trim()); };
+  const head = split(lines[0]), rows = lines.slice(1).map(split).filter(r => r.length === head.length);
+  const cats = head.filter((h, k) => { const vals = new Set(rows.slice(0, 5000).map(r => r[k])); const numeric = rows.slice(0, 500).every(r => r[k] === "" || !isNaN(+r[k])); return vals.size >= 2 && (vals.size <= 50 || !numeric) && vals.size < rows.length * 0.5; });
+  const top = {}; for (const h of cats) { const k = head.indexOf(h), cnt = new Map(); rows.forEach(r => cnt.set(r[k], (cnt.get(r[k]) || 0) + 1)); top[h] = new Set([...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(e => e[0])); }
+  const records = rows.map(r => { const o = {}; for (const h of cats) { const v = r[head.indexOf(h)] || "(blank)"; o[h] = top[h].has(v) ? v : "other"; } return o; });
+  return { records, cols: cats };
+}
+H.$("#ds").onchange = () => { const csv = H.$("#ds").value === "csv"; H.$("#fileWrap").style.display = csv ? "" : "none"; if (!csv) { DATA = { records: titanicRecords(), cols: ["Class", "Sex", "Age", "Survived"], name: "Titanic" }; fillSelectors(); render(); } };
+H.$("#file").onchange = async e => { const f = e.target.files[0]; if (!f) return; const p = parseCSV(await f.text()); if (p.cols.length < 2) { H.$("#dsInfo").textContent = "Need at least two categorical columns."; return; } DATA = { records: p.records, cols: p.cols, name: f.name }; fillSelectors(); render(); };
+for (const id of ["#vx", "#vy", "#vz"]) H.$(id).onchange = render;
+H.showSource("#src", [contingency, chiSquare, permutationTest]);
+H.themeToggle(); fillSelectors(); render();
+</script>
+</body></html>

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="window.__mathOK=1;renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<style>:root{
+  color-scheme:light;
+  --bg:#fbfaf8;--surface-1:#ffffff;--surface-2:#f3f1ed;--border:#e2ded6;
+  --text-primary:#191919;--text-secondary:#5f5f5f;--accent:#1b64be;
+  --grid:#ebe8e2;--axis:#9a958c;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;
+  --ok:#0aac23;--bad:#dc3c3d;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;--bg:#131313;--surface-1:#191919;--surface-2:#222120;--border:#33312e;
+    --text-primary:#efefef;--text-secondary:#a3a3a3;--accent:#6aabf1;--grid:#2a2927;--axis:#77736c;
+    --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#131313;--surface-1:#191919;--surface-2:#222120;--border:#33312e;
+  --text-primary:#efefef;--text-secondary:#a3a3a3;--accent:#6aabf1;--grid:#2a2927;--axis:#77736c;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text-primary);
+  font:400 1rem/1.6 "Source Serif 4",Georgia,"Times New Roman",serif}
+.wrap{max-width:980px;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+header.hw{border-bottom:2px solid var(--text-primary);padding-bottom:1.2rem;margin-bottom:2rem}
+header.hw .kicker{font:600 .78rem/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary)}
+header.hw h1{font:700 2.1rem/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;margin:.5rem 0 .6rem;letter-spacing:-.01em}
+header.hw p.lede{margin:0;color:var(--text-secondary);font-size:1.06rem}
+nav.toc{font:400 .9rem/1.5 system-ui,sans-serif;background:var(--surface-2);border-radius:8px;padding:.9rem 1.1rem;margin:0 0 2rem}
+nav.toc b{display:block;margin-bottom:.3rem}
+nav.toc ol{margin:0;padding-left:1.2rem;columns:2;column-gap:2rem}
+nav.toc a{color:var(--text-primary);text-decoration:none;border-bottom:1px solid var(--border)}
+h2{font:700 1.45rem/1.25 system-ui,sans-serif;margin:2.8rem 0 .8rem;padding-top:.4rem}
+h3{font:650 1.1rem/1.3 system-ui,sans-serif;margin:1.8rem 0 .5rem}
+h4{font:650 .95rem/1.3 system-ui,sans-serif;margin:1.2rem 0 .3rem;color:var(--text-secondary)}
+p,li{max-width:72ch}
+a{color:var(--accent)}
+code,kbd{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:.08em .35em;border-radius:4px}
+pre{font:400 .82rem/1.5 var(--mono);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:.9rem 1rem;overflow:auto;max-height:520px}
+pre code{background:none;padding:0}
+.box{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--surface-1);border-radius:6px;padding:.8rem 1.1rem;margin:1.1rem 0}
+.box.def{border-left-color:var(--s1)}
+.box.thm{border-left-color:var(--s3)}
+.box.warn{border-left-color:var(--s2)}
+.box>.t{font:700 .78rem/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);display:block;margin-bottom:.3rem}
+.proof{border-left:2px solid var(--border);padding-left:1rem;margin:.6rem 0 1rem}
+.proof::before{content:"Proof.";font-style:italic;font-weight:600}
+.qed{float:right}
+.panel{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin:1.2rem 0}
+.controls{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:flex-end;font:400 .88rem/1.3 system-ui,sans-serif;margin-bottom:.9rem}
+.controls label{display:flex;flex-direction:column;gap:.25rem;color:var(--text-secondary)}
+.controls input,.controls select,.controls textarea{font:400 .9rem/1.2 var(--mono);color:var(--text-primary);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:.4rem .5rem;min-width:6rem}
+.controls input[type=range]{padding:0;min-width:9rem}
+button{font:600 .86rem/1 system-ui,sans-serif;background:var(--text-primary);color:var(--surface-1);border:0;border-radius:6px;padding:.55rem .9rem;cursor:pointer}
+button.ghost{background:transparent;color:var(--text-primary);border:1px solid var(--border)}
+button:disabled{opacity:.45;cursor:default}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr} nav.toc ol{columns:1}}
+.stat{background:var(--surface-2);border-radius:8px;padding:.7rem .9rem;font-family:system-ui,sans-serif}
+.stat .k{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary)}
+.stat .v{font:600 1.25rem/1.3 var(--mono);word-break:break-all}
+.stat .s{font-size:.8rem;color:var(--text-secondary)}
+.keybox{border:2px solid var(--text-primary);border-radius:10px;padding:.8rem 1rem;font-family:system-ui,sans-serif;margin:.8rem 0}
+.keybox .k{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.keybox .v{font:700 1.5rem/1.3 var(--mono);word-break:break-all}
+table.data{border-collapse:collapse;font:400 .84rem/1.35 system-ui,sans-serif;margin:.6rem 0;width:100%}
+table.data th,table.data td{border-bottom:1px solid var(--border);padding:.32rem .55rem;text-align:right;vertical-align:top}
+table.data th{font-weight:650;color:var(--text-secondary);background:var(--surface-2);position:sticky;top:0}
+table.data td.l,table.data th.l{text-align:left}
+table.data td{font-family:var(--mono);font-size:.8rem}
+table.data td.txt{font-family:system-ui,sans-serif;font-size:.84rem;text-align:left}
+.scroll{max-height:380px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+.scroll table.data{margin:0}
+.pass{color:var(--ok);font-weight:650}.fail{color:var(--bad);font-weight:650}
+.muted{color:var(--text-secondary)}
+.small{font-size:.86rem}
+figure.chart{margin:1rem 0;font-family:system-ui,sans-serif}
+figure.chart figcaption{font-size:.84rem;color:var(--text-secondary);margin-top:.35rem;max-width:80ch}
+figure.chart .ttl{font:650 .9rem/1.3 system-ui,sans-serif;margin-bottom:.35rem}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-svg text{font:400 11px system-ui,sans-serif;fill:var(--text-secondary)}
+.chart-svg .axis-title{font-size:11.5px;fill:var(--text-primary)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.8rem;color:var(--text-primary);margin:.2rem 0 .3rem}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.legend i.sq{height:10px;width:10px;border-radius:2px}
+.legend i.dash{background:none!important;border-top:2px dashed currentColor;height:0}
+#viz-tip{position:fixed;pointer-events:none;z-index:50;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;padding:.4rem .55rem;font:400 .78rem/1.4 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap}
+#viz-tip b{font-weight:650}
+details.dataview{font:400 .8rem/1.3 system-ui,sans-serif;margin-top:.3rem}
+details.dataview summary{cursor:pointer;color:var(--text-secondary)}
+.footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--border);font:400 .82rem/1.5 system-ui,sans-serif;color:var(--text-secondary)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
+.theme-toggle{position:fixed;top:.8rem;right:.8rem;z-index:40}
+</style>
+<title>HW 5 — Riemann vs Lebesgue integration; numerical computation of the normal CDF</title>
+</head><body><div class="wrap">
+
+<header class="hw">
+  <div class="kicker">Statistics for Cybersecurity · Homework 5 · A.Y. 2026/27</div>
+  <h1>Riemann vs Lebesgue integration, and computing Φ(z) when no formula exists</h1>
+  <p class="lede">Exercise 1 integrates by slicing the <em>domain</em> (Riemann) and by slicing the <em>range</em> into level sets (Lebesgue), on regular and pathological functions. Exercise 2 computes the standard normal CDF with six numerical methods against 20-digit reference values, and explains through Liouville's theorem why numerical methods are unavoidable.</p>
+</header>
+<div class="box warn"><span class="t">Scope</span>The official wording of this assignment was not available. The page follows the reconstructed brief: compare Riemann and Lebesgue numerically on regular and pathological examples (Dirichlet, Thomae), then approximate Φ(z), discuss error and convergence, the link with erf, and Liouville's theorem.</div>
+
+<nav class="toc"><b>Contents</b><ol>
+  <li><a href="#a1">Ex. 1 · Two ways to slice an area</a></li>
+  <li><a href="#a2">Ex. 1 · Numerical comparison on regular functions</a></li>
+  <li><a href="#a3">Ex. 1 · Pathological examples: Dirichlet and Thomae</a></li>
+  <li><a href="#a4">Ex. 1 · Why probability uses Lebesgue</a></li>
+  <li><a href="#b1">Ex. 2 · Φ, erf and Liouville's theorem</a></li>
+  <li><a href="#b2">Ex. 2 · Six numerical methods</a></li>
+  <li><a href="#b3">Ex. 2 · Error and convergence</a></li>
+  <li><a href="#b4">Ex. 2 · Tails and cancellation</a></li>
+</ol></nav>
+
+<h2>Exercise 1 — Riemann and Lebesgue integration</h2>
+<h3 id="a1">1.1 Two ways to slice an area</h3>
+<div class="grid2">
+<div class="box def"><span class="t">Riemann: partition the domain</span>Split \([a,b]\) into intervals \(I_k\) of width \(\Delta x\). Then \(\sum_k f(\xi_k)\,\Delta x\), with lower/upper Darboux sums \(L = \sum \inf_{I_k} f\,\Delta x\) and \(U = \sum \sup_{I_k} f\,\Delta x\). The function is integrable iff \(U - L \to 0\). Lebesgue's criterion: iff \(f\) is bounded and continuous almost everywhere.</div>
+<div class="box def"><span class="t">Lebesgue: partition the range</span>Split the values into levels \(0 = y_0 &lt; y_1 &lt; \dots\). Then \(\sum_j y_j\,\mu\big(\{x : y_j \le f(x) &lt; y_{j+1}\}\big)\), i.e. value × <em>measure of the level set</em>. Equivalently (layer-cake), \(\int f\,d\mu = \int_0^\infty \mu(\{f > t\})\,dt\) for \(f \ge 0\). It only needs to know <em>how much</em> of the domain sits at each height, not <em>where</em>.</div>
+</div>
+<p>Lebesgue's own analogy: Riemann counts coins in the order they come out of the purse; Lebesgue first sorts them by value and then counts how many of each. The sorting is what makes the method work for very irregular functions and for abstract spaces (probability spaces) that have no "left to right" order.</p>
+<div class="panel">
+  <div class="controls">
+    <label>Function<select id="fsel">
+      <option value="sq">x² on [0,1]</option><option value="sin">sin x on [0,π]</option><option value="gauss" selected>e^(−x²/2) on [−3,3]</option><option value="step">step: 0.3 on [0,½), 1 on [½,1]</option><option value="spike">√|x−0.3| · sin²(20x) on [0,1]</option>
+    </select></label>
+    <label>pieces (intervals or levels)<input id="K" type="range" min="2" max="40" value="8"></label><span id="Kv" style="font:600 1rem var(--mono)">8</span>
+  </div>
+  <div class="grid2"><div id="pRie"></div><div id="pLeb"></div></div>
+  <p class="small" id="picT"></p>
+</div>
+
+<h3 id="a2">1.2 Numerical comparison: accuracy and effort</h3>
+<p class="small">Riemann: left and midpoint rules with \(N\) intervals (\(N\) evaluations). Lebesgue: \(K\) levels. The level-set measures \(\mu(\{f > t\})\) are computed in two ways: (a) exactly, by solving \(f(x) = t\) with bisection on monotone pieces, and (b) by Monte Carlo, drawing \(x\) from the uniform measure and counting the fraction with \(f(x) > t\). Effort = number of function evaluations.</p>
+<div id="conv"></div><div id="convTab"></div>
+<p class="small" id="convT"></p>
+
+<h3 id="a3">1.3 Pathological examples</h3>
+<h4>Dirichlet function \(\mathbf 1_{\mathbb Q}\) on \([0,1]\): 1 on rationals, 0 on irrationals</h4>
+<p>Every interval contains both rationals and irrationals, so for <em>every</em> partition \(L = 0\) and \(U = 1\). The gap never closes and the function is not Riemann integrable. For Lebesgue, the level set \(\{f = 1\} = \mathbb Q \cap [0,1]\) is countable. Enumerate it \(q_1, q_2, \dots\) and cover \(q_n\) by an interval of length \(\varepsilon 2^{-n}\). The total length is at most \(\varepsilon\) for any \(\varepsilon\), so \(\mu(\mathbb Q \cap [0,1]) = 0\) and \(\int \mathbf 1_{\mathbb Q}\,d\mu = 1\cdot 0 + 0 \cdot 1 = 0\).</p>
+<div class="panel"><div class="controls"><label>ε<input id="eps" type="number" value="0.5" step="0.1" min="0.01" max="1"></label><label>rationals p/q with q ≤<input id="Q" type="number" value="12" min="2" max="60"></label></div><div id="cover"></div><p class="small" id="coverT"></p></div>
+<p class="small"><b>A computer cannot even see this function.</b> Every floating-point number is a dyadic rational, so evaluating \(\mathbf 1_{\mathbb Q}\) at any computed point returns 1, and numerical Riemann sums give 1 while the true value is 0. Whether the integral is 0 is decided by measure theory, not by sampling.</p>
+
+<h4>Thomae's (popcorn) function: \(f(p/q) = 1/q\) in lowest terms, \(f = 0\) on irrationals</h4>
+<p>Discontinuous at every rational and continuous at every irrational. The discontinuities have measure zero, so by Lebesgue's criterion it <em>is</em> Riemann integrable, with integral 0. Below, the upper Darboux sums are computed exactly: on \([a,b]\), \(\sup f = 1/q^*\), where \(q^*\) is the smallest denominator with a fraction \(p/q^* \in [a,b]\). The lower sums are 0.</p>
+<div class="grid2"><div id="thomae"></div><div id="thomaeU"></div></div>
+<p class="small" id="thomT"></p>
+
+<h3 id="a4">1.4 Why probability uses Lebesgue</h3>
+<p>\(\mathbb E[X] = \int_\Omega X\,dP\) is a Lebesgue integral over an abstract sample space with no geometry. "Partition the range" is the only option there: \(\mathbb E[X] = \sum_j y_j P(X = y_j)\) for discrete \(X\), and \(\mathbb E[X] = \int_0^\infty P(X > t)\,dt\) for \(X \ge 0\). The second is the layer-cake formula; mean time-to-compromise and mean outage length are computed exactly this way from survival curves. The Lebesgue integral also gives the convergence theorems (monotone and dominated convergence) that justify swapping limits and expectations in the proofs of the LLN and CLT.</p>
+
+<h2>Exercise 2 — Numerical computation of the normal CDF</h2>
+<h3 id="b1">2.1 Φ, erf, and why there is no closed form</h3>
+$$\Phi(z) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{z} e^{-t^2/2}\,dt = \frac12\Big(1 + \operatorname{erf}\frac{z}{\sqrt 2}\Big),\qquad \operatorname{erf}(x) = \frac{2}{\sqrt\pi}\int_0^x e^{-t^2}dt .$$
+<div class="box thm"><span class="t">Liouville (1835); in modern form, the Risch criterion</span>If \(f, g\) are rational functions and \(g\) is non-constant, then \(\int f e^{g}\,dx\) is elementary iff there is a rational function \(R\) with \(f = R' + R g'\). For \(\int e^{-x^2}dx\): \(f = 1\), \(g = -x^2\), so we would need \(R' - 2xR = 1\). Suppose \(R = P/Q\) is rational. If \(Q\) had a root \(x_0\) of multiplicity \(k\), then \(R'\) has a pole of order \(k+1\) there and \(2xR\) one of order at most \(k\), so the left side has a pole while the right side does not. Hence \(R\) is a polynomial. If \(\deg R = d \ge 0\), then \(\deg(R' - 2xR) = d+1 \ge 1 \neq 0 = \deg 1\). If \(R = 0\), the left side is 0. No solution exists, so \(\int e^{-x^2}dx\) is not an elementary function.</div>
+<p>So erf (and Φ) is a genuinely new transcendental function. Every value of Φ used in statistics (p-values, confidence levels, z-tables) comes from a numerical method: quadrature, series, continued fractions or rational approximations. The question is only <em>which</em> method is accurate and cheap in which range of \(z\).</p>
+
+<h3 id="b2">2.2 Six methods</h3>
+<ol>
+<li><b>Composite trapezoid</b> on \(\int_0^{|z|}\varphi\), \(N\) panels: error \(O(N^{-2})\).</li>
+<li><b>Composite Simpson</b>: error \(O(N^{-4})\).</li>
+<li><b>Taylor series</b> \(\operatorname{erf}x = \frac{2}{\sqrt\pi}\sum_{n\ge0}\frac{(-1)^n x^{2n+1}}{n!(2n+1)}\): converges for all \(x\), but the terms grow to about \(e^{x^2}\) before they shrink, so for large \(x\) cancellation destroys accuracy.</li>
+<li><b>Continued fraction</b> (Laplace) for the tail: \(1-\Phi(z) = \varphi(z)\,\cfrac{1}{z+\cfrac{1}{z+\cfrac{2}{z+\cfrac{3}{z+\cdots}}}}\), \(z>0\). Excellent for large \(z\), slow near 0.</li>
+<li><b>Abramowitz–Stegun 26.2.17</b>: a 5-term rational polynomial in \(t = 1/(1+0.2316419z)\), \(|\varepsilon| &lt; 7.5\cdot10^{-8}\), constant cost.</li>
+<li><b>Monte Carlo</b>: the fraction of \(N\) standard normal draws \(\le z\). Error \(\sqrt{\Phi(1-\Phi)/N}\): universal but slow.</li>
+</ol>
+<div class="panel"><div class="controls"><label>z<input id="z" type="number" value="1.96" step="0.01"></label><label>N (panels / terms / samples)<input id="Nn" type="number" value="16" min="2" max="1000000"></label><button id="zgo">Compute</button></div><div id="zTab"></div></div>
+
+<h3 id="b3">2.3 Error and convergence</h3>
+<div class="grid2"><div id="errN"></div><div id="errZ"></div></div>
+<p class="small" id="errT"></p>
+
+<h3 id="b4">2.4 Tails and catastrophic cancellation</h3>
+<div id="tailTab"></div>
+<p class="small">For \(z = 8\), \(1 - \Phi(8) = 6.2\cdot10^{-16}\). Computing \(\Phi(8)\) and subtracting it from 1 leaves at most one significant digit, because double precision resolves 1 only to \(1.1\cdot10^{-16}\). The continued fraction, or \(\Phi(z) = \frac12\operatorname{erfc}(-z/\sqrt2)\) with erfc computed directly, evaluates the tail itself and keeps full <em>relative</em> accuracy. This matters in security analytics: anomaly-detection thresholds and the p-values of very rare events live in exactly this tail.</p>
+
+<div class="footer">References: H. Lebesgue, <em>Intégrale, longueur, aire</em> (1902) · W. Rudin, <em>Real and Complex Analysis</em>, ch. 1–2 · J. Liouville, J. École Polytechnique (1835); R. Risch, Trans. AMS 139 (1969); M. Rosenlicht, <em>Integration in finite terms</em>, Amer. Math. Monthly 79 (1972) · M. Abramowitz, I. Stegun, <em>Handbook of Mathematical Functions</em>, 26.2.17 · W. J. Cody (1969), rational Chebyshev approximations for erf · reference values computed with mpmath at 40 digits.</div>
+</div>
+
+<script>/* ===== Shared helpers for the Statistics-for-Cybersecurity homework pages =====
+   H.rng / H.randn ............ seeded PRNG (mulberry32) and Gaussian sampler
+   H.mean / H.variance / ...... descriptive statistics, Pearson, Spearman
+   H.gammaP / H.chi2sf / ... .. special functions and distribution tails
+   H.chart / H.heatmap ........ dependency-free SVG charts with hover tooltips
+*/
+const H = {};
+(function () {
+  "use strict";
+  // ---------- random numbers ----------
+  H.rng = function (seed) {
+    let a = (seed >>> 0) || 0x9e3779b9;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+  H.randn = function (u) { // Box-Muller (one value per call; simple and exact)
+    let a = 0; while (a === 0) a = u();
+    return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * u());
+  };
+  H.randexp = (u, rate) => -Math.log(1 - u()) / rate;
+
+  // ---------- descriptive statistics ----------
+  H.sum = a => { let s = 0; for (const v of a) s += v; return s; };
+  H.mean = a => H.sum(a) / a.length;
+  H.variance = function (a, ddof = 1) { // Welford, numerically stable
+    let n = 0, m = 0, ss = 0;
+    for (const x of a) { n++; const d = x - m; m += d / n; ss += d * (x - m); }
+    return ss / (n - ddof);
+  };
+  H.sd = (a, ddof = 1) => Math.sqrt(H.variance(a, ddof));
+  H.pearson = function (x, y) {
+    const n = x.length, mx = H.mean(x), my = H.mean(y);
+    let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < n; i++) { const dx = x[i] - mx, dy = y[i] - my; sxy += dx * dy; sxx += dx * dx; syy += dy * dy; }
+    return sxy / Math.sqrt(sxx * syy);
+  };
+  H.rank = function (a) { // average ranks for ties
+    const idx = a.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0]);
+    const r = new Array(a.length);
+    for (let i = 0; i < idx.length;) {
+      let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+      const avg = (i + j) / 2 + 1; for (let k = i; k <= j; k++) r[idx[k][1]] = avg; i = j + 1;
+    }
+    return r;
+  };
+  H.spearman = (x, y) => H.pearson(H.rank(x), H.rank(y));
+  H.quantile = function (sorted, q) {
+    const pos = (sorted.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+  };
+  H.hist = function (data, nb, lo, hi) {
+    if (lo === undefined) { lo = Infinity; hi = -Infinity; for (const v of data) { if (v < lo) lo = v; if (v > hi) hi = v; } }
+    if (hi === lo) hi = lo + 1;
+    const w = (hi - lo) / nb, c = new Array(nb).fill(0);
+    for (const v of data) { let b = Math.floor((v - lo) / w); if (b === nb && v === hi) b = nb - 1; if (b >= 0 && b < nb) c[b]++; }
+    return { lo, hi, w, counts: c, bins: c.map((k, i) => [lo + i * w, lo + (i + 1) * w, k]) };
+  };
+
+  // ---------- special functions ----------
+  H.lnGamma = function (z) { // Lanczos, |rel err| < 1e-14
+    const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+      -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - H.lnGamma(1 - z);
+    z -= 1; let x = c[0]; for (let i = 1; i < g + 2; i++) x += c[i] / (z + i);
+    const t = z + g + 0.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+  };
+  H.gammaP = function (a, x) { // regularized lower incomplete gamma
+    if (x <= 0) return 0;
+    if (x < a + 1) { // series
+      let ap = a, sum = 1 / a, del = sum;
+      for (let n = 0; n < 1000; n++) { ap++; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 1e-15) break; }
+      return sum * Math.exp(-x + a * Math.log(x) - H.lnGamma(a));
+    }
+    return 1 - H.gammaQ(a, x);
+  };
+  H.gammaQ = function (a, x) { // regularized upper incomplete gamma (Lentz continued fraction)
+    if (x < a + 1) return 1 - H.gammaP(a, x);
+    const FP = 1e-300; let b = x + 1 - a, c = 1 / FP, d = 1 / b, h = d;
+    for (let i = 1; i < 1000; i++) {
+      const an = -i * (i - a); b += 2;
+      d = an * d + b; if (Math.abs(d) < FP) d = FP; c = b + an / c; if (Math.abs(c) < FP) c = FP;
+      d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-15) break;
+    }
+    return Math.exp(-x + a * Math.log(x) - H.lnGamma(a)) * h;
+  };
+  H.chi2sf = (x, k) => H.gammaQ(k / 2, x / 2);           // P(χ²_k > x)
+  H.erf = x => x >= 0 ? H.gammaP(0.5, x * x) : -H.gammaP(0.5, x * x);
+  H.erfc = x => x >= 0 ? H.gammaQ(0.5, x * x) : 1 + H.gammaP(0.5, x * x);
+  H.normCdf = z => 0.5 * H.erfc(-z / Math.SQRT2);
+  H.normPdf = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+  H.ksPvalue = function (D, n) { // asymptotic Kolmogorov distribution with Stephens' correction
+    const sn = Math.sqrt(n), l = (sn + 0.12 + 0.11 / sn) * D;
+    if (l < 0.2) return 1;
+    let s = 0; for (let j = 1; j < 200; j++) { const t = 2 * (j % 2 ? 1 : -1) * Math.exp(-2 * j * j * l * l); s += t; if (Math.abs(t) < 1e-12) break; }
+    return Math.min(1, Math.max(0, s));
+  };
+  H.ks = function (data, cdf) { // returns {D, p}
+    const s = Float64Array.from(data).sort(), n = s.length; let D = 0;
+    for (let i = 0; i < n; i++) { const F = cdf(s[i]); D = Math.max(D, (i + 1) / n - F, F - i / n); }
+    return { D, p: H.ksPvalue(D, n) };
+  };
+  H.chi2test = function (obs, exp, ddofExtra = 0) { // pools nothing: caller must ensure exp >= 5
+    let x = 0; for (let i = 0; i < obs.length; i++) x += (obs[i] - exp[i]) ** 2 / exp[i];
+    const df = obs.length - 1 - ddofExtra; return { stat: x, df, p: H.chi2sf(x, df) };
+  };
+  H.logFact = n => H.lnGamma(n + 1);
+
+  // ---------- formatting ----------
+  H.fmt = function (v, d = 4) {
+    if (v === null || v === undefined || Number.isNaN(v)) return "–";
+    if (!isFinite(v)) return v > 0 ? "∞" : "−∞";
+    const a = Math.abs(v);
+    if (a !== 0 && (a < Math.max(1e-3, 10 ** -d) || a >= 1e6)) return v.toExponential(Math.max(1, d - 2)).replace("-", "−");
+    return (+v.toFixed(d)).toString().replace("-", "−");
+  };
+  H.p = v => (v < 1e-4 ? "< 0.0001" : H.fmt(v, 4));
+  H.$ = s => document.querySelector(s);
+  H.el = function (tag, attrs = {}, html) {
+    const e = document.createElement(tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (html !== undefined) e.innerHTML = html; return e;
+  };
+  H.table = function (target, headers, rows, opts = {}) {
+    const t = typeof target === "string" ? H.$(target) : target;
+    const cls = opts.leftCols || [];
+    let h = `<table class="data"><thead><tr>${headers.map((x, i) => `<th class="${cls.includes(i) ? "l" : ""}">${x}</th>`).join("")}</tr></thead><tbody>`;
+    for (const r of rows) h += `<tr>${r.map((x, i) => `<td class="${cls.includes(i) ? "txt" : ""}">${x}</td>`).join("")}</tr>`;
+    t.innerHTML = (opts.scroll ? '<div class="scroll">' : "") + h + "</tbody></table>" + (opts.scroll ? "</div>" : "");
+  };
+  H.css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  H.color = i => `var(--s${(i % 4) + 1})`;
+
+  // ---------- tooltip ----------
+  let tip;
+  function showTip(html, ev) {
+    if (!tip) { tip = H.el("div", { id: "viz-tip" }); document.body.appendChild(tip); }
+    tip.innerHTML = html; tip.style.display = "block";
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = ev.clientX + 14, y = ev.clientY + 14;
+    if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+    if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  function hideTip() { if (tip) tip.style.display = "none"; }
+
+  // ---------- scales ----------
+  function niceStep(span, n) {
+    const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag;
+    return (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag;
+  }
+  function ticks(lo, hi, n) {
+    if (hi === lo) return [lo];
+    const s = niceStep(hi - lo, n), out = [];
+    for (let v = Math.ceil(lo / s - 1e-9) * s; v <= hi + s * 1e-9; v += s) out.push(+v.toPrecision(12));
+    return out;
+  }
+  function tickFmt(v) {
+    const a = Math.abs(v);
+    if (a !== 0 && (a >= 1e5 || a < 1e-3)) return v.toExponential(0).replace("-", "−");
+    return (+v.toPrecision(6)).toString().replace("-", "−");
+  }
+
+  /* H.chart(target, opts)
+     opts.series: [{name, type:'line'|'step'|'dot'|'hist'|'bar'|'area', data, color, dash, width, r, opacity}]
+       line/step/dot/area: data = [[x,y],...]   hist: [[x0,x1,y],...]   bar (categorical): [y0,y1,...]
+     opts.x/y: {label, min, max, fmt, ticks}; opts.categories: [...] for 'bar'
+     opts.hlines/vlines: [{v, label, dash}]  */
+  H.chart = function (target, o) {
+    const root = typeof target === "string" ? H.$(target) : target;
+    const W = o.width || Math.max(320, Math.min(980, root.clientWidth || 720)), Hh = o.height || 300;
+    const m = Object.assign({ t: 14, r: 18, b: 46, l: 62 }, o.margin || {});
+    const pw = W - m.l - m.r, ph = Hh - m.t - m.b;
+    const series = o.series.filter(s => s && s.data && s.data.length);
+    const cats = o.categories;
+    let xmin = o.x && o.x.min, xmax = o.x && o.x.max, ymin = o.y && o.y.min, ymax = o.y && o.y.max;
+    if (!cats && (xmin === undefined || xmax === undefined)) {
+      let a = Infinity, b = -Infinity;
+      for (const s of series) for (const d of s.data) { if (s.type === "hist") { a = Math.min(a, d[0]); b = Math.max(b, d[1]); } else { a = Math.min(a, d[0]); b = Math.max(b, d[0]); } }
+      if (xmin === undefined) xmin = a; if (xmax === undefined) xmax = b;
+    }
+    if (ymin === undefined || ymax === undefined) {
+      let a = Infinity, b = -Infinity;
+      for (const s of series) for (const d of s.data) { const y = s.type === "hist" ? d[2] : s.type === "bar" ? d : d[1]; if (isFinite(y)) { a = Math.min(a, y); b = Math.max(b, y); } }
+      if (series.some(s => s.type === "hist" || s.type === "bar")) a = Math.min(a, 0);
+      const pad = (b - a) * 0.06 || 1;
+      if (ymin === undefined) ymin = a >= 0 && a - pad < 0 ? 0 : a - pad;
+      if (ymax === undefined) ymax = b + pad;
+    }
+    const X = cats ? (i => m.l + (i + 0.5) * pw / cats.length) : (v => m.l + (v - xmin) / (xmax - xmin) * pw);
+    const Y = v => m.t + ph - (v - ymin) / (ymax - ymin) * ph;
+    const ns = "http://www.w3.org/2000/svg";
+    let s = `<svg class="chart-svg" viewBox="0 0 ${W} ${Hh}" xmlns="${ns}" role="img" aria-label="${(o.title || "chart").replace(/"/g, "")}">`;
+    // grid + y ticks
+    const yt = (o.y && o.y.ticks) || ticks(ymin, ymax, 5), yf = (o.y && o.y.fmt) || tickFmt;
+    for (const v of yt) s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${yf(v)}</text>`;
+    // x ticks
+    if (cats) {
+      const every = Math.ceil(cats.length / Math.floor(pw / 34));
+      cats.forEach((c, i) => { if (i % every === 0) s += `<text x="${X(i)}" y="${m.t + ph + 16}" text-anchor="middle">${c}</text>`; });
+    } else {
+      const xt = (o.x && o.x.ticks) || ticks(xmin, xmax, Math.max(4, Math.floor(pw / 70))), xf = (o.x && o.x.fmt) || tickFmt;
+      for (const v of xt) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t + ph}" y2="${m.t + ph + 4}" stroke="var(--axis)"/><text x="${X(v)}" y="${m.t + ph + 16}" text-anchor="middle">${xf(v)}</text>`;
+    }
+    s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" stroke="var(--axis)"/>`;
+    if (o.x && o.x.label) s += `<text class="axis-title" x="${m.l + pw / 2}" y="${Hh - 8}" text-anchor="middle">${o.x.label}</text>`;
+    if (o.y && o.y.label) s += `<text class="axis-title" transform="translate(14 ${m.t + ph / 2}) rotate(-90)" text-anchor="middle">${o.y.label}</text>`;
+    s += `<clipPath id="clip${++H._cid}"><rect x="${m.l}" y="${m.t - 2}" width="${pw}" height="${ph + 4}"/></clipPath><g clip-path="url(#clip${H._cid})">`;
+    // series
+    const nb = series.filter(q => q.type === "bar").length; let bi = 0;
+    series.forEach((q, si) => {
+      const col = q.color || H.color(si), op = q.opacity === undefined ? 1 : q.opacity;
+      if (q.type === "hist") {
+        for (const d of q.data) {
+          const x0 = X(d[0]), x1 = X(d[1]), gap = Math.min(2, (x1 - x0) * 0.15);
+          const y0 = Y(Math.max(ymin, 0)), y1 = Y(d[2]);
+          s += `<rect x="${x0 + gap / 2}" y="${Math.min(y0, y1)}" width="${Math.max(0.5, x1 - x0 - gap)}" height="${Math.abs(y0 - y1)}" fill="${col}" fill-opacity="${q.opacity === undefined ? 0.85 : op}" rx="${Math.min(2, (x1 - x0) / 4)}"/>`;
+        }
+      } else if (q.type === "bar") {
+        const bw = pw / cats.length * 0.8 / nb, off = -pw / cats.length * 0.4 + bi * bw;
+        q.data.forEach((v, i) => {
+          const x0 = X(i) + off, y0 = Y(Math.max(ymin, 0)), y1 = Y(v);
+          s += `<rect x="${x0 + 1}" y="${Math.min(y0, y1)}" width="${Math.max(0.5, bw - 2)}" height="${Math.abs(y0 - y1)}" fill="${col}" rx="${Math.min(3, bw / 4)}"/>`;
+        });
+        bi++;
+      } else if (q.type === "dot") {
+        const r = q.r || 3;
+        for (const d of q.data) s += `<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="${r}" fill="${col}" fill-opacity="${q.opacity === undefined ? 0.75 : op}"/>`;
+      } else {
+        let path = "", brk = true;                 // a non-finite y breaks the line (starts a new sub-path)
+        q.data.forEach((d, i) => {
+          if (!isFinite(d[1])) { brk = true; return; }
+          if (q.type === "step" && i > 0 && !brk) path += `L${X(d[0])},${Y(q.data[i - 1][1])}`;
+          path += (brk ? "M" : "L") + X(d[0]) + "," + Y(d[1]); brk = false;
+        });
+        if (q.type === "area") s += `<path d="${path}L${X(q.data[q.data.length - 1][0])},${Y(Math.max(ymin, 0))}L${X(q.data[0][0])},${Y(Math.max(ymin, 0))}Z" fill="${col}" fill-opacity="0.15"/>`;
+        s += `<path d="${path}" fill="none" stroke="${col}" stroke-width="${q.width || 2}" stroke-opacity="${op}" stroke-linejoin="round" stroke-linecap="round" ${q.dash ? `stroke-dasharray="${q.dash}"` : ""}/>`;
+      }
+    });
+    for (const h of o.hlines || []) s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(h.v)}" y2="${Y(h.v)}" stroke="${h.color || "var(--text-secondary)"}" stroke-width="1.5" stroke-dasharray="${h.dash || "5 4"}"/>` + (h.label ? `<text x="${m.l + pw - 4}" y="${Y(h.v) - 5}" text-anchor="end">${h.label}</text>` : "");
+    for (const v of o.vlines || []) s += `<line x1="${X(v.v)}" x2="${X(v.v)}" y1="${m.t}" y2="${m.t + ph}" stroke="${v.color || "var(--text-secondary)"}" stroke-width="1.5" stroke-dasharray="${v.dash || "5 4"}"/>` + (v.label ? `<text x="${X(v.v) + 4}" y="${m.t + 10 + (v.dy || 0)}">${v.label}</text>` : "");
+    s += `</g><line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" stroke="var(--axis)" stroke-width="1" visibility="hidden"/>`;
+    s += `<rect class="hit" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/></svg>`;
+    // legend
+    const named = series.filter(q => q.name);
+    let leg = "";
+    if (named.length >= 2 || o.legend) leg = `<div class="legend">${named.map(q => {
+      const col = q.color || H.color(series.indexOf(q));
+      const shape = q.type === "hist" || q.type === "bar" ? "sq" : q.dash ? "dash" : "";
+      return `<span style="color:${col}"><i class="${shape}" style="background:${col}"></i><span style="color:var(--text-primary)">${q.name}</span></span>`;
+    }).join("")}</div>`;
+    let tbl = "";
+    if (o.table !== false) {
+      const rows = [];
+      for (const q of series) {
+        const take = q.data.length > 120 ? q.data.filter((_, i) => i % Math.ceil(q.data.length / 120) === 0) : q.data;
+        for (const d of take) rows.push(`<tr><td class="txt">${q.name || ""}</td><td>${q.type === "bar" ? cats[q.data.indexOf(d)] : q.type === "hist" ? `[${H.fmt(d[0], 3)}, ${H.fmt(d[1], 3)})` : H.fmt(d[0], 4)}</td><td>${H.fmt(q.type === "hist" ? d[2] : q.type === "bar" ? d : d[1], 5)}</td></tr>`);
+      }
+      tbl = `<details class="dataview"><summary>Data table</summary><div class="scroll"><table class="data"><thead><tr><th class="l">series</th><th>${(o.x && o.x.label) || "x"}</th><th>${(o.y && o.y.label) || "y"}</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
+    }
+    root.innerHTML = `<figure class="chart">${o.title ? `<div class="ttl">${o.title}</div>` : ""}${leg}${s}${tbl}${o.caption ? `<figcaption>${o.caption}</figcaption>` : ""}</figure>`;
+    // hover
+    const svg = root.querySelector("svg"), hit = svg.querySelector(".hit"), xh = svg.querySelector(".xh");
+    const xf = (o.x && o.x.fmt) || (v => H.fmt(v, 4)), yfm = (o.y && o.y.fmt) || (v => H.fmt(v, 4));
+    hit.addEventListener("mousemove", ev => {
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      let html = "";
+      if (cats) {
+        const i = Math.max(0, Math.min(cats.length - 1, Math.floor((p.x - m.l) / pw * cats.length)));
+        html = `<b>${cats[i]}</b>` + series.map(q => `<br>${q.name ? q.name + ": " : ""}${yfm(q.data[i])}`).join("");
+        xh.setAttribute("visibility", "hidden");
+      } else {
+        const xv = xmin + (p.x - m.l) / pw * (xmax - xmin);
+        const dots = series.filter(q => q.type === "dot");
+        if (dots.length && series.every(q => q.type === "dot")) {
+          let best = null, bd = 1e9;
+          for (const q of dots) for (const d of q.data) { const dd = (X(d[0]) - p.x) ** 2 + (Y(d[1]) - p.y) ** 2; if (dd < bd) { bd = dd; best = [q, d]; } }
+          if (best && bd < 400) html = `${best[0].name ? `<b>${best[0].name}</b><br>` : ""}${(o.x && o.x.label) || "x"}: ${xf(best[1][0])}<br>${(o.y && o.y.label) || "y"}: ${yfm(best[1][1])}${best[1][2] !== undefined ? `<br>${best[1][2]}` : ""}`;
+          xh.setAttribute("visibility", "hidden");
+        } else {
+          const parts = [];
+          for (const q of series) {
+            if (q.type === "hist") { const d = q.data.find(d => xv >= d[0] && xv < d[1]); if (d) parts.push(`${q.name ? q.name + " " : ""}[${xf(d[0])}, ${xf(d[1])}): <b>${yfm(d[2])}</b>`); }
+            else if (q.type !== "dot" && !q.noTip) {
+              let best = null, bd = Infinity; for (const d of q.data) { const dd = Math.abs(d[0] - xv); if (dd < bd) { bd = dd; best = d; } }
+              if (best) parts.push(`${q.name ? q.name + ": " : ""}<b>${yfm(best[1])}</b> <span class="muted">(${(o.x && o.x.label) || "x"} = ${xf(best[0])})</span>`);
+            }
+          }
+          html = parts.join("<br>");
+          xh.setAttribute("x1", p.x); xh.setAttribute("x2", p.x); xh.setAttribute("visibility", "visible");
+        }
+      }
+      if (html) showTip(html, ev); else hideTip();
+    });
+    hit.addEventListener("mouseleave", () => { hideTip(); xh.setAttribute("visibility", "hidden"); });
+  };
+  H._cid = 0;
+
+  // sequential blue ramp (light -> dark); diverging blue <-> red with grey midpoint
+  const RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
+  function hex2rgb(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
+  function lerpRamp(ramp, t) {
+    t = Math.max(0, Math.min(1, t)); const f = t * (ramp.length - 1), i = Math.min(ramp.length - 2, Math.floor(f)), u = f - i;
+    const a = hex2rgb(ramp[i]), b = hex2rgb(ramp[i + 1]);
+    return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * u)).join(",")})`;
+  }
+  H.seq = t => lerpRamp(RAMP, t);
+  H.div = t => t < 0.5 ? lerpRamp(["#0e3d7e", "#338ced", "#9dc8f7", "#efefef"], t * 2) : lerpRamp(["#efefef", "#f5a3a3", "#ec4647", "#a51d1e"], (t - 0.5) * 2);
+
+  /* H.heatmap(target, {matrix, rowLabels, colLabels, min, max, title, caption, xLabel, yLabel, fmt, diverging}) */
+  H.heatmap = function (target, o) {
+    const root = typeof target === "string" ? H.$(target) : target;
+    const R = o.matrix.length, C = o.matrix[0].length;
+    let mn = o.min, mx = o.max;
+    if (mn === undefined || mx === undefined) { const all = o.matrix.flat(); if (mn === undefined) mn = Math.min(...all); if (mx === undefined) mx = Math.max(...all); }
+    const cell = Math.max(10, Math.min(44, Math.floor(640 / C))), ml = 64, mt = 10, mb = 44;
+    const W = ml + C * cell + 90, Hh = mt + R * cell + mb, fmt = o.fmt || (v => H.fmt(v, 3));
+    let s = `<svg class="chart-svg" viewBox="0 0 ${W} ${Hh}" style="max-width:${W}px" role="img" aria-label="${o.title || "heatmap"}">`;
+    for (let i = 0; i < R; i++) for (let j = 0; j < C; j++) {
+      const v = o.matrix[i][j], t = (v - mn) / (mx - mn || 1);
+      s += `<rect data-i="${i}" data-j="${j}" x="${ml + j * cell + 1}" y="${mt + i * cell + 1}" width="${cell - 2}" height="${cell - 2}" rx="2" fill="${o.diverging ? H.div(t) : H.seq(t)}"/>`;
+      if (o.showValues && cell >= 34) s += `<text x="${ml + j * cell + cell / 2}" y="${mt + i * cell + cell / 2 + 4}" text-anchor="middle" style="fill:${t > 0.55 && !o.diverging ? "#fff" : "#191919"};font-size:10px;pointer-events:none">${fmt(v)}</text>`;
+    }
+    const every = Math.ceil(C / 24);
+    (o.colLabels || []).forEach((l, j) => { if (j % every === 0) s += `<text x="${ml + j * cell + cell / 2}" y="${mt + R * cell + 14}" text-anchor="middle">${l}</text>`; });
+    const everyR = Math.ceil(R / 24);
+    (o.rowLabels || []).forEach((l, i) => { if (i % everyR === 0) s += `<text x="${ml - 6}" y="${mt + i * cell + cell / 2 + 4}" text-anchor="end">${l}</text>`; });
+    if (o.xLabel) s += `<text class="axis-title" x="${ml + C * cell / 2}" y="${Hh - 6}" text-anchor="middle">${o.xLabel}</text>`;
+    if (o.yLabel) s += `<text class="axis-title" transform="translate(12 ${mt + R * cell / 2}) rotate(-90)" text-anchor="middle">${o.yLabel}</text>`;
+    // colour bar
+    const bx = ml + C * cell + 26, bh = R * cell;
+    for (let k = 0; k < 40; k++) s += `<rect x="${bx}" y="${mt + bh - (k + 1) * bh / 40}" width="12" height="${bh / 40 + 0.5}" fill="${o.diverging ? H.div(k / 39) : H.seq(k / 39)}"/>`;
+    s += `<text x="${bx + 16}" y="${mt + 9}">${fmt(mx)}</text><text x="${bx + 16}" y="${mt + bh}">${fmt(mn)}</text></svg>`;
+    root.innerHTML = `<figure class="chart">${o.title ? `<div class="ttl">${o.title}</div>` : ""}${s}${o.caption ? `<figcaption>${o.caption}</figcaption>` : ""}</figure>`;
+    root.querySelectorAll("rect[data-i]").forEach(r => {
+      r.addEventListener("mousemove", ev => { const i = +r.dataset.i, j = +r.dataset.j; showTip(`${o.yLabel || "row"}: <b>${(o.rowLabels || [])[i] ?? i}</b><br>${o.xLabel || "col"}: <b>${(o.colLabels || [])[j] ?? j}</b><br>value: <b>${fmt(o.matrix[i][j])}</b>`, ev); });
+      r.addEventListener("mouseleave", hideTip);
+    });
+  };
+
+  // theme toggle (respects OS setting until the reader chooses)
+  H.themeToggle = function () {
+    const b = H.el("button", { class: "ghost theme-toggle", "aria-label": "Toggle dark mode" }, "◐");
+    b.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+      document.dispatchEvent(new Event("themechange"));
+    };
+    document.body.appendChild(b);
+  };
+  // show the exact source of running functions (so displayed code == executed code)
+  H.showSource = function (target, fns) {
+    const t = typeof target === "string" ? H.$(target) : target;
+    t.innerHTML = "<pre><code>" + fns.map(f => f.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;")).join("\n\n") + "</code></pre>";
+  };
+})();
+</script>
+<script>
+"use strict";
+// ================= Exercise 1 =================
+const FUN = {
+  sq: { f: x => x * x, a: 0, b: 1, I: 1 / 3, name: "x²" },
+  sin: { f: Math.sin, a: 0, b: Math.PI, I: 2, name: "sin x" },
+  gauss: { f: x => Math.exp(-x * x / 2), a: -3, b: 3, I: 2.4998608894830950472, name: "e^(−x²/2)" },
+  step: { f: x => x < 0.5 ? 0.3 : 1, a: 0, b: 1, I: 0.65, name: "step" },
+  spike: { f: x => Math.sqrt(Math.abs(x - 0.3)) * Math.sin(20 * x) ** 2, a: 0, b: 1, I: null, name: "√|x−0.3|·sin²(20x)" },
+};
+// reference for "spike": Simpson with 2·10⁶ panels (smooth except an integrable cusp)
+FUN.spike.I = (() => { const F = FUN.spike, N = 2000000, h = (F.b - F.a) / N; let s = F.f(F.a) + F.f(F.b); for (let i = 1; i < N; i++) s += (i % 2 ? 4 : 2) * F.f(F.a + i * h); return s * h / 3; })();
+const riemann = (F, N, rule) => { const h = (F.b - F.a) / N; let s = 0; for (let k = 0; k < N; k++) s += F.f(F.a + (k + (rule === "mid" ? 0.5 : 0)) * h); return s * h; };
+// measure of {x : f(x) > t}: exact version scans a fine grid for sign changes of f − t and refines each crossing by bisection
+function levelMeasureExact(F, t, grid = 4000) {
+  const h = (F.b - F.a) / grid; let meas = 0, x0 = F.a, above = F.f(F.a) > t, start = above ? F.a : null; let evals = 1;
+  for (let i = 1; i <= grid; i++) {
+    const x1 = F.a + i * h, ab = F.f(x1) > t; evals++;
+    if (ab !== above) { let lo = x0, hi = x1; for (let it = 0; it < 40; it++) { const mid = (lo + hi) / 2; evals++; if ((F.f(mid) > t) === above) lo = mid; else hi = mid; } const c = (lo + hi) / 2; if (above) meas += c - start; else start = c; above = ab; }
+    x0 = x1;
+  }
+  if (above) meas += F.b - start; return { meas, evals };
+}
+function lebesgue(F, K, mode, u, M = 4000) {   // layer cake with K levels, midpoint rule in t
+  let fmax = 0; for (let i = 0; i <= 2000; i++) fmax = Math.max(fmax, F.f(F.a + i * (F.b - F.a) / 2000));
+  const dt = fmax / K; let s = 0, evals = 2001;
+  let xs = null; if (mode === "mc") { xs = Array.from({ length: M }, () => F.f(F.a + u() * (F.b - F.a))); evals += M; }
+  for (let j = 0; j < K; j++) {
+    const t = (j + 0.5) * dt;
+    if (mode === "mc") s += dt * (F.b - F.a) * xs.filter(v => v > t).length / M;
+    else { const r = levelMeasureExact(F, t, 400); s += dt * r.meas; evals += r.evals; }
+  }
+  return { v: s, evals };
+}
+function pictures() {
+  const F = FUN[H.$("#fsel").value], K = +H.$("#K").value; H.$("#Kv").textContent = K;
+  const xsF = Array.from({ length: 401 }, (_, i) => { const x = F.a + i * (F.b - F.a) / 400; return [x, F.f(x)]; });
+  const h = (F.b - F.a) / K, bars = Array.from({ length: K }, (_, k) => [F.a + k * h, F.a + (k + 1) * h, F.f(F.a + (k + 0.5) * h)]);
+  H.chart("#pRie", { title: `Riemann: ${K} vertical strips (midpoint)`, height: 240, series: [{ name: "strips", type: "hist", data: bars, color: "var(--s1)", opacity: 0.55 }, { name: F.name, type: "line", data: xsF, color: "var(--text-primary)" }], x: { label: "x" }, y: { label: "f(x)", min: 0 }, table: false });
+  let fmax = 0; xsF.forEach(p => fmax = Math.max(fmax, p[1])); const dt = fmax / K, layers = [];
+  for (let j = 0; j < K; j++) { const t = (j + 0.5) * dt, pts = xsF.filter(p => p[1] > t); layers.push({ name: j === 0 ? `level sets {f > t}, ${K} levels` : undefined, type: "line", noTip: true, color: "var(--s2)", width: 3, opacity: 0.75, data: [] });
+    // draw the level set as horizontal segments at height t
+    let run = null; xsF.forEach((p, i) => { const inS = p[1] > t; if (inS && !run) run = [p[0]]; if ((!inS || i === xsF.length - 1) && run) { layers[layers.length - 1].data.push([run[0], t], [p[0], t], [p[0], NaN]); run = null; } }); }
+  H.chart("#pLeb", { title: `Lebesgue: ${K} horizontal layers (measure of each level set)`, height: 240, series: [...layers.map(l => ({ ...l, data: l.data })), { name: F.name, type: "line", data: xsF, color: "var(--text-primary)" }], x: { label: "x" }, y: { label: "f(x)", min: 0 }, table: false });
+  const r = riemann(F, K, "mid"), l = lebesgue(F, K, "exact");
+  H.$("#picT").innerHTML = `With ${K} pieces: Riemann midpoint = ${H.fmt(r, 6)}, Lebesgue (layer cake) = ${H.fmt(l.v, 6)}, true value ${H.fmt(F.I, 8)}. Riemann asks "what is \\(f\\) <em>here</em>?" for each strip. Lebesgue asks "<em>how much</em> of the domain lies above height \\(t\\)?" for each layer.`;
+  if (window.__mathOK) renderMathInElement(H.$("#picT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
+}
+// fix line drawing of NaN separators in H.chart: the shared helper already skips non-finite y values (path restarts are emulated by NaN)
+function convergence() {
+  const F = FUN[H.$("#fsel").value], u = H.rng(5), Ns = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048], L = Math.log10;
+  const rows = Ns.map(N => {
+    const left = riemann(F, N, "left"), mid = riemann(F, N, "mid"), le = lebesgue(F, N, "exact"), lm = lebesgue(F, Math.min(N, 256), "mc", u, 20 * N);
+    return { N, left: Math.abs(left - F.I), mid: Math.abs(mid - F.I), le: Math.abs(le.v - F.I), leE: le.evals, lm: Math.abs(lm.v - F.I), lmE: lm.evals };
+  });
+  const lg = v => L(Math.max(v, 1e-16));
+  H.chart("#conv", { title: `Absolute error vs number of function evaluations: ${F.name}`, height: 300, series: [
+    { name: "Riemann, left", type: "line", data: rows.map(r => [L(r.N), lg(r.left)]), color: "var(--s4)" }, { name: "Riemann, midpoint", type: "line", data: rows.map(r => [L(r.N), lg(r.mid)]), color: "var(--s1)" },
+    { name: "Lebesgue, exact level sets", type: "line", data: rows.map(r => [L(r.leE), lg(r.le)]), color: "var(--s2)" }, { name: "Lebesgue, Monte Carlo measure", type: "line", data: rows.map(r => [L(r.lmE), lg(r.lm)]), color: "var(--s3)" }],
+    x: { label: "log₁₀ function evaluations" }, y: { label: "log₁₀ |error|" } });
+  H.table("#convTab", ["pieces N or K", "left error", "midpoint error", "Lebesgue exact error", "evals", "Lebesgue MC error", "evals"], rows.map(r => [r.N, H.fmt(r.left, 3), H.fmt(r.mid, 3), H.fmt(r.le, 3), r.leE.toLocaleString("en"), H.fmt(r.lm, 3), r.lmE.toLocaleString("en")]), { scroll: true });
+  H.$("#convT").innerHTML = `For smooth functions the midpoint rule converges as \\(O(N^{-2})\\) and is by far the cheapest. Riemann exploits the <em>geometry</em> of the domain (Taylor expansion between neighbouring points). The Lebesgue sum with \\(K\\) levels integrates \\(t \\mapsto \\mu(\\{f>t\\})\\) with the midpoint rule. That is \\(O(K^{-2})\\) only if this distribution function is smooth. Jumps (where \\(f\\) is flat, or at the value \\(f\\) takes on the boundary) and the square-root singularity at the maximum of \\(f\\) slow it to between \\(O(K^{-1})\\) and \\(O(K^{-1.5})\\), as the table shows for the Gaussian. Each level also needs the <em>measure</em> of a level set, which costs hundreds of evaluations even when found by bisection. With Monte Carlo measures the error stalls at \\(O(M^{-1/2})\\). On a computer Lebesgue is the more expensive method for ordinary integrands. Its advantage is conceptual: it integrates functions and spaces where Riemann sums do not converge or cannot be defined. For the step function both are exact once a strip boundary hits ½, which is the case for even \\(N\\).`;
+  if (window.__mathOK) renderMathInElement(H.$("#convT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
+}
+function gcd(a, b) { while (b) [a, b] = [b, a % b]; return a; }
+function coverUI() {
+  const eps = +H.$("#eps").value, Q = +H.$("#Q").value, rats = [];
+  for (let q = 1; q <= Q; q++) for (let p = 0; p <= q; p++) if (gcd(p, q) === 1) rats.push([p / q, `${p}/${q}`]);
+  const iv = rats.map((r, i) => [r[0] - eps * 2 ** -(i + 2), r[0] + eps * 2 ** -(i + 2), 1]);   // length ε·2^−n for the n-th rational (n = i + 1)
+  // union length
+  const sorted = iv.map(v => [Math.max(0, v[0]), Math.min(1, v[1])]).sort((a, b) => a[0] - b[0]); let tot = 0, cur = null;
+  for (const v of sorted) { if (!cur || v[0] > cur[1]) { if (cur) tot += cur[1] - cur[0]; cur = [...v]; } else cur[1] = Math.max(cur[1], v[1]); } if (cur) tot += cur[1] - cur[0];
+  H.chart("#cover", { title: `Covering the first ${rats.length} rationals in [0,1]: the n-th by an interval of length ε·2^(−n)`, height: 180, series: [{ name: "cover intervals", type: "hist", data: iv.map(v => [v[0], Math.max(v[1], v[0] + 0.0015), 1]), color: "var(--s2)", opacity: 0.6 }, { name: "rationals", type: "dot", data: rats.map(r => [r[0], 0.5, r[1]]), color: "var(--text-primary)", r: 2.5 }], x: { label: "x", min: -0.02, max: 1.02 }, y: { min: 0, max: 1.05, ticks: [] }, table: false });
+  H.$("#coverT").innerHTML = `Total length of the union: ${H.fmt(tot, 5)} ≤ ε = ${H.fmt(eps, 4)}, however many rationals are added. The (thin) intervals are drawn at least 0.0015 wide to be visible. Since ε is arbitrary, \\(\\mu(\\mathbb Q\\cap[0,1]) = 0\\).`;
+  if (window.__mathOK) renderMathInElement(H.$("#coverT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
+}
+function thomae() {
+  const pts = []; for (let q = 1; q <= 60; q++) for (let p = 0; p <= q; p++) if (gcd(p, q) === 1) pts.push([p / q, 1 / q, `${p}/${q}`]);
+  H.chart("#thomae", { title: "Thomae's function (denominators up to 60)", height: 250, series: [{ name: "f(p/q) = 1/q", type: "dot", data: pts, color: "var(--s1)", r: 1.8 }], x: { label: "x", min: 0, max: 1 }, y: { label: "f(x)", min: 0, max: 1.05 }, table: false });
+  const minQ = (a, b) => { for (let q = 1; ; q++) if (Math.ceil(a * q - 1e-12) <= Math.floor(b * q + 1e-12)) return q; };
+  const Ns = [4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096], U = Ns.map(N => { let s = 0; for (let k = 0; k < N; k++) s += 1 / minQ(k / N, (k + 1) / N); return s / N; });
+  H.chart("#thomaeU", { title: "Upper Darboux sum U(N) → 0 = lower sum", height: 250, series: [{ name: "U(N), exact", type: "line", data: Ns.map((N, i) => [Math.log10(N), Math.log10(U[i])]), color: "var(--s2)" }, { name: "reference slope −1/2", type: "line", data: Ns.map(N => [Math.log10(N), Math.log10(U[0] * Math.sqrt(4 / N))]), color: "var(--axis)", dash: "4 4", width: 1.5 }], x: { label: "log₁₀ N (intervals)" }, y: { label: "log₁₀ U(N)" } });
+  H.$("#thomT").innerHTML = `U(N) falls from ${H.fmt(U[0], 3)} at N = 4 to ${H.fmt(U[U.length - 1], 4)} at N = 4096, roughly like \\(N^{-1/2}\\) up to log factors. Only intervals that contain a fraction with a small denominator contribute, and there are few of them. The gap \\(U - L \\to 0\\), so Thomae's function is Riemann integrable with integral 0 despite infinitely many discontinuities. Compare Dirichlet, where the gap is stuck at 1: the difference lies entirely in the <em>size</em> of the set where \\(f\\) is large, which is a measure-theoretic notion.`;
+  if (window.__mathOK) renderMathInElement(H.$("#thomT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
+}
+
+// ================= Exercise 2 =================
+const REF = {"-8": 6.2209605742717841235e-16, "-6": 9.865876450376981407e-10, "-5": 2.8665157187919391167e-7, "-4": 0.000031671241833119921254, "-3": 0.0013498980316300945267, "-2.5": 0.006209665325776135167, "-2": 0.0227501319481792072, "-1.96": 0.024997895148220436213, "-1.5": 0.066807201268858066004, "-1": 0.15865525393145705141, "-0.5": 0.30853753872598689636, "0": 0.5, "0.5": 0.69146246127401310364, "1": 0.84134474606854294859, "1.5": 0.933192798731141934, "1.96": 0.97500210485177956379, "2": 0.9772498680518207928, "2.5": 0.99379033467422386483, "3": 0.99865010196836990547, "4": 0.99996832875816688008, "5": 0.99999971334842812081, "6": 0.99999999901341235496, "8": 0.9999999999999993779};
+const phi = t => Math.exp(-t * t / 2) / Math.sqrt(2 * Math.PI);
+const M2 = {
+  "trapezoid": (z, N) => { const a = Math.abs(z), h = a / N; let s = (phi(0) + phi(a)) / 2; for (let i = 1; i < N; i++) s += phi(i * h); return 0.5 + Math.sign(z) * s * h; },
+  "Simpson": (z, N) => { N += N % 2; const a = Math.abs(z), h = a / N; let s = phi(0) + phi(a); for (let i = 1; i < N; i++) s += (i % 2 ? 4 : 2) * phi(i * h); return 0.5 + Math.sign(z) * s * h / 3; },
+  "Taylor (erf)": (z, N) => { const x = z / Math.SQRT2; let term = x, s = x; for (let n = 1; n < N; n++) { term *= -x * x / n; s += term / (2 * n + 1); } return 0.5 + s / Math.sqrt(Math.PI); },
+  "continued fraction": (z, N) => { const a = Math.abs(z); if (a === 0) return 0.5; let f = a; for (let k = N; k >= 1; k--) f = a + k / f; const tail = phi(a) / f; return z > 0 ? 1 - tail : tail; },
+  "Abramowitz–Stegun 26.2.17": (z) => { const a = Math.abs(z), t = 1 / (1 + 0.2316419 * a), poly = t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))), tail = phi(a) * poly; return z >= 0 ? 1 - tail : tail; },
+  "Monte Carlo": (z, N, u) => { let c = 0; for (let i = 0; i < N; i++) if (H.randn(u) <= z) c++; return c / N; },
+};
+const COL = ["var(--s1)", "var(--s3)", "var(--s2)", "var(--s4)", "var(--text-primary)", "#ee7fac"];
+// upper tail Q(z) = 1 − Φ(z), z > 0: the CF and A–S formulas produce the tail directly (no subtraction from 1)
+const TAIL = {
+  "continued fraction": (z, N) => { let f = z; for (let k = N; k >= 1; k--) f = z + k / f; return phi(z) / f; },
+  "Abramowitz–Stegun 26.2.17": z => { const t = 1 / (1 + 0.2316419 * z); return phi(z) * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); },
+};
+const tailOf = (n, z, N) => TAIL[n] ? TAIL[n](z, N) : 1 - M2[n](z, N);
+const trueTail = z => REF[String(-z)];      // 1 − Φ(z) = Φ(−z): avoids our own cancellation in the reference
+function zUI() {
+  const z = +H.$("#z").value, N = Math.max(2, +H.$("#Nn").value | 0), u = H.rng(3), ref = REF[String(z)] ?? H.normCdf(z);
+  H.table("#zTab", ["method", "Φ(z)", "absolute error", "relative error of the smaller tail", "cost"], Object.entries(M2).map(([name, fn]) => {
+    const t0 = performance.now(), v = fn(z, name === "Monte Carlo" ? Math.max(N, 1000) : N, u), dt = performance.now() - t0, small = Math.min(ref, 1 - ref);
+    return [name, v.toPrecision(16), H.fmt(Math.abs(v - ref), 3), H.fmt(Math.abs((z < 0 ? v : 1 - v) - (z < 0 ? ref : 1 - ref)) / small, 3), name.startsWith("Abr") ? "5 mult." : `${H.fmt(dt, 2)} ms`];
+  }).concat([["reference (mpmath, 40 digits)" + (REF[String(z)] === undefined ? " — not tabulated, using erfc" : ""), ref.toPrecision(17), "", "", ""]]), { leftCols: [0] });
+}
+function errors() {
+  const zs = [1.96], u = H.rng(9), Ns = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024], L = Math.log10, z = 1.96, ref = REF["1.96"];
+  const ser = Object.keys(M2).filter(n => !n.startsWith("Abr")).map((n, i) => ({ name: n, type: "line", color: COL[i], data: Ns.map(N => [L(N), L(Math.max(1e-17, Math.abs(M2[n](z, n === "Monte Carlo" ? N * 100 : N, u) - ref)))]) }));
+  ser.push({ name: "Abramowitz–Stegun (fixed cost)", type: "line", color: COL[4], dash: "5 4", data: Ns.map(N => [L(N), L(Math.abs(M2["Abramowitz–Stegun 26.2.17"](z) - ref))]) });
+  H.chart("#errN", { title: "Error at z = 1.96 vs N (panels / terms; Monte Carlo uses 100·N samples)", height: 300, series: ser, x: { label: "log₁₀ N" }, y: { label: "log₁₀ |error|", min: -17 } });
+  const zz = Object.keys(REF).map(Number).filter(z => z > 0).sort((a, b) => a - b);
+  const ser2 = ["trapezoid", "Simpson", "Taylor (erf)", "continued fraction", "Abramowitz–Stegun 26.2.17"].map((n, i) => ({ name: n + (n.startsWith("Abr") ? "" : ", N = 64"), type: "line", color: COL[i], data: zz.map(z => { const tail = tailOf(n, z, 64), ref = trueTail(z); return [z, L(Math.max(1e-17, Math.abs(tail - ref) / ref))]; }) }));
+  H.chart("#errZ", { title: "Relative error of the upper tail 1 − Φ(z) vs z", height: 300, series: ser2, x: { label: "z" }, y: { label: "log₁₀ relative error", min: -17, max: 2 } });
+  H.$("#errT").innerHTML = `Trapezoid falls with slope −2 and Simpson with slope −4 on the log–log plot, until they reach double-precision round-off at about \\(10^{-16}\\). Taylor converges super-exponentially once \\(N\\) exceeds about \\(z^2\\). The continued fraction converges slowly near the centre and very fast in the tail. Monte Carlo has slope −½ and is hopeless for high accuracy. In the right panel, every method that computes Φ and then subtracts from 1 loses relative accuracy in the tail: the error explodes as \\(1 - \\Phi\\) approaches the machine epsilon. The continued fraction, which computes the tail directly, stays accurate to about \\(10^{-15}\\) even at \\(z = 8\\). Production libraries combine methods: series near 0, rational Chebyshev approximations in the middle, continued fraction or asymptotic expansions in the tail (Cody 1969).`;
+  const tz = [3, 4, 5, 6, 8];
+  H.table("#tailTab", ["z", "true 1 − Φ(z) = Φ(−z)", "1 − Simpson(N=1000)", "1 − Taylor(60 terms)", "continued fraction, direct tail (40 terms)", "A–S 26.2.17, direct tail"], tz.map(z => { const ref = trueTail(z); const f = v => `${v.toPrecision(6)} <span class="muted">(rel. err. ${H.fmt(Math.abs(v - ref) / ref, 2)})</span>`; return [z, ref.toPrecision(8), f(1 - M2.Simpson(z, 1000)), f(1 - M2["Taylor (erf)"](z, 60)), f(TAIL["continued fraction"](z, 40)), f(TAIL["Abramowitz–Stegun 26.2.17"](z))]; }));
+  if (window.__mathOK) renderMathInElement(H.$("#errT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
+}
+H.$("#fsel").onchange = () => { pictures(); convergence(); }; H.$("#K").oninput = pictures;
+H.$("#eps").oninput = coverUI; H.$("#Q").oninput = coverUI; H.$("#zgo").onclick = zUI;
+H.themeToggle(); pictures(); convergence(); coverUI(); thomae(); zUI(); errors();
+</script>
+</body></html>
