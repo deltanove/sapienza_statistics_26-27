@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="window.__mathOK=1;renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.__mathOK=1;renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
 <style>:root{
   color-scheme:light;
   --bg:#fbfaf8;--surface-1:#ffffff;--surface-2:#f3f1ed;--border:#e2ded6;
@@ -361,6 +363,7 @@ const H = {};
   };
   H.p = v => (v < 1e-4 ? "< 0.0001" : H.fmt(v, 4));
   H.$ = s => document.querySelector(s);
+  H.esc = v => String(v).replace(/[&<>"'`]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "`": "&#96;" }[c]));   // for any user-supplied text put into innerHTML
   H.el = function (tag, attrs = {}, html) {
     const e = document.createElement(tag);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -740,7 +743,7 @@ function attackUI() {
   H.chart("#atkChart", { title: `χ² of each candidate decryption (${y.length} letters): the true key is the deep minimum`, height: 220, categories: AB.map((_, k) => String(k)),
     series: [{ name: "χ²", type: "bar", data: chi, color: "var(--s1)" }], y: { label: "χ² (lower = more English)" } });
   const order = Array.from({ length: 26 }, (_, k) => k).sort((a, b) => tri[b] - tri[a]);
-  H.table("#atkTable", ["rank", "key", "trigram log-lik. per letter", "χ²", "decryption (first 70 chars)"], order.slice(0, 8).map((k, r) => [r + 1, k, H.fmt(tri[k] / y.length, 3), H.fmt(chi[k], 1), `<span style="font-family:var(--mono)">${caesar(raw, -k).slice(0, 70).replace(/</g, "&lt;")}</span>`]), { leftCols: [4] });
+  H.table("#atkTable", ["rank", "key", "trigram log-lik. per letter", "χ²", "decryption (first 70 chars)"], order.slice(0, 8).map((k, r) => [r + 1, k, H.fmt(tri[k] / y.length, 3), H.fmt(chi[k], 1), `<span style="font-family:var(--mono)">${H.esc(caesar(raw, -k).slice(0, 70))}</span>`]), { leftCols: [4] });
   H.$("#atkInfo").textContent = "Key per method: " + Object.entries(scores).map(([n, s]) => `${n}: ${argmax(s)}`).join(" · ");
 }
 H.$("#atkBtn").onclick = attackUI;

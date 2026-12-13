@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="window.__mathOK=1;renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.__mathOK=1;renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
 <style>:root{
   color-scheme:light;
   --bg:#fbfaf8;--surface-1:#ffffff;--surface-2:#f3f1ed;--border:#e2ded6;
@@ -297,6 +299,7 @@ const H = {};
   };
   H.p = v => (v < 1e-4 ? "< 0.0001" : H.fmt(v, 4));
   H.$ = s => document.querySelector(s);
+  H.esc = v => String(v).replace(/[&<>"'`]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "`": "&#96;" }[c]));   // for any user-supplied text put into innerHTML
   H.el = function (tag, attrs = {}, html) {
     const e = document.createElement(tag);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -632,7 +635,8 @@ function render() {
 // CSV loading (local only): categorical columns = columns with 2..50 distinct values or non-numeric values; top-12 categories kept
 function parseCSV(text) {
   const lines = text.split(/\r?\n/).filter(l => l.trim().length), split = l => { const out = []; let cur = "", q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === "," && !q) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map(s => s.trim()); };
-  const head = split(lines[0]), rows = lines.slice(1).map(split).filter(r => r.length === head.length);
+  const clean = v => v.replace(/[<>&"'`]/g, "");   // the CSV is untrusted: markup characters are dropped before any value reaches the page
+  const head = split(lines[0]).map(clean), rows = lines.slice(1).map(l => split(l).map(clean)).filter(r => r.length === head.length);
   const cats = head.filter((h, k) => { const vals = new Set(rows.slice(0, 5000).map(r => r[k])); const numeric = rows.slice(0, 500).every(r => r[k] === "" || !isNaN(+r[k])); return vals.size >= 2 && (vals.size <= 50 || !numeric) && vals.size < rows.length * 0.5; });
   const top = {}; for (const h of cats) { const k = head.indexOf(h), cnt = new Map(); rows.forEach(r => cnt.set(r[k], (cnt.get(r[k]) || 0) + 1)); top[h] = new Set([...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(e => e[0])); }
   const records = rows.map(r => { const o = {}; for (const h of cats) { const v = r[head.indexOf(h)] || "(blank)"; o[h] = top[h].has(v) ? v : "other"; } return o; });
