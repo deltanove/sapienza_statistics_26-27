@@ -168,6 +168,7 @@ $$\mathbb{E}[S_n] = n\mu,\quad \operatorname{Var}(S_n) = n\sigma^2;\qquad \mathb
 
 <h2 id="s7">7. Effect of system size n and attacker count m on aggregate penetration scores</h2>
 <div class="grid2"><div id="maxChart"></div><div id="aggChart"></div></div>
+<div id="coverChart"></div>
 <p class="small" id="mT"></p>
 
 <h2 id="s8">8. Conclusions</h2>
@@ -612,12 +613,15 @@ function lln() {
   const emp = res.map(r => r.S.filter(s => Math.abs(s / r.n - M.mu) > eps).length / r.S.length);
   const cheb = ns.map(n => Math.min(1, M.s2 / (n * eps * eps))), hoef = ns.map(n => Math.min(1, 2 * Math.exp(-2 * n * eps * eps / (M.b - M.a) ** 2)));
   const exact = ns.map(n => 2 * (1 - H.normCdf(eps * Math.sqrt(n / M.s2))));
+  // exact binomial tail: S_n ~ Bin(n, p) (Bernoulli) or S_n = 2B − n with B ~ Bin(n, ½) (Rademacher)
+  const qb = SIM.q.model === "rad" ? 0.5 : SIM.q.p, toMean = (k, n) => SIM.q.model === "rad" ? (2 * k - n) / n : k / n;
+  const binom = ns.map(n => { let s = 0; for (let k = 0; k <= n; k++) if (Math.abs(toMean(k, n) - M.mu) > eps) s += Math.exp(H.logFact(n) - H.logFact(k) - H.logFact(n - k) + k * Math.log(qb) + (n - k) * Math.log1p(-qb)); return Math.min(1, s); });
   const L = Math.log10;
   H.chart("#llnChart", { title: `P(|S_n/n − μ| > ε), ε = ${eps}: simulation vs bounds`, height: 300, series: [
-    { name: "simulated", type: "line", data: ns.map((n, i) => [L(n), emp[i]]), color: "var(--s1)" }, { name: "CLT approximation 2(1−Φ(ε√n/σ))", type: "line", data: ns.map((n, i) => [L(n), exact[i]]), color: "var(--s3)", dash: "2 3" },
+    { name: "simulated", type: "line", data: ns.map((n, i) => [L(n), emp[i]]), color: "var(--s1)" }, { name: "exact (binomial)", type: "dot", data: ns.map((n, i) => [L(n), binom[i]]), color: "var(--s4)", r: 4 }, { name: "CLT approximation 2(1−Φ(ε√n/σ))", type: "line", data: ns.map((n, i) => [L(n), exact[i]]), color: "var(--s3)", dash: "2 3" },
     { name: "Chebyshev σ²/(nε²)", type: "line", data: ns.map((n, i) => [L(n), cheb[i]]), color: "var(--s2)", dash: "6 4" }, { name: "Hoeffding", type: "line", data: ns.map((n, i) => [L(n), hoef[i]]), color: "var(--text-primary)", dash: "6 4" }],
     x: { label: "log₁₀ n" }, y: { label: "probability", min: 0, max: 1 } });
-  H.$("#llnT").innerHTML = `The simulated exceedance probability falls to 0 as \\(n\\) grows: convergence in probability. Chebyshev is valid but loose (polynomial decay). Hoeffding decays exponentially and becomes the useful bound for large \\(n\\). The CLT approximation tracks the simulation closely. At \\(n = 10000\\) the simulated probability is ${H.fmt(emp[emp.length - 1], 4)}.`;
+  H.$("#llnT").innerHTML = `The simulated exceedance probability falls to 0 as \\(n\\) grows: convergence in probability. Chebyshev is valid but loose (polynomial decay). Hoeffding decays exponentially and becomes the useful bound for large \\(n\\). The exact binomial probabilities (dots) match the simulation, and the CLT approximation tracks both closely. At \\(n = 10000\\) the simulated probability is ${H.fmt(emp[emp.length - 1], 4)}.`;
   if (window.__mathOK) renderMathInElement(H.$("#llnT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
 }
 function clt() {
@@ -643,7 +647,11 @@ function attackers() {
     x: { label: "log₁₀ m (number of attackers)" }, y: { label: "max of (S_n − nμ)/(σ√n)" } });
   const mm = [10, 100, 1000], T = 3 * Math.sqrt(n * M.s2);
   H.chart("#aggChart", { title: `P(at least one attacker exceeds nμ + 3σ√n), n = ${n}`, height: 260, series: [{ name: "1 − (1 − q)^m, q = 1 − Φ(3)", type: "line", data: Array.from({ length: 41 }, (_, i) => { const m = 10 ** (i / 10); return [i / 10, 1 - (1 - (1 - H.normCdf(3))) ** m]; }), color: "var(--s3)" }], x: { label: "log₁₀ m" }, y: { label: "probability", min: 0, max: 1 } });
-  H.$("#mT").innerHTML = `With \\(n\\) fixed, adding attackers does not make any attacker stronger, but the <em>maximum</em> grows like \\(\\sqrt{2\\ln m}\\) standard deviations. A 3σ outlier, rare for one attacker (probability ${H.fmt(1 - H.normCdf(3), 5)}), becomes almost certain with a few thousand. Aggregated over all attackers, the total number of compromises \\(T = \\sum_j S_n^{(j)}\\) has mean \\(nm\\mu\\) and standard deviation \\(\\sigma\\sqrt{nm}\\). Its relative error \\(\\sigma/(\\mu\\sqrt{nm})\\) shrinks with both \\(n\\) and \\(m\\), so system-wide incident counts are highly predictable while individual attackers are not.`;
+  // system view: a system counts as compromised if at least one of the m attackers succeeds on it (Bernoulli: X = 1)
+  const pc = q.model === "rad" ? 0.5 : q.p, nsys = 1000, mlist = [1, 2, 3, 5, 8, 12, 20, 30, 50], uc = H.rng(q.seed + 11);
+  const cov = mlist.map(m => { let hit = 0; for (let i = 0; i < nsys; i++) { let any = false; for (let j = 0; j < m && !any; j++) any = uc() < pc; if (any) hit++; } return hit / nsys; });
+  H.chart("#coverChart", { title: `Share of ${nsys} systems compromised by at least one of m attackers (per-attempt success ${pc})`, height: 240, series: [{ name: "simulated", type: "dot", data: mlist.map((m, i) => [m, cov[i]]), color: "var(--s1)", r: 4 }, { name: "1 − (1 − p)^m", type: "line", data: Array.from({ length: 50 }, (_, i) => [i + 1, 1 - (1 - pc) ** (i + 1)]), color: "var(--text-primary)", dash: "5 4", width: 1.5 }], x: { label: "number of attackers m" }, y: { label: "share compromised", min: 0, max: 1 } });
+  H.$("#mT").innerHTML = `<b>System view.</b> Each system survives all \\(m\\) independent attackers with probability \\((1-p)^m\\), so the compromised share \\(1-(1-p)^m\\) saturates exponentially fast in \\(m\\). With p = ${pc}, ${Math.ceil(Math.log(0.05) / Math.log(1 - pc))} attackers already compromise 95% of the systems. Defence must lower \\(p\\) per attempt, since it cannot rely on few attackers. ` + `With \\(n\\) fixed, adding attackers does not make any attacker stronger, but the <em>maximum</em> grows like \\(\\sqrt{2\\ln m}\\) standard deviations. A 3σ outlier, rare for one attacker (probability ${H.fmt(1 - H.normCdf(3), 5)}), becomes almost certain with a few thousand. Aggregated over all attackers, the total number of compromises \\(T = \\sum_j S_n^{(j)}\\) has mean \\(nm\\mu\\) and standard deviation \\(\\sigma\\sqrt{nm}\\). Its relative error \\(\\sigma/(\\mu\\sqrt{nm})\\) shrinks with both \\(n\\) and \\(m\\), so system-wide incident counts are highly predictable while individual attackers are not.`;
   if (window.__mathOK) renderMathInElement(H.$("#mT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
 }
 H.$("#go").onclick = simulate; H.$("#epsGo").onclick = lln; H.$("#model").onchange = simulate;

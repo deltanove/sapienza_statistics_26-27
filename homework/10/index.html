@@ -118,7 +118,7 @@ details.dataview summary{cursor:pointer;color:var(--text-secondary)}
 
 <h2>Task 1 — Geometric Brownian motion and Ornstein–Uhlenbeck</h2>
 <h3 id="g1">1.1 From the previous simulation to Brownian motion</h3>
-<p>Homework 3 simulated \(S_k = \sum_{i \le k} X_i\) with Rademacher steps. Rescaling time by \(n\) and space by \(\sqrt n\), \(W^{(n)}(t) = S_{\lfloor nt\rfloor}/\sqrt n\), gives a process whose increments over disjoint intervals are independent and, by the CLT, approximately \(\mathcal N(0, t-s)\). <b>Donsker's invariance principle</b> states that \(W^{(n)} \Rightarrow W\), standard Brownian motion, as a whole path. The modification is therefore minimal: keep the random-walk engine (Rademacher or Gaussian increments \(\Delta W = \sqrt{\Delta t}\,\xi\)) and feed it into a stochastic differential equation.</p>
+<p>Homework 3 simulated \(S_k = \sum_{i \le k} X_i\) with Rademacher steps. Rescaling time by \(n\) and space by \(\sqrt n\), \(W^{(n)}(t) = S_{\lfloor nt\rfloor}/\sqrt n\), gives a process whose increments over disjoint intervals are independent and, by the CLT, approximately \(\mathcal N(0, t-s)\). <b>Donsker's invariance principle</b> states that \(W^{(n)} \Rightarrow W\), standard Brownian motion, as a whole path. The text does not say which simulation is "previous", and two readings make sense, so the page implements both. (a) The <b>random walk of Homework 3</b>, rescaled as above. (b) The <b>Poisson process of Homework 9</b>, the immediately preceding homework: its compensated version \((N(t) - \lambda t)/\sqrt\lambda\) has independent, stationary increments with mean 0 and variance \(t\), and also converges to Brownian motion as \(\lambda \to \infty\). In both cases the modification is minimal: keep the simulation engine, standardise its increments to \(\Delta W = \sqrt{\Delta t}\,\xi\), and feed them into a stochastic differential equation. Gaussian increments are the limiting case.</p>
 <div class="grid2">
 <div class="box def"><span class="t">Geometric Brownian motion</span>\(dS_t = \mu S_t\,dt + \sigma S_t\,dW_t\). Exact solution (Itô): \(S_t = S_0\exp\big((\mu - \tfrac12\sigma^2)t + \sigma W_t\big)\).<br>\(\mathbb E S_t = S_0e^{\mu t}\), \(\operatorname{Var} S_t = S_0^2e^{2\mu t}(e^{\sigma^2 t} - 1)\); \(\ln S_t\) is normal, so \(S_t\) is lognormal. Growth is <em>multiplicative</em>: relative changes are i.i.d. There is no level to return to, and the variance grows exponentially.</div>
 <div class="box def"><span class="t">Ornstein–Uhlenbeck (mean-reverting)</span>\(dX_t = \theta(m - X_t)\,dt + \sigma\,dW_t\), \(\theta > 0\). Exact solution: \(X_t = m + (X_0 - m)e^{-\theta t} + \sigma\int_0^t e^{-\theta(t-s)}dW_s\).<br>\(\mathbb E X_t = m + (X_0 - m)e^{-\theta t}\), \(\operatorname{Var} X_t = \frac{\sigma^2}{2\theta}(1 - e^{-2\theta t}) \to \frac{\sigma^2}{2\theta}\). Gaussian and stationary in the limit, with autocorrelation \(e^{-\theta|h|}\) and half-life \(\ln 2/\theta\).</div>
@@ -127,7 +127,7 @@ details.dataview summary{cursor:pointer;color:var(--text-secondary)}
 <p>Both processes are simulated <em>exactly</em> on the grid \(t_j = j\Delta t\) (no Euler error): \(S_{j+1} = S_j\exp\big((\mu - \tfrac12\sigma^2)\Delta t + \sigma\Delta W_j\big)\) and \(X_{j+1} = m + (X_j - m)e^{-\theta\Delta t} + \sigma\sqrt{\tfrac{1 - e^{-2\theta\Delta t}}{2\theta}}\,\xi_j\). The Euler–Maruyama schemes \(S_{j+1} = S_j(1 + \mu\Delta t + \sigma\Delta W_j)\) and \(X_{j+1} = X_j + \theta(m - X_j)\Delta t + \sigma\Delta W_j\) are shown for comparison. The same increments \(\Delta W_j\) drive GBM and OU, so the difference between their paths is due only to the dynamics.</p>
 <div class="panel">
   <div class="controls">
-    <label>increments<select id="inc"><option value="gauss">Gaussian √Δt·ξ</option><option value="rad">Rademacher ±√Δt (HW 3 walk)</option></select></label>
+    <label>increments (the "previous simulation")<select id="inc"><option value="gauss">Gaussian √Δt·ξ</option><option value="rad">Rademacher ±√Δt (HW 3 random walk)</option><option value="pois">compensated Poisson (HW 9 process, λ = 400)</option></select></label>
     <label>GBM μ<input id="mu" type="number" value="0.08" step="0.01"></label>
     <label>GBM σ<input id="sg" type="number" value="0.3" step="0.05" min="0"></label>
     <label>OU θ<input id="th" type="number" value="2" step="0.5" min="0.01"></label>
@@ -558,9 +558,12 @@ const H = {};
 <script>
 "use strict";
 // ================= Task 1 =================
+const LC = 400;                               // rate of the compensated Poisson process used as noise
+let poisson;                                  // Knuth's multiplication method (small means only), bound to the simulation's RNG
 function sims() {
   const g = id => +H.$(id).value, mu = g("#mu"), sg = g("#sg"), th = g("#th"), m = g("#m"), so = g("#so"), x0 = g("#x0"), T = g("#T"), P = Math.min(5000, g("#P") | 0), inc = H.$("#inc").value;
   const steps = 500, dt = T / steps, u = H.rng(10), t0 = performance.now();
+  poisson = m => { const L = Math.exp(-m); let k = 0, p = 1; do { k++; p *= u(); } while (p > L); return k - 1; };
   const a = Math.exp(-th * dt), sOU = so * Math.sqrt((1 - a * a) / (2 * th));
   const keep = 12, PG = [], PO = [], every = 2;
   const mG = new Float64Array(steps + 1), vG = new Float64Array(steps + 1), mO = new Float64Array(steps + 1), vO = new Float64Array(steps + 1);
@@ -568,7 +571,7 @@ function sims() {
   for (let p = 0; p < P; p++) {
     let S = x0, X = x0, Se = x0, Xe = x0; const pg = [[0, S]], po = [[0, X]];
     for (let j = 1; j <= steps; j++) {
-      const xi = inc === "rad" ? (u() < 0.5 ? -1 : 1) : H.randn(u), dW = Math.sqrt(dt) * xi;
+      const xi = inc === "rad" ? (u() < 0.5 ? -1 : 1) : inc === "pois" ? (poisson(LC * dt) - LC * dt) / Math.sqrt(LC * dt) : H.randn(u), dW = Math.sqrt(dt) * xi;
       S *= Math.exp((mu - 0.5 * sg * sg) * dt + sg * dW);
       X = m + (X - m) * a + sOU * xi;                          // exact OU step, driven by the same ξ
       Se *= 1 + mu * dt + sg * dW; Xe += th * (m - Xe) * dt + so * dW;   // Euler–Maruyama
@@ -595,15 +598,17 @@ function sims() {
   const acfOU = lags.map(h => { let num = 0, den = 0; const all = Object.values(byPath).flat(), mm = H.mean(all); for (const arr of Object.values(byPath)) for (let i = 0; i + h < arr.length; i++) num += (arr[i] - mm) * (arr[i + h] - mm); for (const v of all) den += (v - mm) ** 2; return num / den * all.length / Object.values(byPath).reduce((s, arr) => s + Math.max(0, arr.length - h), 0); });
   H.chart("#acf", { title: "OU autocorrelation vs e^(−θ·lag)", height: 230, series: [{ name: "simulated ACF", type: "line", data: lags.map((h, i) => [h * dt, acfOU[i]]), color: "var(--s1)" }, { name: "e^(−θh)", type: "line", data: lags.map(h => [h * dt, Math.exp(-th * h * dt)]), color: "var(--text-primary)", dash: "5 4", width: 1.5 }], x: { label: "lag h" }, y: { label: "autocorrelation", min: -0.2, max: 1 } });
   H.chart("#euler", { title: "Exact scheme vs Euler–Maruyama at T (same noise)", height: 230, categories: ["mean S_T", "SD S_T", "mean X_T", "SD X_T"], series: [{ name: "exact", type: "bar", data: [H.mean(endG), H.sd(endG), H.mean(endO), H.sd(endO)], color: "var(--s1)" }, { name: "Euler–Maruyama", type: "bar", data: [H.mean(endGe), H.sd(endGe), H.mean(endOe), H.sd(endOe)], color: "var(--s2)" }, { name: "theory", type: "bar", data: [EG(T), Math.sqrt(VG(T)), EO(T), Math.sqrt(VO(T))], color: "var(--s3)" }], y: { label: "value" } });
+  const ksG = H.ks(lg, x => H.normCdf((x - mL) / sL)), ksO = H.ks(endO, x => H.normCdf((x - mOT) / sOT));
   H.table("#cmpTab", ["property", "GBM", "Ornstein–Uhlenbeck"], [
     ["dynamics", "multiplicative, drift ∝ level", "additive noise, drift pulls towards m"],
     [`E[·] at T = ${T}: simulated ± Monte Carlo SE / theory`, `${H.fmt(H.mean(endG), 4)} ± ${H.fmt(H.sd(endG) / Math.sqrt(P), 3)} / ${H.fmt(EG(T), 4)}`, `${H.fmt(H.mean(endO), 4)} ± ${H.fmt(H.sd(endO) / Math.sqrt(P), 3)} / ${H.fmt(EO(T), 4)}`],
     [`Var[·] at T: simulated / theory (GBM's sample variance is very noisy: lognormal tails)`, `${H.fmt(H.variance(endG), 4)} / ${H.fmt(VG(T), 4)}`, `${H.fmt(H.variance(endO), 4)} / ${H.fmt(VO(T), 4)}`],
     ["variance as t → ∞", "grows exponentially", `→ σ²/(2θ) = ${H.fmt(so * so / (2 * th), 4)}`],
     ["marginal law", "lognormal, right-skewed, > 0", "Gaussian, symmetric, can be < 0"],
+    ["KS test at T against the exact law (p-value)", `ln S_T vs N((μ−σ²/2)T, σ²T): D = ${H.fmt(ksG.D, 4)}, p = ${H.p(ksG.p)}`, `X_T vs N(E X_T, Var X_T): D = ${H.fmt(ksO.D, 4)}, p = ${H.p(ksO.p)}`],
     ["memory", "independent log-returns", `autocorrelation e^(−θh), half-life ${H.fmt(Math.log(2) / th, 3)}`],
     ["typical security metric", "cumulative data exfiltrated, botnet size, growth of a vulnerability backlog", "CPU load, request rate around a baseline, anomaly score after an incident"]], { leftCols: [0, 1, 2] });
-  H.$("#gT").innerHTML = `The two families react to the same noise in opposite ways. GBM paths fan out without bound: the spread grows like \\(e^{\\sigma^2 t}\\) and a few paths dominate (lognormal skew; the median \\(S_0e^{(\\mu-\\sigma^2/2)t}\\) is below the mean). OU paths forget their starting point after a few half-lives and settle into a stationary band \\(m \\pm 2\\sigma/\\sqrt{2\\theta}\\). For anomaly detection, an OU-like metric has a stable baseline and fixed thresholds work. A GBM-like metric needs thresholds on <em>log-returns</em>, because its level has no stable distribution. Euler–Maruyama is biased for large \\(\\Delta t\\); with ${steps} steps the bias is small, but the exact scheme has none. With Rademacher increments the results are indistinguishable at this resolution (Donsker).`;
+  H.$("#gT").innerHTML = `The two families react to the same noise in opposite ways. GBM paths fan out without bound: the spread grows like \\(e^{\\sigma^2 t}\\) and a few paths dominate (lognormal skew; the median \\(S_0e^{(\\mu-\\sigma^2/2)t}\\) is below the mean). OU paths forget their starting point after a few half-lives and settle into a stationary band \\(m \\pm 2\\sigma/\\sqrt{2\\theta}\\). For anomaly detection, an OU-like metric has a stable baseline and fixed thresholds work. A GBM-like metric needs thresholds on <em>log-returns</em>, because its level has no stable distribution. Euler–Maruyama is biased for large \\(\\Delta t\\); with ${steps} steps the bias is small, but the exact scheme has none. With Rademacher or compensated-Poisson increments the results are indistinguishable at this resolution (Donsker). The KS tests at \\(T\\) confirm the exact laws. With non-Gaussian increments a small, \\(\\Delta t\\)-dependent deviation can appear in the extreme tails.`;
   H.$("#info").textContent = `${(P * steps).toLocaleString("en")} steps in ${H.fmt(performance.now() - t0, 0)} ms`;
   if (window.__mathOK) renderMathInElement(H.$("#gT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
 }

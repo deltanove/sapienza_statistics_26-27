@@ -130,6 +130,9 @@ details.dataview summary{cursor:pointer;color:var(--text-secondary)}
   </div>
   <div id="paths"></div>
 </div>
+<h4>Third construction: Bernoulli time slots (discrete approximation)</h4>
+<p class="small">Split \([0,t]\) into slots of width \(\Delta\) and put an event in each slot independently with probability \(\lambda\Delta\). Then \(N(t) \sim \mathrm{Bin}(t/\Delta, \lambda\Delta)\), with mean \(\lambda t\) and variance \(\lambda t(1 - \lambda\Delta)\), and gaps that are geometric × Δ. As \(\Delta \to 0\) this is exactly the Binomial → Poisson limit of Homework 10, so the Poisson process is the continuous-time limit of a Bernoulli process. Coarse slots visibly underestimate the variance.</p>
+<div id="slotTab"></div>
 
 <h3 id="p2">1.2 Empirical vs theoretical distributions</h3>
 <div class="grid2"><div id="hInter"></div><div id="hCount"></div></div>
@@ -158,7 +161,7 @@ $$X^\top X\,\hat{\boldsymbol\beta} = X^\top\mathbf y \iff \begin{pmatrix} n & \s
 <div class="panel">
   <div class="controls">
     <label>Dataset<select id="qd">
-      <option value="ans2" selected>Anscombe II (real): a curve</option><option value="ans1">Anscombe I (real): a line</option>
+      <option value="cars">R "cars" (real, 1920s): stopping distance vs speed</option><option value="ans2" selected>Anscombe II (real): a curve</option><option value="ans1">Anscombe I (real): a line</option>
       <option value="sym">Simulated: y = x² + noise, x symmetric (r ≈ 0)</option><option value="lin">Simulated: y = 2 + 0.5x + noise</option><option value="sat">Simulated: saturating y = 10(1 − e^(−x/3)) + noise</option>
     </select></label>
   </div>
@@ -180,7 +183,7 @@ $$X^\top X\,\hat{\boldsymbol\beta} = X^\top\mathbf y \iff \begin{pmatrix} n & \s
 <div class="proof"><p>Let \(\mathbf e = \mathbf y - \hat{\mathbf y}\). The normal equations give \(\mathbf 1^\top\mathbf e = 0\) (so \(\bar{\hat y} = \bar y\)) and \(\hat{\mathbf y}^\top\mathbf e = 0\). Then \(\sum(y_i - \bar y)(\hat y_i - \bar y) = \sum(\hat y_i - \bar y + e_i)(\hat y_i - \bar y) = ESS\), hence</p>
 $$\operatorname{corr}(\mathbf y,\hat{\mathbf y})^2 = \frac{ESS^2}{TSS\cdot ESS} = \frac{ESS}{TSS} = R^2 .$$
 <p>(a) In the linear case \(\hat y_i = a + bx_i\) is an affine function of \(x_i\), and correlation is invariant under affine maps up to sign, so \(\operatorname{corr}(\mathbf y, \hat{\mathbf y})^2 = r(x,y)^2\).<br>
-(b) The linear model is the quadratic one restricted to \(c = 0\), so \(RSS_{quad} \le RSS_{lin}\), i.e. \(R^2_{quad} \ge R^2_{lin} = r^2\). The least-squares solution is unique, so equality \(RSS_{quad} = RSS_{lin}\) holds iff the linear fit is also the quadratic optimum, i.e. iff \(\hat c = 0\). This happens exactly when \(x^2\) has zero partial correlation with \(y\) given \(x\). <span class="qed">∎</span></p></div>
+(b) The linear model is the quadratic one restricted to \(c = 0\), so \(RSS_{quad} \le RSS_{lin}\), i.e. \(R^2_{quad} \ge R^2_{lin} = r^2\). The least-squares solution is unique, so equality \(RSS_{quad} = RSS_{lin}\) holds iff the linear fit is also the quadratic optimum, i.e. iff \(\hat c = 0\). This happens exactly when \(x^2\) has zero partial correlation with \(y\) given \(x\). More precisely, the gain is \(R^2_{quad} = r^2 + (1 - r^2)\,\rho^2_{y x^2\cdot x}\): the parabola explains the fraction \(\rho^2_{y x^2\cdot x}\) of the variance the line leaves unexplained, where \(\rho_{y x^2\cdot x}\) is the correlation between the residuals of \(y\) on \(x\) and of \(x^2\) on \(x\) (Frisch–Waugh–Lovell). The table above verifies the identity to six decimals. <span class="qed">∎</span></p></div>
 <p class="small" id="q3T"></p>
 
 <h2>Additional requirement 1.B — Cauchy–Schwarz and Hölder</h2>
@@ -593,14 +596,22 @@ function simulate() {
   H.chart("#hArr", { title: "Arrival times T_k vs Gamma(k, λ) densities (dashed)", height: 260, series: kk.flatMap((k, i) => { const h = H.hist(arr[k], 50, 0, xmax); return [{ name: `T_${k}`, type: "line", data: h.bins.map(b => [(b[0] + b[1]) / 2, b[2] / arr[k].length / h.w]), color: H.color(i), width: 1.5 }, { name: undefined, type: "line", noTip: true, data: Array.from({ length: 151 }, (_, j) => { const x = (j + 0.5) * xmax / 151; return [x, gam(k, x)]; }), color: H.color(i), dash: "4 4", width: 1.2 }]; }), x: { label: "t" }, y: { label: "density" } });
   const hM = H.hist(memo, 40, 0, hi);
   H.chart("#hMem", { title: "Memorylessness: residual wait τ − 1 given τ > 1", height: 260, series: [{ name: "simulated", type: "hist", data: hM.bins.map(b => [b[0], b[1], b[2] / memo.length / hM.w]), color: "var(--s4)" }, { name: "Exp(λ) again", type: "line", data: Array.from({ length: 101 }, (_, i) => [i * hi / 100, expPdf(i * hi / 100)]), color: "var(--text-primary)", dash: "5 4", width: 1.5 }], x: { label: "residual waiting time" }, y: { label: "density" } });
+  // χ² goodness of fit of the counts to Poisson(λt): cells pooled from k = 0 upwards until each expected count is ≥ 5
+  { const cnt = {}; counts.forEach(c => cnt[c] = (cnt[c] || 0) + 1); const cells = []; let o = 0, e = 0; const maxK = Math.max(...counts);
+    for (let k = 0; k <= maxK; k++) { o += cnt[k] || 0; e += R * pois(k); if (e >= 5) { cells.push([o, e]); o = 0; e = 0; } }
+    const tailE = R - H.sum(cells.map(c => c[1])); cells[cells.length - 1][0] += o; cells[cells.length - 1][1] += tailE;   // leftover + P(N > max) mass
+    PP.chiCounts = { ...H.chi2test(cells.map(c => c[0]), cells.map(c => c[1])), cells: cells.length }; }
   // KS / χ² table (arrival times are truncated at the horizon T: use the conditional CDF given T_k ≤ T)
   const gamCdf = (k, x) => H.gammaP(k, lam * x);
   const rows = [["interarrival τ vs Exp(λ)", inter, x => 1 - Math.exp(-lam * x), `${H.fmt(H.mean(inter), 4)} (1/λ = ${H.fmt(1 / lam, 4)})`],
     ...kk.map(k => [`T_${k} vs Gamma(${k}, λ), given T_${k} ≤ t`, arr[k], x => gamCdf(k, x) / gamCdf(k, T), `${H.fmt(H.mean(arr[k]), 4)} (k/λ = ${H.fmt(k / lam, 4)}, before truncation)`]),
     ["residual wait vs Exp(λ)", memo, x => 1 - Math.exp(-lam * x), `${H.fmt(H.mean(memo), 4)}`],
     ["construction B: T₁ from uniform order statistics, given N(t) ≥ 1", PP.firstB, x => (1 - Math.exp(-lam * x)) / (1 - Math.exp(-lam * T)), `${H.fmt(H.mean(PP.firstB), 4)}`]];
-  H.table("#ksTab", ["quantity", "n", "KS D", "KS p-value", "sample mean"], rows.map(([nm, d, F, m]) => { const r = H.ks(d.slice(0, 20000), F); return [nm, Math.min(20000, d.length).toLocaleString("en"), H.fmt(r.D, 4), H.p(r.p), m]; }), { leftCols: [0] });
+  H.table("#ksTab", ["quantity", "n", "KS D (χ² for counts)", "p-value", "sample mean"], rows.map(([nm, d, F, m]) => { const r = H.ks(d.slice(0, 20000), F); return [nm, Math.min(20000, d.length).toLocaleString("en"), H.fmt(r.D, 4), H.p(r.p), m]; }).concat([[`counts N(t) vs Poisson(λt), χ² with ${PP.chiCounts.cells} pooled cells`, R.toLocaleString("en"), `χ² = ${H.fmt(PP.chiCounts.stat, 2)} (df ${PP.chiCounts.df})`, H.p(PP.chiCounts.p), H.fmt(H.mean(counts), 4)]]), { leftCols: [0] });
   const vN = H.variance(counts);
+  // Bernoulli-slot construction
+  const slotRows = [0.5, 0.3, 0.1, 0.03, 0.01].map(f => { const d = f / lam, slots = Math.round(T / d), pp = lam * d, Ns = []; for (let r = 0; r < Math.min(R, 3000); r++) { let k = 0; for (let i = 0; i < slots; i++) if (u() < pp) k++; Ns.push(k); } return [`λΔ = ${f}`, slots.toLocaleString("en"), H.fmt(H.mean(Ns), 3), H.fmt(H.variance(Ns), 3), H.fmt(lam * T * (1 - pp), 3), H.fmt(lam * T, 3)]; });
+  H.table("#slotTab", ["slot size", "slots", "mean N(t)", "variance N(t)", "Binomial variance λt(1−λΔ)", "Poisson: mean = variance = λt"], slotRows, { leftCols: [0] });
   H.$("#pT").innerHTML = `The interarrival sample includes, in each replication, the gap that crosses the horizon \\(t\\). Dropping it would keep only gaps that "fit" before \\(t\\) and bias the sample towards short gaps, a form of the inspection paradox that the KS test detects immediately. With it, Wald's identity makes the pooled sample unbiased. Counts: mean ${H.fmt(H.mean(counts), 3)}, variance ${H.fmt(vN, 3)} (Poisson: both equal \\(\\lambda t = ${mu}\\); dispersion index ${H.fmt(vN / H.mean(counts), 3)}). All KS p-values are non-significant: the empirical distributions agree with Exp(λ), Gamma(k, λ) and the uniform-order-statistics construction. The arrival-time comparisons use the CDF conditioned on \\(T_k \\le t\\), because a simulation over \\([0, t]\\) never observes later arrivals. Ignoring this truncation would bias the test. In real traffic a dispersion index far above 1 (bursts, scans) is the classic sign that the Poisson model is inadequate.`;
   H.$("#info").textContent = `${H.fmt(performance.now() - t0, 0)} ms`;
   if (window.__mathOK) renderMathInElement(H.$("#pT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
@@ -622,7 +633,11 @@ function fitQuad(x, y) {                      // centre x for conditioning, solv
 function fitLin(x, y) { const mx = H.mean(x), my = H.mean(y); let sxy = 0, sxx = 0; x.forEach((v, i) => { sxy += (v - mx) * (y[i] - my); sxx += (v - mx) ** 2; }); const b = sxy / sxx; return { a: my - b * mx, b, f: v => my + b * (v - mx) }; }
 const R2 = (y, yh) => { const my = H.mean(y); let rss = 0, tss = 0; y.forEach((v, i) => { rss += (v - yh[i]) ** 2; tss += (v - my) ** 2; }); return 1 - rss / tss; };
 const adj = (r2, n, p) => 1 - (1 - r2) * (n - 1) / (n - p - 1);
+// R datasets::cars (Ezekiel, 1930): speed (mph) and stopping distance (ft) of 50 cars
+const CARS = { x: [4,4,7,7,8,9,10,10,10,11,11,12,12,12,12,13,13,13,13,14,14,14,14,15,15,15,16,16,17,17,17,18,18,18,18,19,19,19,20,20,20,20,20,22,23,24,24,24,24,25],
+  y: [2,10,4,22,16,10,18,26,34,17,28,14,20,24,28,26,34,34,46,26,36,60,80,20,26,54,32,40,32,40,50,42,56,76,84,36,46,68,32,48,52,56,64,66,54,70,92,93,120,85] };
 function qData(kind, u) {
+  if (kind === "cars") return { x: CARS.x, y: CARS.y, label: "cars (speed → stopping distance)" };
   if (kind === "ans2") return { x: ANS.x, y: ANS.y2, label: "Anscombe II" };
   if (kind === "ans1") return { x: ANS.x, y: ANS.y1, label: "Anscombe I" };
   const x = [], y = [];
@@ -633,7 +648,9 @@ function analyse(D) {
   const L = fitLin(D.x, D.y), Q = fitQuad(D.x, D.y), yl = D.x.map(L.f), yq = D.x.map(Q.f), n = D.x.length;
   const r = H.pearson(D.x, D.y), r2l = R2(D.y, yl), r2q = R2(D.y, yq), F = (r2q - r2l) / ((1 - r2q) / (n - 3));
   const Fp = 2 * (1 - tCdf(Math.sqrt(Math.max(F, 0)), n - 3));     // F(1, n−3) = t²(n−3): two-sided t p-value
-  return { L, Q, yl, yq, n, r, r2l, r2q, corrQ: H.pearson(D.y, yq) ** 2, adjL: adj(r2l, n, 1), adjQ: adj(r2q, n, 2), F, Fp };
+  const x2 = D.x.map(v => v * v), Lx2 = fitLin(D.x, x2), ey = D.y.map((v, i) => v - yl[i]), ex2 = x2.map((v, i) => v - Lx2.f(D.x[i]));
+  const rho = H.pearson(ey, ex2);            // partial correlation of y and x² given x
+  return { L, Q, yl, yq, n, r, r2l, r2q, corrQ: H.pearson(D.y, yq) ** 2, adjL: adj(r2l, n, 1), adjQ: adj(r2q, n, 2), F, Fp, rho, decomp: r * r + (1 - r * r) * rho * rho };
 }
 function tCdf(t, df) {                        // Student t CDF via the regularized incomplete beta (continued fraction)
   const x = df / (df + t * t), a = df / 2, b = 0.5;
@@ -653,10 +670,10 @@ function quad() {
     ["linear", `ŷ = ${A.L.a.toFixed(4)}${sg(A.L.b, 4)}x`, A.r2l.toFixed(6), A.adjL.toFixed(4), H.pearson(D.y, A.yl) ** 2 > 0 ? (H.pearson(D.y, A.yl) ** 2).toFixed(6) : "0", (A.r ** 2).toFixed(6)],
     ["quadratic", `ŷ = ${A.Q.a.toFixed(4)}${sg(A.Q.b, 4)}x${sg(A.Q.c, 5)}x²`, A.r2q.toFixed(6), A.adjQ.toFixed(4), A.corrQ.toFixed(6), (A.r ** 2).toFixed(6)]], { leftCols: [0, 1] });
   // summary over all datasets
-  const kinds = ["ans1", "ans2", "lin", "sym", "sat"];
-  H.table("#q2tab", ["dataset", "r(x,y)", "R² linear = r²", "R² quadratic", "ĉ (x² coefficient)", "F for adding x² (p-value)", "adj. R² lin → quad"], kinds.map(k => { const d = qData(k, H.rng(21)), a = analyse(d); return [d.label, a.r.toFixed(4), a.r2l.toFixed(4), a.r2q.toFixed(4), a.Q.c.toExponential(3), `${H.fmt(a.F, 2)} (${H.p(a.Fp)})`, `${a.adjL.toFixed(4)} → ${a.adjQ.toFixed(4)}`]; }), { leftCols: [0] });
+  const kinds = ["cars", "ans1", "ans2", "lin", "sym", "sat"];
+  H.table("#q2tab", ["dataset", "r(x,y)", "R² linear = r²", "R² quadratic", "partial ρ(y, x² | x)", "r² + (1 − r²)ρ²", "ĉ (x² coefficient)", "F for adding x² (p-value)", "adj. R² lin → quad"], kinds.map(k => { const d = qData(k, H.rng(21)), a = analyse(d); return [d.label, a.r.toFixed(4), a.r2l.toFixed(4), a.r2q.toFixed(6), a.rho.toFixed(4), a.decomp.toFixed(6), a.Q.c.toExponential(3), `${H.fmt(a.F, 2)} (${H.p(a.Fp)})`, `${a.adjL.toFixed(4)} → ${a.adjQ.toFixed(4)}`]; }), { leftCols: [0], scroll: true });
   const A1 = analyse(qData("ans1", H.rng(21))), AL = analyse(qData("lin", H.rng(21)));
-  H.$("#q3T").innerHTML = `Numerical check on the selected dataset: \\(R^2_{quad} = ${A.r2q.toFixed(8)}\\) and \\(\\operatorname{corr}(\\mathbf y, \\hat{\\mathbf y})^2 = ${A.corrQ.toFixed(8)}\\) agree, while \\(r(x,y)^2 = ${(A.r ** 2).toFixed(8)}\\). In the table above, R² of the parabola is never below \\(r^2\\). The gap is large only where the data curve (Anscombe II, the symmetric parabola where \\(r \\approx 0\\) but \\(R^2_{quad} \\approx 1\\), the saturating curve). For linear data (Anscombe I) \\(\\hat c \\approx 0\\), R² barely moves, adjusted R² falls (${A1.adjL.toFixed(3)} → ${A1.adjQ.toFixed(3)}) and the F-test on \\(x^2\\) is non-significant (p = ${H.fmt(A1.Fp, 3)}). For the simulated linear data the same test gives p = ${H.fmt(AL.Fp, 3)}${AL.Fp < 0.05 ? ". That is a false positive, since the true curvature is exactly 0, and a 5% test produces one in twenty datasets. Adding a term because it 'helps R²' leads to overfitting" : ""}.`;
+  H.$("#q3T").innerHTML = `Numerical check on the selected dataset: \\(R^2_{quad} = ${A.r2q.toFixed(8)}\\) and \\(\\operatorname{corr}(\\mathbf y, \\hat{\\mathbf y})^2 = ${A.corrQ.toFixed(8)}\\) agree, while \\(r(x,y)^2 = ${(A.r ** 2).toFixed(8)}\\). In the table above, R² of the parabola is never below \\(r^2\\). The real <b>cars</b> data are the physics example: stopping distance grows with \\(v^2\\) (kinetic energy), yet with only 50 noisy cars the curvature adds little (\\(R^2\\) ${analyse(qData("cars")).r2l.toFixed(3)} → ${analyse(qData("cars")).r2q.toFixed(3)}, F-test p = ${H.fmt(analyse(qData("cars")).Fp, 3)}). A true quadratic law does not guarantee a statistically detectable one. The gap is large only where the data curve (Anscombe II, the symmetric parabola where \\(r \\approx 0\\) but \\(R^2_{quad} \\approx 1\\), the saturating curve). For linear data (Anscombe I) \\(\\hat c \\approx 0\\), R² barely moves, adjusted R² falls (${A1.adjL.toFixed(3)} → ${A1.adjQ.toFixed(3)}) and the F-test on \\(x^2\\) is non-significant (p = ${H.fmt(A1.Fp, 3)}). For the simulated linear data the same test gives p = ${H.fmt(AL.Fp, 3)}${AL.Fp < 0.05 ? ". That is a false positive, since the true curvature is exactly 0, and a 5% test produces one in twenty datasets. Adding a term because it 'helps R²' leads to overfitting" : ""}.`;
   if (window.__mathOK) renderMathInElement(H.$("#q3T"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
 }
 
