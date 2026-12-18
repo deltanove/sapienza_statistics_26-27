@@ -1,20 +1,246 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Statistics for Cybersecurity, A.Y. 2026/27: eleven interactive homework pages with simulations, statistical tests and proofs that run in the browser.">
+<meta name="color-scheme" content="light dark">
 <title>Statistics for Cybersecurity · Homework 1–10</title>
-<style>body{margin:0;background:#fbfaf8;color:#191919;font:400 1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-.w{max-width:820px;margin:0 auto;padding:3rem 1.25rem}h1{font-size:1.9rem;margin:.3rem 0 1.5rem}.k{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#5f5f5f}
-ol{list-style:none;padding:0}li{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid #e2ded6}
-a{color:#1b64be;text-decoration:none}a:hover{text-decoration:underline}span{color:#3a3a3a}
-@media (prefers-color-scheme:dark){body{background:#131313;color:#efefef}span{color:#c9c9c9}li{border-color:#33312e}a{color:#6aabf1}}</style></head>
-<body><div class="w"><div class="k">Statistics for Cybersecurity · A.Y. 2026/27</div><h1>Homework 1–10</h1><ol><li><a href="homework/01-1/"><b>Homework 1.1</b></a><span>Private key → public key: EC scalar multiplication on y² = x³ + 7 (mod 17)</span></li>
-<li><a href="homework/01-2/"><b>Homework 1.2</b></a><span>Wallet seed → Ethereum address: BIP-39/32/44, secp256k1, Keccak-256, EIP-55</span></li>
-<li><a href="homework/02/"><b>Homework 2</b></a><span>Toy EC-ElGamal, Caesar cipher, statistical cryptanalysis, restricted-key attacks</span></li>
-<li><a href="homework/03/"><b>Homework 3</b></a><span>Penetration processes as random walks: LLN and CLT</span></li>
-<li><a href="homework/04/"><b>Homework 4</b></a><span>Welford&#x27;s recurrences (4.1); sampling mean and variance (4.2)</span></li>
-<li><a href="homework/05/"><b>Homework 5</b></a><span>Riemann vs Lebesgue; numerical normal CDF and Liouville&#x27;s theorem</span></li>
-<li><a href="homework/06/"><b>Homework 6</b></a><span>Contingency tables, χ² test, association vs causation</span></li>
-<li><a href="homework/07/"><b>Homework 7</b></a><span>Modes of convergence; conditional probability and Bayes</span></li>
-<li><a href="homework/08/"><b>Homework 8</b></a><span>Correlation, both regression lines, independence ⇒ uncorrelation</span></li>
-<li><a href="homework/09/"><b>Homework 9</b></a><span>Poisson process, quadratic regression and R², Cauchy–Schwarz/Hölder</span></li>
-<li><a href="homework/10/"><b>Homework 10</b></a><span>GBM and Ornstein–Uhlenbeck, Poisson limit of the Multinomial, Markov/Chebyshev</span></li></ol>
-<p class="k" style="margin-top:2rem">Each page is self-contained (HTML + JavaScript); formulas use KaTeX from cdnjs.</p></div></body></html>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/dashboard.css">
+<script defer src="assets/js/stats.js"></script>
+<script defer src="assets/js/charts.js"></script>
+<script defer src="assets/js/ui.js"></script>
+<script defer src="assets/js/home.js"></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap-wide">
+    <a class="brand" href="./" aria-label="Statistics for Cybersecurity, home">
+      <img src="assets/img/favicon.svg" alt="" width="30" height="30">
+      <span><b>Statistics for Cybersecurity</b><small>A.Y. 2026/27</small></span>
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="#homework">Homework</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#stack">Stack</a>
+      <a href="https://github.com/deltanove/sapienza_statistics_26-27" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap-wide">
+
+  <section class="hero" aria-labelledby="title">
+    <p class="kicker">Interactive homework · Homework 1–10</p>
+    <h1 id="title">Statistics for Cybersecurity</h1>
+    <p class="lede">Eleven self-contained pages in which the proofs, simulations and statistical tests run in your browser. Every statistical simulation is seeded, so each result can be reproduced and checked. Change a parameter and the charts, tables and conclusions recompute.</p>
+    <ul class="kpis" aria-label="Site at a glance">
+      <li><span class="k">Homework pages</span><span class="v">11</span><span class="s">1.1, 1.2, 2 – 10</span></li>
+      <li><span class="k">Interactive charts</span><span class="v">97</span><span class="s">SVG with hover, touch and keyboard tooltips</span></li>
+      <li><span class="k">Typeset formulas</span><span class="v">1,209</span><span class="s">definitions, theorems, proofs</span></li>
+      <li><span class="k">Live controls</span><span class="v">92</span><span class="s">parameters, seeds, datasets</span></li>
+      <li><span class="k">Third-party requests</span><span class="v">0</span><span class="s">everything is served from this repo</span></li>
+    </ul>
+  </section>
+
+  <section id="homework" aria-labelledby="hw-title">
+    <div class="toolbar">
+      <h2 id="hw-title">Homework</h2>
+      <div class="chips" role="group" aria-label="Filter by topic">
+        <button type="button" class="chip" data-topic="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-topic="crypto" aria-pressed="false">Cryptography</button>
+        <button type="button" class="chip" data-topic="inference" aria-pressed="false">Inference &amp; testing</button>
+        <button type="button" class="chip" data-topic="limits" aria-pressed="false">Limit theorems</button>
+        <button type="button" class="chip" data-topic="processes" aria-pressed="false">Stochastic processes</button>
+        <button type="button" class="chip" data-topic="theory" aria-pressed="false">Probability theory</button>
+        <button type="button" class="chip" data-topic="regression" aria-pressed="false">Association &amp; regression</button>
+        <button type="button" class="chip" data-topic="numerics" aria-pressed="false">Numerical methods</button>
+      </div>
+      <label class="search"><span class="sr">Search homework</span><input id="q" type="search" placeholder="Search: Bayes, χ², Keccak…" autocomplete="off"></label>
+    </div>
+    <p class="count" id="count" aria-live="polite">Showing 11 of 11</p>
+
+    <ol class="cards">
+      <li class="card" data-hw="01-1" data-topics="crypto inference" data-charts="8" data-formulas="153">
+        <a href="homework/01-1/">
+          <div class="preview" data-preview="01-1" aria-hidden="true"></div>
+          <div class="body">
+            <span class="hw">HW 1.1</span>
+            <h3>Private key → public key</h3>
+            <p>Elliptic-curve scalar multiplication on the toy curve y² = x³ + 7 over 𝔽₁₇: the group law, a slowed-down iG = (i−1)G + G animation, and tests of coordinates, bits, correlation and avalanche.</p>
+            <ul class="tags"><li>Cryptography</li><li>Inference &amp; testing</li></ul>
+          </div>
+          <div class="meta"><span>8 charts</span><span>153 formulas</span><span>12 controls</span></div>
+        </a>
+      </li>
+      <li class="card" data-hw="01-2" data-topics="crypto inference" data-charts="6" data-formulas="73">
+        <a href="homework/01-2/">
+          <div class="preview" data-preview="01-2" aria-hidden="true"></div>
+          <div class="body">
+            <span class="hw">HW 1.2</span>
+            <h3>Wallet seed → Ethereum address</h3>
+            <p>BIP-39 → BIP-32/44 → secp256k1 → Keccak-256 → EIP-55, run step by step in the browser, plus six experiments: word positions, checksums, sibling keys, avalanche, EIP-55 and the xpub leak.</p>
+            <ul class="tags"><li>Cryptography</li><li>Inference &amp; testing</li></ul>
+          </div>
+          <div class="meta"><span>6 charts</span><span>73 formulas</span><span>9 controls</span></div>
+        </a>
+      </li>
+      <li class="card" data-hw="02" data-topics="crypto inference" data-charts="7" data-formulas="112">
+        <a href="homework/02/">
+          <div class="preview" data-preview="02" aria-hidden="true"></div>
+          <div class="body">
+            <span class="hw">HW 2</span>
+            <h3>Toy EC-ElGamal vs the Caesar cipher</h3>
+            <p>Why letter-frequency statistics break Caesar but not ECC: effectiveness against ciphertext length, brute force on a restricted key space, and which weakness is which.</p>
+            <ul class="tags"><li>Cryptography</li><li>Inference &amp; testing</li></ul>
+          </div>
+          <div class="meta"><span>7 charts</span><span>112 formulas</span><span>14 controls</span></div>
+        </a>
+      </li>
+      <li class="card" data-hw="03" data-topics="limits processes" data-charts="13" data-formulas="91">
+        <a href="homework/03/">
+          <div class="preview" data-preview="03" aria-hidden="true"></div>
+          <div class="body">
+            <span class="hw">HW 3</span>
+            <h3>Penetration processes as random walks</h3>
+            <p>m attackers, n systems, Bernoulli or Rademacher scores: Sₙ, Sₙ/n and Sₙ/√n, the LLN, the CLT, and the extremes a defender has to plan for.</p>
+            <ul class="tags"><li>Limit theorems</li><li>Stochastic processes</li></ul>
+          </div>
+          <div class="meta"><span>13 charts</span><span>91 formulas</span><span>8 controls</span></div>
+        </a>
+      </li>
+      <li class="card" data-hw="04" data-topics="numerics inference" data-charts="9" data-formulas="94">
+        <a href="homework/04/">
+          <div class="preview" data-preview="04" aria-hidden="true"></div>
+          <div class="body">
+            <span class="hw">HW 4</span>
+            <h3>Welford's recurrences; sampling mean and variance</h3>
+            <p>Numerically stable online mean and variance, then the sampling distributions of x̄ and s² across m hackers as n grows.</p>
+            <ul class="tags"><li>Numerical methods</li><li>Inference &amp; testing</li></ul>
+          </div>
+          <div class="meta"><span>9 charts</span><span>94 formulas</span><span>5 controls</span></div>
+        </a>
+      </li>
+      <li class="card" data-hw="05" data-topics="theory numerics" data-charts="8" data-formulas="113">
+        <a href="homework/05/">
+          <div class="preview" data-preview="05" aria-hidden="true"></div>
+          <div class="body">
+            <span class="hw">HW 5</span>
+            <h3>Riemann vs Lebesgue; computing Φ(z)</h3>
+            <p>Slicing the domain vs the range on regular and pathological functions, then six numerical methods for the normal CDF, their error, convergence and tail cancellation.</p>
+            <ul class="tags"><li>Probability theory</li><li>Numerical methods</li></ul>
+          </div>
+          <div class="meta"><span>8 charts</span><span>113 formulas</span><span>7 controls</span></div>
+        </a>
+      </li>
+      <li class="card" data-hw="06" data-topics="inference regression" data-charts="3" data-formulas="37">
+        <a href="homework/06/">
+          <div class="preview" data-preview="06" aria-hidden="true"></div>
+          <div class="body">
+            <span class="hw">HW 6</span>
+            <h3>Contingency tables and the χ² test</h3>
+            <p>Joint, marginal and conditional frequencies, expected counts, Pearson's χ², a permutation check, effect size, and association vs causation.</p>
+            <ul class="tags"><li>Inference &amp; testing</li><li>Association &amp; regression</li></ul>
+          </div>
+          <div class="meta"><span>3 charts</span><span>37 formulas</span><span>5 controls</span></div>
+        </a>
+      </li>
+      <li class="card" data-hw="07" data-topics="theory limits inference" data-charts="11" data-formulas="143">
+        <a href="homework/07/">
+          <div class="preview" data-preview="07" aria-hidden="true"></div>
+          <div class="body">
+            <span class="hw">HW 7</span>
+            <h3>Modes of convergence; Bayes' theorem</h3>
+            <p>The modes of convergence with simulated counterexamples and heavy tails, then what an IDS alert really means and sequential Bayesian inference on an attack success rate.</p>
+            <ul class="tags"><li>Probability theory</li><li>Limit theorems</li><li>Inference &amp; testing</li></ul>
+          </div>
+          <div class="meta"><span>11 charts</span><span>143 formulas</span><span>8 controls</span></div>
+        </a>
+      </li>
+      <li class="card" data-hw="08" data-topics="regression" data-charts="9" data-formulas="100">
+        <a href="homework/08/">
+          <div class="preview" data-preview="08" aria-hidden="true"></div>
+          <div class="body">
+            <span class="hw">HW 8</span>
+            <h3>Correlation and the two regression lines</h3>
+            <p>Covariance, r as the geometric mean of the two slopes, Anscombe's quartet, and why independence implies uncorrelation but not the converse.</p>
+            <ul class="tags"><li>Association &amp; regression</li></ul>
+          </div>
+          <div class="meta"><span>9 charts</span><span>100 formulas</span><span>4 controls</span></div>
+        </a>
+      </li>
+      <li class="card" data-hw="09" data-topics="processes regression theory" data-charts="9" data-formulas="174">
+        <a href="homework/09/">
+          <div class="preview" data-preview="09" aria-hidden="true"></div>
+          <div class="body">
+            <span class="hw">HW 9</span>
+            <h3>Poisson process, quadratic regression, Cauchy–Schwarz</h3>
+            <p>Simulated arrivals against theory, the least-squares parabola and R², when R² equals r², and the Cauchy–Schwarz and Hölder inequalities.</p>
+            <ul class="tags"><li>Stochastic processes</li><li>Association &amp; regression</li><li>Probability theory</li></ul>
+          </div>
+          <div class="meta"><span>9 charts</span><span>174 formulas</span><span>6 controls</span></div>
+        </a>
+      </li>
+      <li class="card" data-hw="10" data-topics="processes limits theory" data-charts="14" data-formulas="119">
+        <a href="homework/10/">
+          <div class="preview" data-preview="10" aria-hidden="true"></div>
+          <div class="body">
+            <span class="hw">HW 10</span>
+            <h3>GBM, Ornstein–Uhlenbeck, Poisson limit, Markov/Chebyshev</h3>
+            <p>From random walks to Brownian motion, GBM and OU trajectories, the Poisson limit of the multinomial, and how tight the Markov and Chebyshev bounds really are.</p>
+            <ul class="tags"><li>Stochastic processes</li><li>Limit theorems</li><li>Probability theory</li></ul>
+          </div>
+          <div class="meta"><span>14 charts</span><span>119 formulas</span><span>14 controls</span></div>
+        </a>
+      </li>
+    </ol>
+    <p class="empty" id="empty" hidden>No homework matches this filter.</p>
+  </section>
+
+  <section id="coverage" aria-labelledby="cov-title">
+    <h2 id="cov-title">Coverage</h2>
+    <div class="panels">
+      <div class="panel">
+        <h3>Topics × homework</h3>
+        <div id="matrix" class="matrix"></div>
+        <p class="small muted">Each dot links to the page. Select a topic chip above to filter the cards.</p>
+      </div>
+      <div class="panel">
+        <h3>Interactive content per page</h3>
+        <div id="perPage"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" aria-labelledby="stack-title">
+    <h2 id="stack-title">How this site is built</h2>
+    <table class="data stack">
+      <thead><tr><th class="l">Component</th><th class="l">Technology</th><th class="l">Use</th></tr></thead>
+      <tbody>
+        <tr><td class="txt">Site structure</td><td class="txt">HTML5</td><td class="txt">Pages, sections, formulas and tables: <code>main</code>, <code>article</code>, <code>section</code>, <code>nav</code>, <code>figure</code>, <code>table</code></td></tr>
+        <tr><td class="txt">Styling</td><td class="txt">CSS3</td><td class="txt">This dashboard, colour tokens with a light/dark theme, responsive grids: <code>assets/css/</code></td></tr>
+        <tr><td class="txt">Programming</td><td class="txt">JavaScript (vanilla)</td><td class="txt">Algorithms, simulations and statistical computations, with no frameworks: <code>assets/js/stats.js</code>, <code>homework/*/main.js</code></td></tr>
+        <tr><td class="txt">Charts</td><td class="txt">JavaScript + SVG / Canvas</td><td class="txt">Interactive visualisations with tooltips, data tables and responsive redraw: <code>assets/js/charts.js</code></td></tr>
+        <tr><td class="txt">Documentation</td><td class="txt">Markdown</td><td class="txt"><code>README.md</code>: structure, API, running locally, security</td></tr>
+        <tr><td class="txt">Publishing</td><td class="txt">GitHub Pages</td><td class="txt">Public access by URL, served straight from the <code>main</code> branch</td></tr>
+        <tr><td class="txt">Math typesetting</td><td class="txt">KaTeX 0.16.9 (self-hosted, MIT)</td><td class="txt">The only third-party asset; vendored in <code>assets/vendor/katex/</code>, no CDN</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <span>Statistics for Cybersecurity · A.Y. 2026/27</span>
+    <span><a href="https://github.com/deltanove/sapienza_statistics_26-27" rel="noopener">Source on GitHub</a> · <a href="https://github.com/deltanove/sapienza_statistics_26-27#readme" rel="noopener">README</a> · Published with GitHub Pages</span>
+  </div>
+</footer>
+</body>
+</html>

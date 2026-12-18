@@ -1,0 +1,10 @@
+/* Homework 2 — page-specific styles (shared styles: assets/css/site.css) */
+.kv{display:grid;grid-template-columns:10rem 1fr;gap:.15rem .8rem;font:400 .78rem/1.45 var(--mono);word-break:break-all}
+
+.kv b{font-family:system-ui,sans-serif;font-weight:600;color:var(--text-secondary);font-size:.78rem}
+
+textarea{width:100%;font:400 .88rem/1.4 var(--mono);background:var(--surface-2);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;padding:.5rem}
+
+.out{font:400 .85rem/1.5 var(--mono);background:var(--surface-2);border-radius:6px;padding:.5rem .7rem;word-break:break-all;white-space:pre-wrap;min-height:2.2em}
+
+progress{width:100%;height:10px}

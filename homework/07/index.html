@@ -1,126 +1,44 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.__mathOK=1;renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
-<style>:root{
-  color-scheme:light;
-  --bg:#fbfaf8;--surface-1:#ffffff;--surface-2:#f3f1ed;--border:#e2ded6;
-  --text-primary:#191919;--text-secondary:#5f5f5f;--accent:#1b64be;
-  --grid:#ebe8e2;--axis:#9a958c;
-  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;
-  --ok:#0aac23;--bad:#dc3c3d;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){
-  :root:where(:not([data-theme="light"])){
-    color-scheme:dark;--bg:#131313;--surface-1:#191919;--surface-2:#222120;--border:#33312e;
-    --text-primary:#efefef;--text-secondary:#a3a3a3;--accent:#6aabf1;--grid:#2a2927;--axis:#77736c;
-    --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;--bg:#131313;--surface-1:#191919;--surface-2:#222120;--border:#33312e;
-  --text-primary:#efefef;--text-secondary:#a3a3a3;--accent:#6aabf1;--grid:#2a2927;--axis:#77736c;
-  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
-}
-*{box-sizing:border-box}
-html{font-size:16px}
-body{margin:0;background:var(--bg);color:var(--text-primary);
-  font:400 1rem/1.6 "Source Serif 4",Georgia,"Times New Roman",serif}
-.wrap{max-width:980px;margin:0 auto;padding:2.5rem 1.25rem 5rem}
-header.hw{border-bottom:2px solid var(--text-primary);padding-bottom:1.2rem;margin-bottom:2rem}
-header.hw .kicker{font:600 .78rem/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary)}
-header.hw h1{font:700 2.1rem/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;margin:.5rem 0 .6rem;letter-spacing:-.01em}
-header.hw p.lede{margin:0;color:var(--text-secondary);font-size:1.06rem}
-nav.toc{font:400 .9rem/1.5 system-ui,sans-serif;background:var(--surface-2);border-radius:8px;padding:.9rem 1.1rem;margin:0 0 2rem}
-nav.toc b{display:block;margin-bottom:.3rem}
-nav.toc ol{margin:0;padding-left:1.2rem;columns:2;column-gap:2rem}
-nav.toc a{color:var(--text-primary);text-decoration:none;border-bottom:1px solid var(--border)}
-h2{font:700 1.45rem/1.25 system-ui,sans-serif;margin:2.8rem 0 .8rem;padding-top:.4rem}
-h3{font:650 1.1rem/1.3 system-ui,sans-serif;margin:1.8rem 0 .5rem}
-h4{font:650 .95rem/1.3 system-ui,sans-serif;margin:1.2rem 0 .3rem;color:var(--text-secondary)}
-p,li{max-width:72ch}
-a{color:var(--accent)}
-code,kbd{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:.08em .35em;border-radius:4px}
-pre{font:400 .82rem/1.5 var(--mono);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:.9rem 1rem;overflow:auto;max-height:520px}
-pre code{background:none;padding:0}
-.box{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--surface-1);border-radius:6px;padding:.8rem 1.1rem;margin:1.1rem 0}
-.box.def{border-left-color:var(--s1)}
-.box.thm{border-left-color:var(--s3)}
-.box.warn{border-left-color:var(--s2)}
-.box>.t{font:700 .78rem/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);display:block;margin-bottom:.3rem}
-.proof{border-left:2px solid var(--border);padding-left:1rem;margin:.6rem 0 1rem}
-.proof::before{content:"Proof.";font-style:italic;font-weight:600}
-.qed{float:right}
-.panel{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin:1.2rem 0}
-.controls{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:flex-end;font:400 .88rem/1.3 system-ui,sans-serif;margin-bottom:.9rem}
-.controls label{display:flex;flex-direction:column;gap:.25rem;color:var(--text-secondary)}
-.controls input,.controls select,.controls textarea{font:400 .9rem/1.2 var(--mono);color:var(--text-primary);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:.4rem .5rem;min-width:6rem}
-.controls input[type=range]{padding:0;min-width:9rem}
-button{font:600 .86rem/1 system-ui,sans-serif;background:var(--text-primary);color:var(--surface-1);border:0;border-radius:6px;padding:.55rem .9rem;cursor:pointer}
-button.ghost{background:transparent;color:var(--text-primary);border:1px solid var(--border)}
-button:disabled{opacity:.45;cursor:default}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr} nav.toc ol{columns:1}}
-.stat{background:var(--surface-2);border-radius:8px;padding:.7rem .9rem;font-family:system-ui,sans-serif}
-.stat .k{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary)}
-.stat .v{font:600 1.25rem/1.3 var(--mono);word-break:break-all}
-.stat .s{font-size:.8rem;color:var(--text-secondary)}
-.keybox{border:2px solid var(--text-primary);border-radius:10px;padding:.8rem 1rem;font-family:system-ui,sans-serif;margin:.8rem 0}
-.keybox .k{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.keybox .v{font:700 1.5rem/1.3 var(--mono);word-break:break-all}
-table.data{border-collapse:collapse;font:400 .84rem/1.35 system-ui,sans-serif;margin:.6rem 0;width:100%}
-table.data th,table.data td{border-bottom:1px solid var(--border);padding:.32rem .55rem;text-align:right;vertical-align:top}
-table.data th{font-weight:650;color:var(--text-secondary);background:var(--surface-2);position:sticky;top:0}
-table.data td.l,table.data th.l{text-align:left}
-table.data td{font-family:var(--mono);font-size:.8rem}
-table.data td.txt{font-family:system-ui,sans-serif;font-size:.84rem;text-align:left}
-.scroll{max-height:380px;overflow:auto;border:1px solid var(--border);border-radius:8px}
-.scroll table.data{margin:0}
-.pass{color:var(--ok);font-weight:650}.fail{color:var(--bad);font-weight:650}
-.muted{color:var(--text-secondary)}
-.small{font-size:.86rem}
-figure.chart{margin:1rem 0;font-family:system-ui,sans-serif}
-figure.chart figcaption{font-size:.84rem;color:var(--text-secondary);margin-top:.35rem;max-width:80ch}
-figure.chart .ttl{font:650 .9rem/1.3 system-ui,sans-serif;margin-bottom:.35rem}
-.chart-svg{width:100%;height:auto;display:block;overflow:visible}
-.chart-svg text{font:400 11px system-ui,sans-serif;fill:var(--text-secondary)}
-.chart-svg .axis-title{font-size:11.5px;fill:var(--text-primary)}
-.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.8rem;color:var(--text-primary);margin:.2rem 0 .3rem}
-.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
-.legend i.sq{height:10px;width:10px;border-radius:2px}
-.legend i.dash{background:none!important;border-top:2px dashed currentColor;height:0}
-#viz-tip{position:fixed;pointer-events:none;z-index:50;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;padding:.4rem .55rem;font:400 .78rem/1.4 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap}
-#viz-tip b{font-weight:650}
-details.dataview{font:400 .8rem/1.3 system-ui,sans-serif;margin-top:.3rem}
-details.dataview summary{cursor:pointer;color:var(--text-secondary)}
-.footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--border);font:400 .82rem/1.5 system-ui,sans-serif;color:var(--text-secondary)}
-.katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
-.theme-toggle{position:fixed;top:.8rem;right:.8rem;z-index:40}
-</style>
+<meta name="description" content="Homework 7 — Modes of convergence; conditional probability and Bayes">
+<meta name="color-scheme" content="light dark">
 <title>HW 7 — Modes of convergence; conditional probability, Bayes and inference</title>
-<style>.impl{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.4rem;font:600 .9rem/1.3 system-ui,sans-serif;text-align:center;margin:1rem 0}
-.impl div.n{border:1.5px solid var(--text-primary);border-radius:8px;padding:.6rem .4rem;background:var(--surface-1)}
-.impl span{color:var(--text-secondary);font-size:1.2rem}</style>
-</head><body><div class="wrap">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="page.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../../assets/js/stats.js"></script>
+<script defer src="../../assets/js/charts.js"></script>
+<script defer src="../../assets/js/ui.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+<article>
 
 <header class="hw">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Statistics for Cybersecurity</a></li><li aria-current="page">Homework 7</li></ol></nav>
   <div class="kicker">Statistics for Cybersecurity · Homework 7 · A.Y. 2026/27</div>
   <h1>Modes of convergence, and Bayesian updating</h1>
   <p class="lede">Part A defines the four main modes of convergence, proves how they relate, shows simulated counterexamples where they differ, and explains their roles in the LLN and CLT and why √n appears. Part B covers conditional probability and Bayes' theorem through an intrusion-detection base-rate example and sequential Beta–Binomial inference, including the effect of the prior.</p>
 </header>
 
-<nav class="toc"><b>Contents</b><ol>
+<nav class="toc" aria-label="Contents"><b>Contents</b><ol>
   <li><a href="#a1">A · Definitions</a></li><li><a href="#a2">A · Implications and proofs</a></li><li><a href="#a3">A · Counterexamples, simulated</a></li><li><a href="#a4">A · Roles in LLN, CLT and statistics</a></li><li><a href="#a5">A · Why √n, and the role of independence</a></li><li><a href="#a6">A · When the hypotheses fail</a></li>
   <li><a href="#b1">B · Conditional probability and Bayes</a></li><li><a href="#b2">B · Base rates: the IDS alert</a></li><li><a href="#b3">B · Sequential updating: prior → posterior</a></li><li><a href="#b4">B · Modelling choices, advantages, limitations</a></li>
 </ol></nav>
 
-<h2>Part A — Modes of convergence</h2>
+
+<section aria-labelledby="part-1">
+<h2 id="part-1">Part A — Modes of convergence</h2>
 <h3 id="a1">A.1 Definitions</h3>
 <p>Let \(X_1, X_2, \dots, X\) be random variables on a probability space \((\Omega, \mathcal F, P)\), with CDFs \(F_n, F\).</p>
 <table class="data"><thead><tr><th class="l">Mode</th><th class="l">Definition</th><th class="l">In words</th></tr></thead><tbody>
@@ -169,8 +87,10 @@ details.dataview summary{cursor:pointer;color:var(--text-secondary)}
 <p>The LLN needs \(\mathbb E|X| &lt; \infty\) and the √n-CLT needs \(\sigma^2 &lt; \infty\). Security data are often heavy-tailed (flow sizes, file sizes, inter-alert times), so these conditions are not academic. <b>Cauchy:</b> \(\mathbb E|X| = \infty\), and \(\bar X_n\) is again standard Cauchy for every \(n\), so averaging never helps and the LLN fails. <b>Pareto(α = 1.5):</b> the mean \(\mu = 3\) exists, so the LLN holds, but \(\sigma^2 = \infty\). Then \(\bar X_n - \mu\) shrinks like \(n^{1/\alpha - 1} = n^{-1/3}\) instead of \(n^{-1/2}\), and the limit is an α-stable law, not a Gaussian (generalised CLT).</p>
 <div class="grid2"><div id="cauchy"></div><div id="pareto"></div></div>
 <p class="small" id="heavyT"></p>
+</section>
 
-<h2>Part B — Conditional probability, Bayes' theorem and inference</h2>
+<section aria-labelledby="part-2">
+<h2 id="part-2">Part B — Conditional probability, Bayes' theorem and inference</h2>
 <h3 id="b1">B.1 Conditional probability and Bayes' theorem</h3>
 <p>For \(P(B) > 0\), \(P(A \mid B) = P(A \cap B)/P(B)\): restrict the sample space to \(B\) and renormalise. Writing \(P(A \cap B)\) in both orders and using the law of total probability over a partition \(\{A_k\}\):</p>
 $$P(A_k \mid B) = \frac{P(B \mid A_k)\,P(A_k)}{\sum_i P(B \mid A_i)\,P(A_i)}\qquad\text{i.e.}\qquad \underbrace{\pi(\theta \mid x)}_{\text{posterior}} = \frac{\overbrace{f(x \mid \theta)}^{\text{likelihood}}\ \overbrace{\pi(\theta)}^{\text{prior}}}{\underbrace{\textstyle\int f(x\mid\theta')\pi(\theta')\,d\theta'}_{\text{evidence}}} \;\propto\; \text{likelihood} \times \text{prior}.$$
@@ -210,450 +130,17 @@ $$P(A_k \mid B) = \frac{P(B \mid A_k)\,P(A_k)}{\sum_i P(B \mid A_i)\,P(A_i)}\qqu
 <li><b>Effect of the likelihood.</b> In the IDS example the conclusion hinges on the base rate and on the assumed independence of repeated alerts. Correlated alerts (same root cause) carry less evidence than the product of likelihood ratios suggests, so the "after k alerts" curve is then optimistic. A misspecified likelihood (wrong model of how data arise) biases the posterior however much data there is.</li>
 <li><b>Limitations.</b> Priors can be subjective or used to steer results (sensitivity analysis is mandatory). Non-conjugate models need MCMC or variational approximations. Posterior probabilities are only as good as the joint model. For decisions, the posterior must be combined with costs: alert triage thresholds should balance analyst time against missed intrusions.</li>
 </ul>
+</section>
 
-<div class="footer">References: P. Billingsley, <em>Probability and Measure</em>, §20–21, §25 · G. Grimmett, D. Stirzaker, <em>Probability and Random Processes</em>, ch. 7 · A. W. van der Vaart, <em>Asymptotic Statistics</em>, ch. 2, 10 · A. Gelman et al., <em>Bayesian Data Analysis</em>, 3rd ed., ch. 2 · S. Axelsson, <em>The base-rate fallacy and the difficulty of intrusion detection</em>, ACM TISSEC 3(3), 2000.</div>
-</div>
-
-<script>/* ===== Shared helpers for the Statistics-for-Cybersecurity homework pages =====
-   H.rng / H.randn ............ seeded PRNG (mulberry32) and Gaussian sampler
-   H.mean / H.variance / ...... descriptive statistics, Pearson, Spearman
-   H.gammaP / H.chi2sf / ... .. special functions and distribution tails
-   H.chart / H.heatmap ........ dependency-free SVG charts with hover tooltips
-*/
-const H = {};
-(function () {
-  "use strict";
-  // ---------- random numbers ----------
-  H.rng = function (seed) {
-    let a = (seed >>> 0) || 0x9e3779b9;
-    return function () {
-      a = (a + 0x6d2b79f5) >>> 0;
-      let t = a;
-      t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  };
-  H.randn = function (u) { // Box-Muller (one value per call; simple and exact)
-    let a = 0; while (a === 0) a = u();
-    return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * u());
-  };
-  H.randexp = (u, rate) => -Math.log(1 - u()) / rate;
-
-  // ---------- descriptive statistics ----------
-  H.sum = a => { let s = 0; for (const v of a) s += v; return s; };
-  H.mean = a => H.sum(a) / a.length;
-  H.variance = function (a, ddof = 1) { // Welford, numerically stable
-    let n = 0, m = 0, ss = 0;
-    for (const x of a) { n++; const d = x - m; m += d / n; ss += d * (x - m); }
-    return ss / (n - ddof);
-  };
-  H.sd = (a, ddof = 1) => Math.sqrt(H.variance(a, ddof));
-  H.pearson = function (x, y) {
-    const n = x.length, mx = H.mean(x), my = H.mean(y);
-    let sxy = 0, sxx = 0, syy = 0;
-    for (let i = 0; i < n; i++) { const dx = x[i] - mx, dy = y[i] - my; sxy += dx * dy; sxx += dx * dx; syy += dy * dy; }
-    return sxy / Math.sqrt(sxx * syy);
-  };
-  H.rank = function (a) { // average ranks for ties
-    const idx = a.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0]);
-    const r = new Array(a.length);
-    for (let i = 0; i < idx.length;) {
-      let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
-      const avg = (i + j) / 2 + 1; for (let k = i; k <= j; k++) r[idx[k][1]] = avg; i = j + 1;
-    }
-    return r;
-  };
-  H.spearman = (x, y) => H.pearson(H.rank(x), H.rank(y));
-  H.quantile = function (sorted, q) {
-    const pos = (sorted.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
-    return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
-  };
-  H.hist = function (data, nb, lo, hi) {
-    if (lo === undefined) { lo = Infinity; hi = -Infinity; for (const v of data) { if (v < lo) lo = v; if (v > hi) hi = v; } }
-    if (hi === lo) hi = lo + 1;
-    const w = (hi - lo) / nb, c = new Array(nb).fill(0);
-    for (const v of data) { let b = Math.floor((v - lo) / w); if (b === nb && v === hi) b = nb - 1; if (b >= 0 && b < nb) c[b]++; }
-    return { lo, hi, w, counts: c, bins: c.map((k, i) => [lo + i * w, lo + (i + 1) * w, k]) };
-  };
-
-  // ---------- special functions ----------
-  H.lnGamma = function (z) { // Lanczos, |rel err| < 1e-14
-    const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
-      -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
-    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - H.lnGamma(1 - z);
-    z -= 1; let x = c[0]; for (let i = 1; i < g + 2; i++) x += c[i] / (z + i);
-    const t = z + g + 0.5;
-    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
-  };
-  H.gammaP = function (a, x) { // regularized lower incomplete gamma
-    if (x <= 0) return 0;
-    if (x < a + 1) { // series
-      let ap = a, sum = 1 / a, del = sum;
-      for (let n = 0; n < 1000; n++) { ap++; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 1e-15) break; }
-      return sum * Math.exp(-x + a * Math.log(x) - H.lnGamma(a));
-    }
-    return 1 - H.gammaQ(a, x);
-  };
-  H.gammaQ = function (a, x) { // regularized upper incomplete gamma (Lentz continued fraction)
-    if (x < a + 1) return 1 - H.gammaP(a, x);
-    const FP = 1e-300; let b = x + 1 - a, c = 1 / FP, d = 1 / b, h = d;
-    for (let i = 1; i < 1000; i++) {
-      const an = -i * (i - a); b += 2;
-      d = an * d + b; if (Math.abs(d) < FP) d = FP; c = b + an / c; if (Math.abs(c) < FP) c = FP;
-      d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-15) break;
-    }
-    return Math.exp(-x + a * Math.log(x) - H.lnGamma(a)) * h;
-  };
-  H.chi2sf = (x, k) => H.gammaQ(k / 2, x / 2);           // P(χ²_k > x)
-  H.erf = x => x >= 0 ? H.gammaP(0.5, x * x) : -H.gammaP(0.5, x * x);
-  H.erfc = x => x >= 0 ? H.gammaQ(0.5, x * x) : 1 + H.gammaP(0.5, x * x);
-  H.normCdf = z => 0.5 * H.erfc(-z / Math.SQRT2);
-  H.normPdf = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
-  H.ksPvalue = function (D, n) { // asymptotic Kolmogorov distribution with Stephens' correction
-    const sn = Math.sqrt(n), l = (sn + 0.12 + 0.11 / sn) * D;
-    if (l < 0.2) return 1;
-    let s = 0; for (let j = 1; j < 200; j++) { const t = 2 * (j % 2 ? 1 : -1) * Math.exp(-2 * j * j * l * l); s += t; if (Math.abs(t) < 1e-12) break; }
-    return Math.min(1, Math.max(0, s));
-  };
-  H.ks = function (data, cdf) { // returns {D, p}
-    const s = Float64Array.from(data).sort(), n = s.length; let D = 0;
-    for (let i = 0; i < n; i++) { const F = cdf(s[i]); D = Math.max(D, (i + 1) / n - F, F - i / n); }
-    return { D, p: H.ksPvalue(D, n) };
-  };
-  H.chi2test = function (obs, exp, ddofExtra = 0) { // pools nothing: caller must ensure exp >= 5
-    let x = 0; for (let i = 0; i < obs.length; i++) x += (obs[i] - exp[i]) ** 2 / exp[i];
-    const df = obs.length - 1 - ddofExtra; return { stat: x, df, p: H.chi2sf(x, df) };
-  };
-  H.logFact = n => H.lnGamma(n + 1);
-
-  // ---------- formatting ----------
-  H.fmt = function (v, d = 4) {
-    if (v === null || v === undefined || Number.isNaN(v)) return "–";
-    if (!isFinite(v)) return v > 0 ? "∞" : "−∞";
-    const a = Math.abs(v);
-    if (a !== 0 && (a < Math.max(1e-3, 10 ** -d) || a >= 1e6)) return v.toExponential(Math.max(1, d - 2)).replace("-", "−");
-    return (+v.toFixed(d)).toString().replace("-", "−");
-  };
-  H.p = v => (v < 1e-4 ? "< 0.0001" : H.fmt(v, 4));
-  H.$ = s => document.querySelector(s);
-  H.esc = v => String(v).replace(/[&<>"'`]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "`": "&#96;" }[c]));   // for any user-supplied text put into innerHTML
-  H.el = function (tag, attrs = {}, html) {
-    const e = document.createElement(tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (html !== undefined) e.innerHTML = html; return e;
-  };
-  H.table = function (target, headers, rows, opts = {}) {
-    const t = typeof target === "string" ? H.$(target) : target;
-    const cls = opts.leftCols || [];
-    let h = `<table class="data"><thead><tr>${headers.map((x, i) => `<th class="${cls.includes(i) ? "l" : ""}">${x}</th>`).join("")}</tr></thead><tbody>`;
-    for (const r of rows) h += `<tr>${r.map((x, i) => `<td class="${cls.includes(i) ? "txt" : ""}">${x}</td>`).join("")}</tr>`;
-    t.innerHTML = (opts.scroll ? '<div class="scroll">' : "") + h + "</tbody></table>" + (opts.scroll ? "</div>" : "");
-  };
-  H.css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  H.color = i => `var(--s${(i % 4) + 1})`;
-
-  // ---------- tooltip ----------
-  let tip;
-  function showTip(html, ev) {
-    if (!tip) { tip = H.el("div", { id: "viz-tip" }); document.body.appendChild(tip); }
-    tip.innerHTML = html; tip.style.display = "block";
-    const w = tip.offsetWidth, h = tip.offsetHeight;
-    let x = ev.clientX + 14, y = ev.clientY + 14;
-    if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
-    if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
-    tip.style.left = x + "px"; tip.style.top = y + "px";
-  }
-  function hideTip() { if (tip) tip.style.display = "none"; }
-
-  // ---------- scales ----------
-  function niceStep(span, n) {
-    const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag;
-    return (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag;
-  }
-  function ticks(lo, hi, n) {
-    if (hi === lo) return [lo];
-    const s = niceStep(hi - lo, n), out = [];
-    for (let v = Math.ceil(lo / s - 1e-9) * s; v <= hi + s * 1e-9; v += s) out.push(+v.toPrecision(12));
-    return out;
-  }
-  function tickFmt(v) {
-    const a = Math.abs(v);
-    if (a !== 0 && (a >= 1e5 || a < 1e-3)) return v.toExponential(0).replace("-", "−");
-    return (+v.toPrecision(6)).toString().replace("-", "−");
-  }
-
-  /* H.chart(target, opts)
-     opts.series: [{name, type:'line'|'step'|'dot'|'hist'|'bar'|'area', data, color, dash, width, r, opacity}]
-       line/step/dot/area: data = [[x,y],...]   hist: [[x0,x1,y],...]   bar (categorical): [y0,y1,...]
-     opts.x/y: {label, min, max, fmt, ticks}; opts.categories: [...] for 'bar'
-     opts.hlines/vlines: [{v, label, dash}]  */
-  H.chart = function (target, o) {
-    const root = typeof target === "string" ? H.$(target) : target;
-    const W = o.width || Math.max(320, Math.min(980, root.clientWidth || 720)), Hh = o.height || 300;
-    const m = Object.assign({ t: 14, r: 18, b: 46, l: 62 }, o.margin || {});
-    const pw = W - m.l - m.r, ph = Hh - m.t - m.b;
-    const series = o.series.filter(s => s && s.data && s.data.length);
-    const cats = o.categories;
-    let xmin = o.x && o.x.min, xmax = o.x && o.x.max, ymin = o.y && o.y.min, ymax = o.y && o.y.max;
-    if (!cats && (xmin === undefined || xmax === undefined)) {
-      let a = Infinity, b = -Infinity;
-      for (const s of series) for (const d of s.data) { if (s.type === "hist") { a = Math.min(a, d[0]); b = Math.max(b, d[1]); } else { a = Math.min(a, d[0]); b = Math.max(b, d[0]); } }
-      if (xmin === undefined) xmin = a; if (xmax === undefined) xmax = b;
-    }
-    if (ymin === undefined || ymax === undefined) {
-      let a = Infinity, b = -Infinity;
-      for (const s of series) for (const d of s.data) { const y = s.type === "hist" ? d[2] : s.type === "bar" ? d : d[1]; if (isFinite(y)) { a = Math.min(a, y); b = Math.max(b, y); } }
-      if (series.some(s => s.type === "hist" || s.type === "bar")) a = Math.min(a, 0);
-      const pad = (b - a) * 0.06 || 1;
-      if (ymin === undefined) ymin = a >= 0 && a - pad < 0 ? 0 : a - pad;
-      if (ymax === undefined) ymax = b + pad;
-    }
-    const X = cats ? (i => m.l + (i + 0.5) * pw / cats.length) : (v => m.l + (v - xmin) / (xmax - xmin) * pw);
-    const Y = v => m.t + ph - (v - ymin) / (ymax - ymin) * ph;
-    const ns = "http://www.w3.org/2000/svg";
-    let s = `<svg class="chart-svg" viewBox="0 0 ${W} ${Hh}" xmlns="${ns}" role="img" aria-label="${(o.title || "chart").replace(/"/g, "")}">`;
-    // grid + y ticks
-    const yt = (o.y && o.y.ticks) || ticks(ymin, ymax, 5), yf = (o.y && o.y.fmt) || tickFmt;
-    for (const v of yt) s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${yf(v)}</text>`;
-    // x ticks
-    if (cats) {
-      const every = Math.ceil(cats.length / Math.floor(pw / 34));
-      cats.forEach((c, i) => { if (i % every === 0) s += `<text x="${X(i)}" y="${m.t + ph + 16}" text-anchor="middle">${c}</text>`; });
-    } else {
-      const xt = (o.x && o.x.ticks) || ticks(xmin, xmax, Math.max(4, Math.floor(pw / 70))), xf = (o.x && o.x.fmt) || tickFmt;
-      for (const v of xt) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t + ph}" y2="${m.t + ph + 4}" stroke="var(--axis)"/><text x="${X(v)}" y="${m.t + ph + 16}" text-anchor="middle">${xf(v)}</text>`;
-    }
-    s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" stroke="var(--axis)"/>`;
-    if (o.x && o.x.label) s += `<text class="axis-title" x="${m.l + pw / 2}" y="${Hh - 8}" text-anchor="middle">${o.x.label}</text>`;
-    if (o.y && o.y.label) s += `<text class="axis-title" transform="translate(14 ${m.t + ph / 2}) rotate(-90)" text-anchor="middle">${o.y.label}</text>`;
-    s += `<clipPath id="clip${++H._cid}"><rect x="${m.l}" y="${m.t - 2}" width="${pw}" height="${ph + 4}"/></clipPath><g clip-path="url(#clip${H._cid})">`;
-    // series
-    const nb = series.filter(q => q.type === "bar").length; let bi = 0;
-    series.forEach((q, si) => {
-      const col = q.color || H.color(si), op = q.opacity === undefined ? 1 : q.opacity;
-      if (q.type === "hist") {
-        for (const d of q.data) {
-          const x0 = X(d[0]), x1 = X(d[1]), gap = Math.min(2, (x1 - x0) * 0.15);
-          const y0 = Y(Math.max(ymin, 0)), y1 = Y(d[2]);
-          s += `<rect x="${x0 + gap / 2}" y="${Math.min(y0, y1)}" width="${Math.max(0.5, x1 - x0 - gap)}" height="${Math.abs(y0 - y1)}" fill="${col}" fill-opacity="${q.opacity === undefined ? 0.85 : op}" rx="${Math.min(2, (x1 - x0) / 4)}"/>`;
-        }
-      } else if (q.type === "bar") {
-        const bw = pw / cats.length * 0.8 / nb, off = -pw / cats.length * 0.4 + bi * bw;
-        q.data.forEach((v, i) => {
-          const x0 = X(i) + off, y0 = Y(Math.max(ymin, 0)), y1 = Y(v);
-          s += `<rect x="${x0 + 1}" y="${Math.min(y0, y1)}" width="${Math.max(0.5, bw - 2)}" height="${Math.abs(y0 - y1)}" fill="${col}" rx="${Math.min(3, bw / 4)}"/>`;
-        });
-        bi++;
-      } else if (q.type === "dot") {
-        const r = q.r || 3;
-        for (const d of q.data) s += `<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="${r}" fill="${col}" fill-opacity="${q.opacity === undefined ? 0.75 : op}"/>`;
-      } else {
-        let path = "", brk = true;                 // a non-finite y breaks the line (starts a new sub-path)
-        q.data.forEach((d, i) => {
-          if (!isFinite(d[1])) { brk = true; return; }
-          if (q.type === "step" && i > 0 && !brk) path += `L${X(d[0])},${Y(q.data[i - 1][1])}`;
-          path += (brk ? "M" : "L") + X(d[0]) + "," + Y(d[1]); brk = false;
-        });
-        if (q.type === "area") s += `<path d="${path}L${X(q.data[q.data.length - 1][0])},${Y(Math.max(ymin, 0))}L${X(q.data[0][0])},${Y(Math.max(ymin, 0))}Z" fill="${col}" fill-opacity="0.15"/>`;
-        s += `<path d="${path}" fill="none" stroke="${col}" stroke-width="${q.width || 2}" stroke-opacity="${op}" stroke-linejoin="round" stroke-linecap="round" ${q.dash ? `stroke-dasharray="${q.dash}"` : ""}/>`;
-      }
-    });
-    for (const h of o.hlines || []) s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(h.v)}" y2="${Y(h.v)}" stroke="${h.color || "var(--text-secondary)"}" stroke-width="1.5" stroke-dasharray="${h.dash || "5 4"}"/>` + (h.label ? `<text x="${m.l + pw - 4}" y="${Y(h.v) - 5}" text-anchor="end">${h.label}</text>` : "");
-    for (const v of o.vlines || []) s += `<line x1="${X(v.v)}" x2="${X(v.v)}" y1="${m.t}" y2="${m.t + ph}" stroke="${v.color || "var(--text-secondary)"}" stroke-width="1.5" stroke-dasharray="${v.dash || "5 4"}"/>` + (v.label ? `<text x="${X(v.v) + 4}" y="${m.t + 10 + (v.dy || 0)}">${v.label}</text>` : "");
-    s += `</g><line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" stroke="var(--axis)" stroke-width="1" visibility="hidden"/>`;
-    s += `<rect class="hit" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/></svg>`;
-    // legend
-    const named = series.filter(q => q.name);
-    let leg = "";
-    if (named.length >= 2 || o.legend) leg = `<div class="legend">${named.map(q => {
-      const col = q.color || H.color(series.indexOf(q));
-      const shape = q.type === "hist" || q.type === "bar" ? "sq" : q.dash ? "dash" : "";
-      return `<span style="color:${col}"><i class="${shape}" style="background:${col}"></i><span style="color:var(--text-primary)">${q.name}</span></span>`;
-    }).join("")}</div>`;
-    let tbl = "";
-    if (o.table !== false) {
-      const rows = [];
-      for (const q of series) {
-        const take = q.data.length > 120 ? q.data.filter((_, i) => i % Math.ceil(q.data.length / 120) === 0) : q.data;
-        for (const d of take) rows.push(`<tr><td class="txt">${q.name || ""}</td><td>${q.type === "bar" ? cats[q.data.indexOf(d)] : q.type === "hist" ? `[${H.fmt(d[0], 3)}, ${H.fmt(d[1], 3)})` : H.fmt(d[0], 4)}</td><td>${H.fmt(q.type === "hist" ? d[2] : q.type === "bar" ? d : d[1], 5)}</td></tr>`);
-      }
-      tbl = `<details class="dataview"><summary>Data table</summary><div class="scroll"><table class="data"><thead><tr><th class="l">series</th><th>${(o.x && o.x.label) || "x"}</th><th>${(o.y && o.y.label) || "y"}</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
-    }
-    root.innerHTML = `<figure class="chart">${o.title ? `<div class="ttl">${o.title}</div>` : ""}${leg}${s}${tbl}${o.caption ? `<figcaption>${o.caption}</figcaption>` : ""}</figure>`;
-    // hover
-    const svg = root.querySelector("svg"), hit = svg.querySelector(".hit"), xh = svg.querySelector(".xh");
-    const xf = (o.x && o.x.fmt) || (v => H.fmt(v, 4)), yfm = (o.y && o.y.fmt) || (v => H.fmt(v, 4));
-    hit.addEventListener("mousemove", ev => {
-      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
-      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-      let html = "";
-      if (cats) {
-        const i = Math.max(0, Math.min(cats.length - 1, Math.floor((p.x - m.l) / pw * cats.length)));
-        html = `<b>${cats[i]}</b>` + series.map(q => `<br>${q.name ? q.name + ": " : ""}${yfm(q.data[i])}`).join("");
-        xh.setAttribute("visibility", "hidden");
-      } else {
-        const xv = xmin + (p.x - m.l) / pw * (xmax - xmin);
-        const dots = series.filter(q => q.type === "dot");
-        if (dots.length && series.every(q => q.type === "dot")) {
-          let best = null, bd = 1e9;
-          for (const q of dots) for (const d of q.data) { const dd = (X(d[0]) - p.x) ** 2 + (Y(d[1]) - p.y) ** 2; if (dd < bd) { bd = dd; best = [q, d]; } }
-          if (best && bd < 400) html = `${best[0].name ? `<b>${best[0].name}</b><br>` : ""}${(o.x && o.x.label) || "x"}: ${xf(best[1][0])}<br>${(o.y && o.y.label) || "y"}: ${yfm(best[1][1])}${best[1][2] !== undefined ? `<br>${best[1][2]}` : ""}`;
-          xh.setAttribute("visibility", "hidden");
-        } else {
-          const parts = [];
-          for (const q of series) {
-            if (q.type === "hist") { const d = q.data.find(d => xv >= d[0] && xv < d[1]); if (d) parts.push(`${q.name ? q.name + " " : ""}[${xf(d[0])}, ${xf(d[1])}): <b>${yfm(d[2])}</b>`); }
-            else if (q.type !== "dot" && !q.noTip) {
-              let best = null, bd = Infinity; for (const d of q.data) { const dd = Math.abs(d[0] - xv); if (dd < bd) { bd = dd; best = d; } }
-              if (best) parts.push(`${q.name ? q.name + ": " : ""}<b>${yfm(best[1])}</b> <span class="muted">(${(o.x && o.x.label) || "x"} = ${xf(best[0])})</span>`);
-            }
-          }
-          html = parts.join("<br>");
-          xh.setAttribute("x1", p.x); xh.setAttribute("x2", p.x); xh.setAttribute("visibility", "visible");
-        }
-      }
-      if (html) showTip(html, ev); else hideTip();
-    });
-    hit.addEventListener("mouseleave", () => { hideTip(); xh.setAttribute("visibility", "hidden"); });
-  };
-  H._cid = 0;
-
-  // sequential blue ramp (light -> dark); diverging blue <-> red with grey midpoint
-  const RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
-  function hex2rgb(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
-  function lerpRamp(ramp, t) {
-    t = Math.max(0, Math.min(1, t)); const f = t * (ramp.length - 1), i = Math.min(ramp.length - 2, Math.floor(f)), u = f - i;
-    const a = hex2rgb(ramp[i]), b = hex2rgb(ramp[i + 1]);
-    return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * u)).join(",")})`;
-  }
-  H.seq = t => lerpRamp(RAMP, t);
-  H.div = t => t < 0.5 ? lerpRamp(["#0e3d7e", "#338ced", "#9dc8f7", "#efefef"], t * 2) : lerpRamp(["#efefef", "#f5a3a3", "#ec4647", "#a51d1e"], (t - 0.5) * 2);
-
-  /* H.heatmap(target, {matrix, rowLabels, colLabels, min, max, title, caption, xLabel, yLabel, fmt, diverging}) */
-  H.heatmap = function (target, o) {
-    const root = typeof target === "string" ? H.$(target) : target;
-    const R = o.matrix.length, C = o.matrix[0].length;
-    let mn = o.min, mx = o.max;
-    if (mn === undefined || mx === undefined) { const all = o.matrix.flat(); if (mn === undefined) mn = Math.min(...all); if (mx === undefined) mx = Math.max(...all); }
-    const cell = Math.max(10, Math.min(44, Math.floor(640 / C))), ml = 64, mt = 10, mb = 44;
-    const W = ml + C * cell + 90, Hh = mt + R * cell + mb, fmt = o.fmt || (v => H.fmt(v, 3));
-    let s = `<svg class="chart-svg" viewBox="0 0 ${W} ${Hh}" style="max-width:${W}px" role="img" aria-label="${o.title || "heatmap"}">`;
-    for (let i = 0; i < R; i++) for (let j = 0; j < C; j++) {
-      const v = o.matrix[i][j], t = (v - mn) / (mx - mn || 1);
-      s += `<rect data-i="${i}" data-j="${j}" x="${ml + j * cell + 1}" y="${mt + i * cell + 1}" width="${cell - 2}" height="${cell - 2}" rx="2" fill="${o.diverging ? H.div(t) : H.seq(t)}"/>`;
-      if (o.showValues && cell >= 34) s += `<text x="${ml + j * cell + cell / 2}" y="${mt + i * cell + cell / 2 + 4}" text-anchor="middle" style="fill:${t > 0.55 && !o.diverging ? "#fff" : "#191919"};font-size:10px;pointer-events:none">${fmt(v)}</text>`;
-    }
-    const every = Math.ceil(C / 24);
-    (o.colLabels || []).forEach((l, j) => { if (j % every === 0) s += `<text x="${ml + j * cell + cell / 2}" y="${mt + R * cell + 14}" text-anchor="middle">${l}</text>`; });
-    const everyR = Math.ceil(R / 24);
-    (o.rowLabels || []).forEach((l, i) => { if (i % everyR === 0) s += `<text x="${ml - 6}" y="${mt + i * cell + cell / 2 + 4}" text-anchor="end">${l}</text>`; });
-    if (o.xLabel) s += `<text class="axis-title" x="${ml + C * cell / 2}" y="${Hh - 6}" text-anchor="middle">${o.xLabel}</text>`;
-    if (o.yLabel) s += `<text class="axis-title" transform="translate(12 ${mt + R * cell / 2}) rotate(-90)" text-anchor="middle">${o.yLabel}</text>`;
-    // colour bar
-    const bx = ml + C * cell + 26, bh = R * cell;
-    for (let k = 0; k < 40; k++) s += `<rect x="${bx}" y="${mt + bh - (k + 1) * bh / 40}" width="12" height="${bh / 40 + 0.5}" fill="${o.diverging ? H.div(k / 39) : H.seq(k / 39)}"/>`;
-    s += `<text x="${bx + 16}" y="${mt + 9}">${fmt(mx)}</text><text x="${bx + 16}" y="${mt + bh}">${fmt(mn)}</text></svg>`;
-    root.innerHTML = `<figure class="chart">${o.title ? `<div class="ttl">${o.title}</div>` : ""}${s}${o.caption ? `<figcaption>${o.caption}</figcaption>` : ""}</figure>`;
-    root.querySelectorAll("rect[data-i]").forEach(r => {
-      r.addEventListener("mousemove", ev => { const i = +r.dataset.i, j = +r.dataset.j; showTip(`${o.yLabel || "row"}: <b>${(o.rowLabels || [])[i] ?? i}</b><br>${o.xLabel || "col"}: <b>${(o.colLabels || [])[j] ?? j}</b><br>value: <b>${fmt(o.matrix[i][j])}</b>`, ev); });
-      r.addEventListener("mouseleave", hideTip);
-    });
-  };
-
-  // theme toggle (respects OS setting until the reader chooses)
-  H.themeToggle = function () {
-    const b = H.el("button", { class: "ghost theme-toggle", "aria-label": "Toggle dark mode" }, "◐");
-    b.onclick = () => {
-      const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
-      document.dispatchEvent(new Event("themechange"));
-    };
-    document.body.appendChild(b);
-  };
-  // show the exact source of running functions (so displayed code == executed code)
-  H.showSource = function (target, fns) {
-    const t = typeof target === "string" ? H.$(target) : target;
-    t.innerHTML = "<pre><code>" + fns.map(f => f.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;")).join("\n\n") + "</code></pre>";
-  };
-})();
-</script>
-<script>
-"use strict";
-// ================= Part A =================
-function counterexamples() {
-  const u = H.rng(17), paths = 3, Nmax = 256;
-  const tw = (n, U) => { const k = Math.floor(Math.log2(n)), j = n - 2 ** k; return U >= j / 2 ** k && U < (j + 1) / 2 ** k ? 1 : 0; };
-  const Us = Array.from({ length: paths }, () => u());
-  H.chart("#cx1", { title: "Three paths X_n(ω) and P(X_n = 1)", height: 230, series: [...Us.map((U, i) => ({ name: i === 0 ? "paths (offset for visibility)" : undefined, type: "step", data: Array.from({ length: Nmax }, (_, t) => [t + 1, tw(t + 1, U) + i * 0.04]), color: H.color(i), width: 1.2, noTip: true })),
-    { name: "P(X_n = 1) = 2^−k", type: "line", data: Array.from({ length: Nmax }, (_, t) => [t + 1, 2 ** -Math.floor(Math.log2(t + 1))]), color: "var(--text-primary)", dash: "5 4", width: 1.5 }], x: { label: "n" }, y: { label: "X_n", min: -0.05, max: 1.2 }, table: false });
-  const ns = Array.from({ length: 60 }, (_, i) => Math.round(1.12 ** i)).filter((v, i, a) => a.indexOf(v) === i), R = 20000;
-  const draws = Array.from({ length: R }, () => u());
-  H.chart("#cx2", { title: "X_n = n·1{U < 1/n}: P(X_n ≠ 0) vs E[X_n²]", height: 230, series: [
-    { name: "P(X_n ≠ 0) = 1/n (sim.)", type: "line", data: ns.map(n => [Math.log10(n), Math.log10(Math.max(1e-6, draws.filter(U => U < 1 / n).length / R))]), color: "var(--s1)" },
-    { name: "E[X_n²] = n (sim.)", type: "line", data: ns.map(n => [Math.log10(n), Math.log10(Math.max(1e-6, draws.reduce((s, U) => s + (U < 1 / n ? n * n : 0), 0) / R))]), color: "var(--s2)" }],
-    x: { label: "log₁₀ n" }, y: { label: "log₁₀ value" } });
-  const Z = Array.from({ length: 20000 }, () => H.randn(u)), h1 = H.hist(Z, 30, -4, 4), h2 = H.hist(Z.map(z => -z), 30, -4, 4);
-  H.chart("#cx3", { title: "Laws of Z and of X_n = −Z coincide…", height: 230, series: [{ name: "Z", type: "hist", data: h1.bins.map(b => [b[0], b[1], b[2] / 20000 / h1.w]), color: "var(--s1)", opacity: 0.6 }, { name: "−Z", type: "line", data: h2.bins.map(b => [(b[0] + b[1]) / 2, b[2] / 20000 / h2.w]), color: "var(--s2)" }], x: { label: "value" }, y: { label: "density" }, caption: `…but |X_n − Z| = 2|Z| > 1 in ${H.fmt(100 * Z.filter(z => 2 * Math.abs(z) > 1).length / Z.length, 1)}% of draws, for every n (theory 61.7%).`, table: false });
-  const N = 3000, every = 10;
-  H.chart("#cx4", { title: "Running means of Exp(1): every path converges to 1", height: 230, series: [0, 1, 2, 3, 4].map(i => { let s = 0; const d = []; for (let n = 1; n <= N; n++) { s += H.randexp(u, 1); if (n % every === 0 || n < 20) d.push([n, s / n]); } return { name: i === 0 ? "paths" : undefined, type: "line", data: d, color: H.color(i), width: 1.3, noTip: true }; }), x: { label: "n" }, y: { label: "X̄_n", min: 0.4, max: 1.6 }, hlines: [{ v: 1, label: "μ = 1" }], table: false });
-}
-function dependence() {
-  const u = H.rng(23), n = 400, R = 2000, rhos = [-0.5, -0.25, 0, 0.25, 0.5, 0.7, 0.8, 0.9];
-  const sim = rhos.map(rho => { const means = []; for (let r = 0; r < R; r++) { let x = H.randn(u), s = 0; for (let i = 0; i < n; i++) { x = rho * x + Math.sqrt(1 - rho * rho) * H.randn(u); s += x; } means.push(s / n); } return H.variance(means) * n; });
-  H.chart("#dep", { title: `n·Var(X̄) for AR(1) data with marginal variance 1 (n = ${n}, ${R} replications)`, height: 260, series: [
-    { name: "simulated", type: "line", data: rhos.map((r, i) => [r, sim[i]]), color: "var(--s1)" }, { name: "(1+ρ)/(1−ρ)", type: "line", data: Array.from({ length: 141 }, (_, i) => { const r = -0.5 + i * 0.01; return [r, (1 + r) / (1 - r)]; }), color: "var(--text-primary)", dash: "5 4", width: 1.5 }],
-    x: { label: "lag-1 correlation ρ" }, y: { label: "n · Var(X̄)", min: 0 }, hlines: [{ v: 1, label: "independent: σ²" }] });
-  H.$("#depT").innerHTML = `At ρ = 0.9 the variance of the mean is ${H.fmt(sim[rhos.indexOf(0.9)], 1)}× the i.i.d. value. A naive 95% interval \\(\\bar x \\pm 1.96\\,\\sigma/\\sqrt n\\) would then cover the truth only about ${H.fmt(100 * (2 * H.normCdf(1.96 / Math.sqrt(sim[rhos.indexOf(0.9)])) - 1), 0)}% of the time.`;
-  if (window.__mathOK) renderMathInElement(H.$("#depT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
-}
-// ================= Part B =================
-function ids() {
-  const pi = +H.$("#prev").value, se = +H.$("#sens").value, fp = +H.$("#fpr").value, k = +H.$("#k").value | 0;
-  const post = n => { const lo = Math.log(pi / (1 - pi)) + n * Math.log(se / fp); return 1 / (1 + Math.exp(-lo)); };
-  const pAlert = se * pi + fp * (1 - pi), ppv = se * pi / pAlert, npv = (1 - fp) * (1 - pi) / (1 - pAlert);
-  H.$("#ids").innerHTML = `<div class="stat"><div class="k">P(attack | 1 alert)</div><div class="v">${H.fmt(100 * ppv, 2)}%</div><div class="s">positive predictive value</div></div>
-  <div class="stat"><div class="k">P(attack | ${k} independent alerts)</div><div class="v">${H.fmt(100 * post(k), 2)}%</div><div class="s">likelihood ratio per alert = ${H.fmt(se / fp, 1)}</div></div>
-  <div class="stat"><div class="k">P(benign | no alert)</div><div class="v">${H.fmt(100 * npv, 4)}%</div><div class="s">negative predictive value</div></div>`;
-  const N = 100000, A = N * pi, TP = A * se, FP = (N - A) * fp;
-  H.chart("#idsTree", { title: `Natural frequencies: of 100,000 events, ${H.fmt(TP + FP, 0)} raise an alert`, height: 240, categories: ["attacks", "benign"], series: [{ name: "alert", type: "bar", data: [TP, FP], color: "var(--s2)" }, { name: "no alert", type: "bar", data: [A - TP, N - A - FP], color: "var(--s1)" }], y: { label: "events (of 100,000)" }, caption: `True alerts ${H.fmt(TP, 1)} vs false alerts ${H.fmt(FP, 1)}: the alert queue is ${H.fmt(100 * FP / (TP + FP), 1)}% noise.` });
-  H.chart("#idsCurve", { title: "P(attack | alert) as a function of the prevalence", height: 240, series: [1, 2, 3].map((n, i) => ({ name: `${n} independent alert${n > 1 ? "s" : ""}`, type: "line", data: Array.from({ length: 61 }, (_, t) => { const p = 10 ** (-6 + t * 0.1); const lo = Math.log(p / (1 - p)) + n * Math.log(se / fp); return [-6 + t * 0.1, 1 / (1 + Math.exp(-lo))]; }), color: H.color(i) })), x: { label: "log₁₀ prevalence" }, y: { label: "posterior probability", min: 0, max: 1 }, vlines: [{ v: Math.log10(pi), label: "current" }] });
-  H.$("#idsT").innerHTML = `Bayes: \\(P(A \\mid \\text{alert}) = \\dfrac{${se}\\cdot ${pi}}{${se}\\cdot ${pi} + ${fp}\\cdot ${H.fmt(1 - pi, 6)}} = ${H.fmt(ppv, 4)}\\). A detector that is "99% accurate" produces mostly false alarms when attacks are rare: the <b>base-rate fallacy</b> (Axelsson, 2000). Two remedies follow directly from the formula: lower the false-positive rate (its effect is multiplied by the huge benign population), or raise the prior by triaging (threat intelligence, asset criticality). Each additional <em>independent</em> alert multiplies the odds by ${H.fmt(se / fp, 1)}.`;
-  if (window.__mathOK) renderMathInElement(H.$("#idsT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
-}
-const betaPdf = (x, a, b) => x <= 0 || x >= 1 ? 0 : Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) - (H.lnGamma(a) + H.lnGamma(b) - H.lnGamma(a + b)));
-function betaQuant(q, a, b) { let lo = 0, hi = 1; for (let t = 0; t < 60; t++) { const mid = (lo + hi) / 2; if (betaCdf(mid, a, b) < q) lo = mid; else hi = mid; } return (lo + hi) / 2; }
-function betaCdf(x, a, b) { const N = 2000; let s = 0; for (let i = 0; i < N; i++) { const t = x * (i + 0.5) / N; s += betaPdf(t, a, b); } return Math.min(1, s * x / N); }
-let OBS = [];
-function bayes() {
-  const th = +H.$("#th").value, n = +H.$("#nObs").value, [a, b] = H.$("#prior").value.split(",").map(Number), u = H.rng(+H.$("#bseed").value | 0);
-  H.$("#nv").textContent = n; OBS = Array.from({ length: 500 }, () => u() < th ? 1 : 0);
-  const s = H.sum(OBS.slice(0, n)), A = a + s, B = b + n - s, xs = Array.from({ length: 400 }, (_, i) => (i + 0.5) / 400);
-  H.chart("#post", { title: `Prior Beta(${a},${b}) → posterior Beta(${H.fmt(A, 1)},${H.fmt(B, 1)}) after ${s}/${n} successes`, height: 260, series: [
-    { name: "prior", type: "line", data: xs.map(x => [x, betaPdf(x, a, b)]), color: "var(--s2)", dash: "5 4" },
-    { name: "likelihood (scaled)", type: "line", data: (() => { const L = xs.map(x => n ? Math.exp(s * Math.log(x) + (n - s) * Math.log(1 - x)) : 1), mx = Math.max(...L), pm = Math.max(...xs.map(x => betaPdf(x, A, B))); return xs.map((x, i) => [x, L[i] / mx * pm]); })(), color: "var(--s3)", width: 1.5 },
-    { name: "posterior", type: "area", data: xs.map(x => [x, betaPdf(x, A, B)]), color: "var(--s1)" }], x: { label: "θ", min: 0, max: 1 }, y: { label: "density", min: 0 }, vlines: [{ v: th, label: "true θ" }] });
-  const priors = { "Uniform (1,1)": [1, 1], "Jeffreys (½,½)": [0.5, 0.5], "Informed (2,18)": [2, 18], "Wrong & confident (30,10)": [30, 10] };
-  const ns = [0, 1, 2, 5, 10, 20, 50, 100, 200, 500];
-  H.chart("#seq", { title: "Posterior mean vs number of observations, for four priors (same data)", height: 260, series: Object.entries(priors).map(([nm, [pa, pb]], i) => ({ name: nm, type: "line", data: ns.map(k => { const sk = H.sum(OBS.slice(0, k)); return [Math.log10(k + 1), (pa + sk) / (pa + pb + k)]; }), color: H.color(i) })),
-    x: { label: "log₁₀(n + 1)" }, y: { label: "posterior mean of θ", min: 0, max: 1 }, hlines: [{ v: th, label: "true θ" }] });
-  H.table("#priorTab", ["prior", "prior mean", `posterior mean (n = ${n})`, "95% credible interval", "P(θ > 0.2 | data)"], Object.entries(priors).map(([nm, [pa, pb]]) => { const A2 = pa + s, B2 = pb + n - s; return [nm, H.fmt(pa / (pa + pb), 3), H.fmt(A2 / (A2 + B2), 3), `[${H.fmt(betaQuant(0.025, A2, B2), 3)}, ${H.fmt(betaQuant(0.975, A2, B2), 3)}]`, H.fmt(1 - betaCdf(0.2, A2, B2), 3)]; }).concat([["(frequentist MLE s/n)", "–", n ? H.fmt(s / n, 3) : "undefined", n ? `Wald [${H.fmt(Math.max(0, s / n - 1.96 * Math.sqrt(s / n * (1 - s / n) / n)), 3)}, ${H.fmt(Math.min(1, s / n + 1.96 * Math.sqrt(s / n * (1 - s / n) / n)), 3)}]` : "–", "–"]]), { leftCols: [0] });
-  H.$("#postT").innerHTML = `Move the slider: at \\(n = 0\\) the four posteriors are just the priors. By \\(n \\approx 100\\) the reasonable priors agree with each other and with the MLE. The confident wrong prior Beta(30,10) acts like 40 fictitious observations at 75%, and needs roughly that many real observations before the data dominate. The Wald interval collapses to zero width when \\(s = 0\\) or \\(s = n\\) at small \\(n\\); the Bayesian interval stays sensible.`;
-  if (window.__mathOK) renderMathInElement(H.$("#postT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
-}
-for (const id of ["#prev", "#sens", "#fpr", "#k"]) H.$(id).oninput = ids;
-for (const id of ["#th", "#prior", "#nObs", "#bseed"]) H.$(id).oninput = bayes;
-function heavy() {
-  const u = H.rng(77), N = 20000, every = 20;
-  H.chart("#cauchy", { title: "Running means of standard Cauchy data: no convergence", height: 240, series: [0, 1, 2, 3, 4].map(i => { let s = 0; const d = []; for (let n = 1; n <= N; n++) { s += Math.tan(Math.PI * (u() - 0.5)); if (n % every === 0) d.push([n, s / n]); } return { name: i === 0 ? "paths" : undefined, type: "line", data: d, color: H.color(i), width: 1.2, noTip: true }; }), x: { label: "n" }, y: { label: "running mean", min: -8, max: 8 }, hlines: [{ v: 0, label: "median 0" }], table: false });
-  const ns = [10, 100, 1000, 10000], R = 400, mu = 3, iqr = a => { const s = a.slice().sort((x, y) => x - y); return H.quantile(s, 0.75) - H.quantile(s, 0.25); };
-  const rows = ns.map(n => { const dev = []; for (let r = 0; r < R; r++) { let s = 0; for (let i = 0; i < n; i++) s += (1 - u()) ** (-1 / 1.5); dev.push(s / n - mu); } return { n, sq: iqr(dev.map(d => d * Math.sqrt(n))), st: iqr(dev.map(d => d * n ** (1 / 3))) }; });
-  H.chart("#pareto", { title: "Pareto(1.5): spread of the normalised mean error", height: 240, series: [
-    { name: "IQR of √n(X̄ − μ): keeps growing", type: "line", data: rows.map(r => [Math.log10(r.n), r.sq]), color: "var(--s2)" },
-    { name: "IQR of n^(1/3)(X̄ − μ): stable", type: "line", data: rows.map(r => [Math.log10(r.n), r.st]), color: "var(--s1)" }], x: { label: "log₁₀ n" }, y: { label: "interquartile range", min: 0 } });
-  H.$("#heavyT").innerHTML = `With Pareto(1.5) data the IQR of \\(\\sqrt n(\\bar X - \\mu)\\) grows from ${H.fmt(rows[0].sq, 2)} to ${H.fmt(rows[3].sq, 2)} as \\(n\\) goes from 10 to 10,000, and asymptotically keeps growing like \\(n^{1/6}\\). The correctly scaled \\(n^{1/3}(\\bar X - \\mu)\\) varies far less (${H.fmt(rows[0].st, 2)}–${H.fmt(rows[3].st, 2)}) and settles towards the spread of the stable limit. Convergence is slow, as is typical with heavy tails. Applying \\(\\bar x \\pm 1.96\\,s/\\sqrt n\\) here would be wrong twice: \\(s\\) estimates a variance that does not exist, and the limit is not normal. The fix is to check tail behaviour first (log–log survival plot, Hill estimator), then use medians/trimmed means, robust or bootstrap intervals, or extreme-value models.`;
-  if (window.__mathOK) renderMathInElement(H.$("#heavyT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
-}
-H.themeToggle(); counterexamples(); dependence(); heavy(); ids(); bayes();
-</script>
-</body></html>
+<footer class="footer">
+<div class="refs">References: P. Billingsley, <em>Probability and Measure</em>, §20–21, §25 · G. Grimmett, D. Stirzaker, <em>Probability and Random Processes</em>, ch. 7 · A. W. van der Vaart, <em>Asymptotic Statistics</em>, ch. 2, 10 · A. Gelman et al., <em>Bayesian Data Analysis</em>, 3rd ed., ch. 2 · S. Axelsson, <em>The base-rate fallacy and the difficulty of intrusion detection</em>, ACM TISSEC 3(3), 2000.</div>
+<nav class="pager" aria-label="Homework navigation">
+  <a class="prev" href="../06/" rel="prev"><small>← Previous · Homework 6</small>Contingency tables, χ² test, association vs causation</a>
+  <a class="home" href="../../">All homework</a>
+  <a class="next" href="../08/" rel="next"><small>Next · Homework 8 →</small>Correlation, both regression lines, independence ⇒ uncorrelation</a>
+</nav>
+</footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,118 +1,36 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.__mathOK=1;renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
-<style>:root{
-  color-scheme:light;
-  --bg:#fbfaf8;--surface-1:#ffffff;--surface-2:#f3f1ed;--border:#e2ded6;
-  --text-primary:#191919;--text-secondary:#5f5f5f;--accent:#1b64be;
-  --grid:#ebe8e2;--axis:#9a958c;
-  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;
-  --ok:#0aac23;--bad:#dc3c3d;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){
-  :root:where(:not([data-theme="light"])){
-    color-scheme:dark;--bg:#131313;--surface-1:#191919;--surface-2:#222120;--border:#33312e;
-    --text-primary:#efefef;--text-secondary:#a3a3a3;--accent:#6aabf1;--grid:#2a2927;--axis:#77736c;
-    --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;--bg:#131313;--surface-1:#191919;--surface-2:#222120;--border:#33312e;
-  --text-primary:#efefef;--text-secondary:#a3a3a3;--accent:#6aabf1;--grid:#2a2927;--axis:#77736c;
-  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
-}
-*{box-sizing:border-box}
-html{font-size:16px}
-body{margin:0;background:var(--bg);color:var(--text-primary);
-  font:400 1rem/1.6 "Source Serif 4",Georgia,"Times New Roman",serif}
-.wrap{max-width:980px;margin:0 auto;padding:2.5rem 1.25rem 5rem}
-header.hw{border-bottom:2px solid var(--text-primary);padding-bottom:1.2rem;margin-bottom:2rem}
-header.hw .kicker{font:600 .78rem/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary)}
-header.hw h1{font:700 2.1rem/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;margin:.5rem 0 .6rem;letter-spacing:-.01em}
-header.hw p.lede{margin:0;color:var(--text-secondary);font-size:1.06rem}
-nav.toc{font:400 .9rem/1.5 system-ui,sans-serif;background:var(--surface-2);border-radius:8px;padding:.9rem 1.1rem;margin:0 0 2rem}
-nav.toc b{display:block;margin-bottom:.3rem}
-nav.toc ol{margin:0;padding-left:1.2rem;columns:2;column-gap:2rem}
-nav.toc a{color:var(--text-primary);text-decoration:none;border-bottom:1px solid var(--border)}
-h2{font:700 1.45rem/1.25 system-ui,sans-serif;margin:2.8rem 0 .8rem;padding-top:.4rem}
-h3{font:650 1.1rem/1.3 system-ui,sans-serif;margin:1.8rem 0 .5rem}
-h4{font:650 .95rem/1.3 system-ui,sans-serif;margin:1.2rem 0 .3rem;color:var(--text-secondary)}
-p,li{max-width:72ch}
-a{color:var(--accent)}
-code,kbd{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:.08em .35em;border-radius:4px}
-pre{font:400 .82rem/1.5 var(--mono);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:.9rem 1rem;overflow:auto;max-height:520px}
-pre code{background:none;padding:0}
-.box{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--surface-1);border-radius:6px;padding:.8rem 1.1rem;margin:1.1rem 0}
-.box.def{border-left-color:var(--s1)}
-.box.thm{border-left-color:var(--s3)}
-.box.warn{border-left-color:var(--s2)}
-.box>.t{font:700 .78rem/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);display:block;margin-bottom:.3rem}
-.proof{border-left:2px solid var(--border);padding-left:1rem;margin:.6rem 0 1rem}
-.proof::before{content:"Proof.";font-style:italic;font-weight:600}
-.qed{float:right}
-.panel{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin:1.2rem 0}
-.controls{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:flex-end;font:400 .88rem/1.3 system-ui,sans-serif;margin-bottom:.9rem}
-.controls label{display:flex;flex-direction:column;gap:.25rem;color:var(--text-secondary)}
-.controls input,.controls select,.controls textarea{font:400 .9rem/1.2 var(--mono);color:var(--text-primary);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:.4rem .5rem;min-width:6rem}
-.controls input[type=range]{padding:0;min-width:9rem}
-button{font:600 .86rem/1 system-ui,sans-serif;background:var(--text-primary);color:var(--surface-1);border:0;border-radius:6px;padding:.55rem .9rem;cursor:pointer}
-button.ghost{background:transparent;color:var(--text-primary);border:1px solid var(--border)}
-button:disabled{opacity:.45;cursor:default}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr} nav.toc ol{columns:1}}
-.stat{background:var(--surface-2);border-radius:8px;padding:.7rem .9rem;font-family:system-ui,sans-serif}
-.stat .k{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary)}
-.stat .v{font:600 1.25rem/1.3 var(--mono);word-break:break-all}
-.stat .s{font-size:.8rem;color:var(--text-secondary)}
-.keybox{border:2px solid var(--text-primary);border-radius:10px;padding:.8rem 1rem;font-family:system-ui,sans-serif;margin:.8rem 0}
-.keybox .k{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.keybox .v{font:700 1.5rem/1.3 var(--mono);word-break:break-all}
-table.data{border-collapse:collapse;font:400 .84rem/1.35 system-ui,sans-serif;margin:.6rem 0;width:100%}
-table.data th,table.data td{border-bottom:1px solid var(--border);padding:.32rem .55rem;text-align:right;vertical-align:top}
-table.data th{font-weight:650;color:var(--text-secondary);background:var(--surface-2);position:sticky;top:0}
-table.data td.l,table.data th.l{text-align:left}
-table.data td{font-family:var(--mono);font-size:.8rem}
-table.data td.txt{font-family:system-ui,sans-serif;font-size:.84rem;text-align:left}
-.scroll{max-height:380px;overflow:auto;border:1px solid var(--border);border-radius:8px}
-.scroll table.data{margin:0}
-.pass{color:var(--ok);font-weight:650}.fail{color:var(--bad);font-weight:650}
-.muted{color:var(--text-secondary)}
-.small{font-size:.86rem}
-figure.chart{margin:1rem 0;font-family:system-ui,sans-serif}
-figure.chart figcaption{font-size:.84rem;color:var(--text-secondary);margin-top:.35rem;max-width:80ch}
-figure.chart .ttl{font:650 .9rem/1.3 system-ui,sans-serif;margin-bottom:.35rem}
-.chart-svg{width:100%;height:auto;display:block;overflow:visible}
-.chart-svg text{font:400 11px system-ui,sans-serif;fill:var(--text-secondary)}
-.chart-svg .axis-title{font-size:11.5px;fill:var(--text-primary)}
-.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.8rem;color:var(--text-primary);margin:.2rem 0 .3rem}
-.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
-.legend i.sq{height:10px;width:10px;border-radius:2px}
-.legend i.dash{background:none!important;border-top:2px dashed currentColor;height:0}
-#viz-tip{position:fixed;pointer-events:none;z-index:50;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;padding:.4rem .55rem;font:400 .78rem/1.4 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap}
-#viz-tip b{font-weight:650}
-details.dataview{font:400 .8rem/1.3 system-ui,sans-serif;margin-top:.3rem}
-details.dataview summary{cursor:pointer;color:var(--text-secondary)}
-.footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--border);font:400 .82rem/1.5 system-ui,sans-serif;color:var(--text-secondary)}
-.katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
-.theme-toggle{position:fixed;top:.8rem;right:.8rem;z-index:40}
-</style>
+<meta name="description" content="Homework 3 — Penetration processes as random walks: LLN and CLT">
+<meta name="color-scheme" content="light dark">
 <title>HW 3 — Penetration processes, the Law of Large Numbers and the Central Limit Theorem</title>
-</head><body><div class="wrap">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../../assets/js/stats.js"></script>
+<script defer src="../../assets/js/charts.js"></script>
+<script defer src="../../assets/js/ui.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+<article>
 
 <header class="hw">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Statistics for Cybersecurity</a></li><li aria-current="page">Homework 3</li></ol></nav>
   <div class="kicker">Statistics for Cybersecurity · Homework 3 · A.Y. 2026/27</div>
   <h1>Penetration processes as random walks: LLN and CLT in simulation</h1>
   <p class="lede">\(m\) attackers each attempt \(n\) systems. Each attempt adds an i.i.d. score \(X_i\), Bernoulli or Rademacher. We simulate the trajectories and study \(S_n\), \(S_n/n\) and \(S_n/\sqrt n\) as \(n\) grows: what concentrates, what spreads, what becomes Gaussian, and what that means for a defender.</p>
 </header>
 
-<nav class="toc"><b>Contents</b><ol>
+<nav class="toc" aria-label="Contents"><b>Contents</b><ol>
   <li><a href="#s1">Model and exact moments</a></li>
   <li><a href="#s2">Simulated trajectories</a></li>
   <li><a href="#s3">Distributions at time n</a></li>
@@ -123,6 +41,8 @@ details.dataview summary{cursor:pointer;color:var(--text-secondary)}
   <li><a href="#s8">Conclusions</a></li>
 </ol></nav>
 
+
+<section aria-labelledby="s1">
 <h2 id="s1">1. Model and exact moments</h2>
 <p>Attacker \(j = 1,\dots,m\) attempts systems \(i = 1,\dots,n\) in sequence. The score of attempt \(i\) is \(X_i^{(j)}\), i.i.d. over \(i\) and \(j\). The cumulative score \(S_k^{(j)} = \sum_{i \le k} X_i^{(j)}\) is a random walk in "time" \(k\) (systems attempted so far).</p>
 <div class="grid2">
@@ -143,36 +63,50 @@ $$\mathbb{E}[S_n] = n\mu,\quad \operatorname{Var}(S_n) = n\sigma^2;\qquad \mathb
     <button id="go">Simulate</button><span class="small muted" id="info"></span>
   </div>
 </div>
+</section>
 
+<section aria-labelledby="s2">
 <h2 id="s2">2. Simulated trajectories (first 40 attackers)</h2>
 <div id="trS"></div>
 <div class="grid2"><div id="trA"></div><div id="trN"></div></div>
 <p class="small" id="trT"></p>
+</section>
 
+<section aria-labelledby="s3">
 <h2 id="s3">3. Distributions across the m attackers at time n</h2>
 <div class="grid3"><div id="hS"></div><div id="hA"></div><div id="hN"></div></div>
 <div id="momTab"></div>
+</section>
 
+<section aria-labelledby="s4">
 <h2 id="s4">4. Variance under the three normalisations as n grows</h2>
 <p class="small">For \(n \in \{10, 30, 100, 300, 1000, 3000, 10000\}\), \(m\) fresh attackers each. On log–log axes the slopes are the exponents: \(+1\) for \(S_n\), \(-1\) for \(S_n/n\), \(0\) for \(S_n/\sqrt n\).</p>
 <div id="varChart"></div><div id="varTab"></div>
+</section>
 
+<section aria-labelledby="s5">
 <h2 id="s5">5. LLN: convergence in probability of Sₙ/n</h2>
 <div class="box thm"><span class="t">Weak law of large numbers</span>For i.i.d. \(X_i\) with finite variance, \(\forall \varepsilon > 0:\ P\big(|S_n/n - \mu| > \varepsilon\big) \to 0\). Proof via Chebyshev: \(P(|S_n/n-\mu|>\varepsilon) \le \operatorname{Var}(S_n/n)/\varepsilon^2 = \sigma^2/(n\varepsilon^2)\). For bounded scores the Hoeffding bound \(2\exp(-2n\varepsilon^2/(b-a)^2)\) is exponentially sharper.</div>
 <div class="controls"><label>ε<input id="eps" type="number" value="0.05" step="0.01" min="0.005"></label><button class="ghost" id="epsGo">Update</button></div>
 <div id="llnChart"></div>
 <p class="small" id="llnT"></p>
+</section>
 
+<section aria-labelledby="s6">
 <h2 id="s6">6. CLT: convergence in distribution of the normalised score</h2>
 <div class="box thm"><span class="t">Central limit theorem (Lindeberg–Lévy)</span>\(\dfrac{S_n - n\mu}{\sigma\sqrt n} \xrightarrow{d} \mathcal N(0,1)\), i.e. \(P\big(\tfrac{S_n - n\mu}{\sigma\sqrt n} \le z\big) \to \Phi(z)\) for every \(z\). For Rademacher this is exactly \(S_n/\sqrt n \to \mathcal N(0,1)\). Berry–Esseen gives the rate: \(\sup_z |F_n(z) - \Phi(z)| \le C\rho/(\sigma^3\sqrt n)\) with \(\rho = \mathbb{E}|X-\mu|^3\) and \(C \le 0.4748\).</div>
 <div class="grid2"><div id="ksChart"></div><div id="qq"></div></div>
 <p class="small" id="cltT"></p>
+</section>
 
+<section aria-labelledby="s7">
 <h2 id="s7">7. Effect of system size n and attacker count m on aggregate penetration scores</h2>
 <div class="grid2"><div id="maxChart"></div><div id="aggChart"></div></div>
 <div id="coverChart"></div>
 <p class="small" id="mT"></p>
+</section>
 
+<section aria-labelledby="s8">
 <h2 id="s8">8. Conclusions</h2>
 <ul>
 <li><b>Sₙ (total score)</b> grows like \(n\mu\) with spread \(\sigma\sqrt n\). In absolute terms a defender sees ever larger differences between attackers as \(n\) grows. In relative terms the spread shrinks like \(1/\sqrt n\).</li>
@@ -181,483 +115,17 @@ $$\mathbb{E}[S_n] = n\mu,\quad \operatorname{Var}(S_n) = n\sigma^2;\qquad \mathb
 <li><b>√n</b> is forced by variance additivity under independence: \(\operatorname{Var}(S_n) = n\sigma^2\), so \(\sqrt n\) is the only power that keeps the fluctuations non-degenerate. With dependent attempts (learning attackers, correlated systems) the variance and the right normalisation change.</li>
 <li><b>m (attackers)</b> does not change any single attacker's law. It controls how precisely we estimate that law (Monte Carlo error \(\propto 1/\sqrt m\)), the aggregate across attackers (mean \(nm\mu\), standard deviation \(\sigma\sqrt{nm}\)), and the extremes: the best of \(m\) attackers exceeds the mean by about \(\sigma\sqrt{n}\sqrt{2\ln m}\). That extreme is what a defender has to plan against.</li>
 </ul>
+</section>
 
-<div class="footer">References: W. Feller, <em>An Introduction to Probability Theory and Its Applications</em>, Vol. I, ch. III & X · P. Billingsley, <em>Probability and Measure</em>, §6, §27 · I. Shevtsova (2011), Berry–Esseen constant 0.4748 · W. Hoeffding (1963), JASA 58.</div>
-</div>
-
-<script>/* ===== Shared helpers for the Statistics-for-Cybersecurity homework pages =====
-   H.rng / H.randn ............ seeded PRNG (mulberry32) and Gaussian sampler
-   H.mean / H.variance / ...... descriptive statistics, Pearson, Spearman
-   H.gammaP / H.chi2sf / ... .. special functions and distribution tails
-   H.chart / H.heatmap ........ dependency-free SVG charts with hover tooltips
-*/
-const H = {};
-(function () {
-  "use strict";
-  // ---------- random numbers ----------
-  H.rng = function (seed) {
-    let a = (seed >>> 0) || 0x9e3779b9;
-    return function () {
-      a = (a + 0x6d2b79f5) >>> 0;
-      let t = a;
-      t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  };
-  H.randn = function (u) { // Box-Muller (one value per call; simple and exact)
-    let a = 0; while (a === 0) a = u();
-    return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * u());
-  };
-  H.randexp = (u, rate) => -Math.log(1 - u()) / rate;
-
-  // ---------- descriptive statistics ----------
-  H.sum = a => { let s = 0; for (const v of a) s += v; return s; };
-  H.mean = a => H.sum(a) / a.length;
-  H.variance = function (a, ddof = 1) { // Welford, numerically stable
-    let n = 0, m = 0, ss = 0;
-    for (const x of a) { n++; const d = x - m; m += d / n; ss += d * (x - m); }
-    return ss / (n - ddof);
-  };
-  H.sd = (a, ddof = 1) => Math.sqrt(H.variance(a, ddof));
-  H.pearson = function (x, y) {
-    const n = x.length, mx = H.mean(x), my = H.mean(y);
-    let sxy = 0, sxx = 0, syy = 0;
-    for (let i = 0; i < n; i++) { const dx = x[i] - mx, dy = y[i] - my; sxy += dx * dy; sxx += dx * dx; syy += dy * dy; }
-    return sxy / Math.sqrt(sxx * syy);
-  };
-  H.rank = function (a) { // average ranks for ties
-    const idx = a.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0]);
-    const r = new Array(a.length);
-    for (let i = 0; i < idx.length;) {
-      let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
-      const avg = (i + j) / 2 + 1; for (let k = i; k <= j; k++) r[idx[k][1]] = avg; i = j + 1;
-    }
-    return r;
-  };
-  H.spearman = (x, y) => H.pearson(H.rank(x), H.rank(y));
-  H.quantile = function (sorted, q) {
-    const pos = (sorted.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
-    return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
-  };
-  H.hist = function (data, nb, lo, hi) {
-    if (lo === undefined) { lo = Infinity; hi = -Infinity; for (const v of data) { if (v < lo) lo = v; if (v > hi) hi = v; } }
-    if (hi === lo) hi = lo + 1;
-    const w = (hi - lo) / nb, c = new Array(nb).fill(0);
-    for (const v of data) { let b = Math.floor((v - lo) / w); if (b === nb && v === hi) b = nb - 1; if (b >= 0 && b < nb) c[b]++; }
-    return { lo, hi, w, counts: c, bins: c.map((k, i) => [lo + i * w, lo + (i + 1) * w, k]) };
-  };
-
-  // ---------- special functions ----------
-  H.lnGamma = function (z) { // Lanczos, |rel err| < 1e-14
-    const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
-      -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
-    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - H.lnGamma(1 - z);
-    z -= 1; let x = c[0]; for (let i = 1; i < g + 2; i++) x += c[i] / (z + i);
-    const t = z + g + 0.5;
-    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
-  };
-  H.gammaP = function (a, x) { // regularized lower incomplete gamma
-    if (x <= 0) return 0;
-    if (x < a + 1) { // series
-      let ap = a, sum = 1 / a, del = sum;
-      for (let n = 0; n < 1000; n++) { ap++; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 1e-15) break; }
-      return sum * Math.exp(-x + a * Math.log(x) - H.lnGamma(a));
-    }
-    return 1 - H.gammaQ(a, x);
-  };
-  H.gammaQ = function (a, x) { // regularized upper incomplete gamma (Lentz continued fraction)
-    if (x < a + 1) return 1 - H.gammaP(a, x);
-    const FP = 1e-300; let b = x + 1 - a, c = 1 / FP, d = 1 / b, h = d;
-    for (let i = 1; i < 1000; i++) {
-      const an = -i * (i - a); b += 2;
-      d = an * d + b; if (Math.abs(d) < FP) d = FP; c = b + an / c; if (Math.abs(c) < FP) c = FP;
-      d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-15) break;
-    }
-    return Math.exp(-x + a * Math.log(x) - H.lnGamma(a)) * h;
-  };
-  H.chi2sf = (x, k) => H.gammaQ(k / 2, x / 2);           // P(χ²_k > x)
-  H.erf = x => x >= 0 ? H.gammaP(0.5, x * x) : -H.gammaP(0.5, x * x);
-  H.erfc = x => x >= 0 ? H.gammaQ(0.5, x * x) : 1 + H.gammaP(0.5, x * x);
-  H.normCdf = z => 0.5 * H.erfc(-z / Math.SQRT2);
-  H.normPdf = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
-  H.ksPvalue = function (D, n) { // asymptotic Kolmogorov distribution with Stephens' correction
-    const sn = Math.sqrt(n), l = (sn + 0.12 + 0.11 / sn) * D;
-    if (l < 0.2) return 1;
-    let s = 0; for (let j = 1; j < 200; j++) { const t = 2 * (j % 2 ? 1 : -1) * Math.exp(-2 * j * j * l * l); s += t; if (Math.abs(t) < 1e-12) break; }
-    return Math.min(1, Math.max(0, s));
-  };
-  H.ks = function (data, cdf) { // returns {D, p}
-    const s = Float64Array.from(data).sort(), n = s.length; let D = 0;
-    for (let i = 0; i < n; i++) { const F = cdf(s[i]); D = Math.max(D, (i + 1) / n - F, F - i / n); }
-    return { D, p: H.ksPvalue(D, n) };
-  };
-  H.chi2test = function (obs, exp, ddofExtra = 0) { // pools nothing: caller must ensure exp >= 5
-    let x = 0; for (let i = 0; i < obs.length; i++) x += (obs[i] - exp[i]) ** 2 / exp[i];
-    const df = obs.length - 1 - ddofExtra; return { stat: x, df, p: H.chi2sf(x, df) };
-  };
-  H.logFact = n => H.lnGamma(n + 1);
-
-  // ---------- formatting ----------
-  H.fmt = function (v, d = 4) {
-    if (v === null || v === undefined || Number.isNaN(v)) return "–";
-    if (!isFinite(v)) return v > 0 ? "∞" : "−∞";
-    const a = Math.abs(v);
-    if (a !== 0 && (a < Math.max(1e-3, 10 ** -d) || a >= 1e6)) return v.toExponential(Math.max(1, d - 2)).replace("-", "−");
-    return (+v.toFixed(d)).toString().replace("-", "−");
-  };
-  H.p = v => (v < 1e-4 ? "< 0.0001" : H.fmt(v, 4));
-  H.$ = s => document.querySelector(s);
-  H.esc = v => String(v).replace(/[&<>"'`]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "`": "&#96;" }[c]));   // for any user-supplied text put into innerHTML
-  H.el = function (tag, attrs = {}, html) {
-    const e = document.createElement(tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (html !== undefined) e.innerHTML = html; return e;
-  };
-  H.table = function (target, headers, rows, opts = {}) {
-    const t = typeof target === "string" ? H.$(target) : target;
-    const cls = opts.leftCols || [];
-    let h = `<table class="data"><thead><tr>${headers.map((x, i) => `<th class="${cls.includes(i) ? "l" : ""}">${x}</th>`).join("")}</tr></thead><tbody>`;
-    for (const r of rows) h += `<tr>${r.map((x, i) => `<td class="${cls.includes(i) ? "txt" : ""}">${x}</td>`).join("")}</tr>`;
-    t.innerHTML = (opts.scroll ? '<div class="scroll">' : "") + h + "</tbody></table>" + (opts.scroll ? "</div>" : "");
-  };
-  H.css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  H.color = i => `var(--s${(i % 4) + 1})`;
-
-  // ---------- tooltip ----------
-  let tip;
-  function showTip(html, ev) {
-    if (!tip) { tip = H.el("div", { id: "viz-tip" }); document.body.appendChild(tip); }
-    tip.innerHTML = html; tip.style.display = "block";
-    const w = tip.offsetWidth, h = tip.offsetHeight;
-    let x = ev.clientX + 14, y = ev.clientY + 14;
-    if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
-    if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
-    tip.style.left = x + "px"; tip.style.top = y + "px";
-  }
-  function hideTip() { if (tip) tip.style.display = "none"; }
-
-  // ---------- scales ----------
-  function niceStep(span, n) {
-    const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag;
-    return (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag;
-  }
-  function ticks(lo, hi, n) {
-    if (hi === lo) return [lo];
-    const s = niceStep(hi - lo, n), out = [];
-    for (let v = Math.ceil(lo / s - 1e-9) * s; v <= hi + s * 1e-9; v += s) out.push(+v.toPrecision(12));
-    return out;
-  }
-  function tickFmt(v) {
-    const a = Math.abs(v);
-    if (a !== 0 && (a >= 1e5 || a < 1e-3)) return v.toExponential(0).replace("-", "−");
-    return (+v.toPrecision(6)).toString().replace("-", "−");
-  }
-
-  /* H.chart(target, opts)
-     opts.series: [{name, type:'line'|'step'|'dot'|'hist'|'bar'|'area', data, color, dash, width, r, opacity}]
-       line/step/dot/area: data = [[x,y],...]   hist: [[x0,x1,y],...]   bar (categorical): [y0,y1,...]
-     opts.x/y: {label, min, max, fmt, ticks}; opts.categories: [...] for 'bar'
-     opts.hlines/vlines: [{v, label, dash}]  */
-  H.chart = function (target, o) {
-    const root = typeof target === "string" ? H.$(target) : target;
-    const W = o.width || Math.max(320, Math.min(980, root.clientWidth || 720)), Hh = o.height || 300;
-    const m = Object.assign({ t: 14, r: 18, b: 46, l: 62 }, o.margin || {});
-    const pw = W - m.l - m.r, ph = Hh - m.t - m.b;
-    const series = o.series.filter(s => s && s.data && s.data.length);
-    const cats = o.categories;
-    let xmin = o.x && o.x.min, xmax = o.x && o.x.max, ymin = o.y && o.y.min, ymax = o.y && o.y.max;
-    if (!cats && (xmin === undefined || xmax === undefined)) {
-      let a = Infinity, b = -Infinity;
-      for (const s of series) for (const d of s.data) { if (s.type === "hist") { a = Math.min(a, d[0]); b = Math.max(b, d[1]); } else { a = Math.min(a, d[0]); b = Math.max(b, d[0]); } }
-      if (xmin === undefined) xmin = a; if (xmax === undefined) xmax = b;
-    }
-    if (ymin === undefined || ymax === undefined) {
-      let a = Infinity, b = -Infinity;
-      for (const s of series) for (const d of s.data) { const y = s.type === "hist" ? d[2] : s.type === "bar" ? d : d[1]; if (isFinite(y)) { a = Math.min(a, y); b = Math.max(b, y); } }
-      if (series.some(s => s.type === "hist" || s.type === "bar")) a = Math.min(a, 0);
-      const pad = (b - a) * 0.06 || 1;
-      if (ymin === undefined) ymin = a >= 0 && a - pad < 0 ? 0 : a - pad;
-      if (ymax === undefined) ymax = b + pad;
-    }
-    const X = cats ? (i => m.l + (i + 0.5) * pw / cats.length) : (v => m.l + (v - xmin) / (xmax - xmin) * pw);
-    const Y = v => m.t + ph - (v - ymin) / (ymax - ymin) * ph;
-    const ns = "http://www.w3.org/2000/svg";
-    let s = `<svg class="chart-svg" viewBox="0 0 ${W} ${Hh}" xmlns="${ns}" role="img" aria-label="${(o.title || "chart").replace(/"/g, "")}">`;
-    // grid + y ticks
-    const yt = (o.y && o.y.ticks) || ticks(ymin, ymax, 5), yf = (o.y && o.y.fmt) || tickFmt;
-    for (const v of yt) s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${yf(v)}</text>`;
-    // x ticks
-    if (cats) {
-      const every = Math.ceil(cats.length / Math.floor(pw / 34));
-      cats.forEach((c, i) => { if (i % every === 0) s += `<text x="${X(i)}" y="${m.t + ph + 16}" text-anchor="middle">${c}</text>`; });
-    } else {
-      const xt = (o.x && o.x.ticks) || ticks(xmin, xmax, Math.max(4, Math.floor(pw / 70))), xf = (o.x && o.x.fmt) || tickFmt;
-      for (const v of xt) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t + ph}" y2="${m.t + ph + 4}" stroke="var(--axis)"/><text x="${X(v)}" y="${m.t + ph + 16}" text-anchor="middle">${xf(v)}</text>`;
-    }
-    s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" stroke="var(--axis)"/>`;
-    if (o.x && o.x.label) s += `<text class="axis-title" x="${m.l + pw / 2}" y="${Hh - 8}" text-anchor="middle">${o.x.label}</text>`;
-    if (o.y && o.y.label) s += `<text class="axis-title" transform="translate(14 ${m.t + ph / 2}) rotate(-90)" text-anchor="middle">${o.y.label}</text>`;
-    s += `<clipPath id="clip${++H._cid}"><rect x="${m.l}" y="${m.t - 2}" width="${pw}" height="${ph + 4}"/></clipPath><g clip-path="url(#clip${H._cid})">`;
-    // series
-    const nb = series.filter(q => q.type === "bar").length; let bi = 0;
-    series.forEach((q, si) => {
-      const col = q.color || H.color(si), op = q.opacity === undefined ? 1 : q.opacity;
-      if (q.type === "hist") {
-        for (const d of q.data) {
-          const x0 = X(d[0]), x1 = X(d[1]), gap = Math.min(2, (x1 - x0) * 0.15);
-          const y0 = Y(Math.max(ymin, 0)), y1 = Y(d[2]);
-          s += `<rect x="${x0 + gap / 2}" y="${Math.min(y0, y1)}" width="${Math.max(0.5, x1 - x0 - gap)}" height="${Math.abs(y0 - y1)}" fill="${col}" fill-opacity="${q.opacity === undefined ? 0.85 : op}" rx="${Math.min(2, (x1 - x0) / 4)}"/>`;
-        }
-      } else if (q.type === "bar") {
-        const bw = pw / cats.length * 0.8 / nb, off = -pw / cats.length * 0.4 + bi * bw;
-        q.data.forEach((v, i) => {
-          const x0 = X(i) + off, y0 = Y(Math.max(ymin, 0)), y1 = Y(v);
-          s += `<rect x="${x0 + 1}" y="${Math.min(y0, y1)}" width="${Math.max(0.5, bw - 2)}" height="${Math.abs(y0 - y1)}" fill="${col}" rx="${Math.min(3, bw / 4)}"/>`;
-        });
-        bi++;
-      } else if (q.type === "dot") {
-        const r = q.r || 3;
-        for (const d of q.data) s += `<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="${r}" fill="${col}" fill-opacity="${q.opacity === undefined ? 0.75 : op}"/>`;
-      } else {
-        let path = "", brk = true;                 // a non-finite y breaks the line (starts a new sub-path)
-        q.data.forEach((d, i) => {
-          if (!isFinite(d[1])) { brk = true; return; }
-          if (q.type === "step" && i > 0 && !brk) path += `L${X(d[0])},${Y(q.data[i - 1][1])}`;
-          path += (brk ? "M" : "L") + X(d[0]) + "," + Y(d[1]); brk = false;
-        });
-        if (q.type === "area") s += `<path d="${path}L${X(q.data[q.data.length - 1][0])},${Y(Math.max(ymin, 0))}L${X(q.data[0][0])},${Y(Math.max(ymin, 0))}Z" fill="${col}" fill-opacity="0.15"/>`;
-        s += `<path d="${path}" fill="none" stroke="${col}" stroke-width="${q.width || 2}" stroke-opacity="${op}" stroke-linejoin="round" stroke-linecap="round" ${q.dash ? `stroke-dasharray="${q.dash}"` : ""}/>`;
-      }
-    });
-    for (const h of o.hlines || []) s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(h.v)}" y2="${Y(h.v)}" stroke="${h.color || "var(--text-secondary)"}" stroke-width="1.5" stroke-dasharray="${h.dash || "5 4"}"/>` + (h.label ? `<text x="${m.l + pw - 4}" y="${Y(h.v) - 5}" text-anchor="end">${h.label}</text>` : "");
-    for (const v of o.vlines || []) s += `<line x1="${X(v.v)}" x2="${X(v.v)}" y1="${m.t}" y2="${m.t + ph}" stroke="${v.color || "var(--text-secondary)"}" stroke-width="1.5" stroke-dasharray="${v.dash || "5 4"}"/>` + (v.label ? `<text x="${X(v.v) + 4}" y="${m.t + 10 + (v.dy || 0)}">${v.label}</text>` : "");
-    s += `</g><line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" stroke="var(--axis)" stroke-width="1" visibility="hidden"/>`;
-    s += `<rect class="hit" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/></svg>`;
-    // legend
-    const named = series.filter(q => q.name);
-    let leg = "";
-    if (named.length >= 2 || o.legend) leg = `<div class="legend">${named.map(q => {
-      const col = q.color || H.color(series.indexOf(q));
-      const shape = q.type === "hist" || q.type === "bar" ? "sq" : q.dash ? "dash" : "";
-      return `<span style="color:${col}"><i class="${shape}" style="background:${col}"></i><span style="color:var(--text-primary)">${q.name}</span></span>`;
-    }).join("")}</div>`;
-    let tbl = "";
-    if (o.table !== false) {
-      const rows = [];
-      for (const q of series) {
-        const take = q.data.length > 120 ? q.data.filter((_, i) => i % Math.ceil(q.data.length / 120) === 0) : q.data;
-        for (const d of take) rows.push(`<tr><td class="txt">${q.name || ""}</td><td>${q.type === "bar" ? cats[q.data.indexOf(d)] : q.type === "hist" ? `[${H.fmt(d[0], 3)}, ${H.fmt(d[1], 3)})` : H.fmt(d[0], 4)}</td><td>${H.fmt(q.type === "hist" ? d[2] : q.type === "bar" ? d : d[1], 5)}</td></tr>`);
-      }
-      tbl = `<details class="dataview"><summary>Data table</summary><div class="scroll"><table class="data"><thead><tr><th class="l">series</th><th>${(o.x && o.x.label) || "x"}</th><th>${(o.y && o.y.label) || "y"}</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
-    }
-    root.innerHTML = `<figure class="chart">${o.title ? `<div class="ttl">${o.title}</div>` : ""}${leg}${s}${tbl}${o.caption ? `<figcaption>${o.caption}</figcaption>` : ""}</figure>`;
-    // hover
-    const svg = root.querySelector("svg"), hit = svg.querySelector(".hit"), xh = svg.querySelector(".xh");
-    const xf = (o.x && o.x.fmt) || (v => H.fmt(v, 4)), yfm = (o.y && o.y.fmt) || (v => H.fmt(v, 4));
-    hit.addEventListener("mousemove", ev => {
-      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
-      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-      let html = "";
-      if (cats) {
-        const i = Math.max(0, Math.min(cats.length - 1, Math.floor((p.x - m.l) / pw * cats.length)));
-        html = `<b>${cats[i]}</b>` + series.map(q => `<br>${q.name ? q.name + ": " : ""}${yfm(q.data[i])}`).join("");
-        xh.setAttribute("visibility", "hidden");
-      } else {
-        const xv = xmin + (p.x - m.l) / pw * (xmax - xmin);
-        const dots = series.filter(q => q.type === "dot");
-        if (dots.length && series.every(q => q.type === "dot")) {
-          let best = null, bd = 1e9;
-          for (const q of dots) for (const d of q.data) { const dd = (X(d[0]) - p.x) ** 2 + (Y(d[1]) - p.y) ** 2; if (dd < bd) { bd = dd; best = [q, d]; } }
-          if (best && bd < 400) html = `${best[0].name ? `<b>${best[0].name}</b><br>` : ""}${(o.x && o.x.label) || "x"}: ${xf(best[1][0])}<br>${(o.y && o.y.label) || "y"}: ${yfm(best[1][1])}${best[1][2] !== undefined ? `<br>${best[1][2]}` : ""}`;
-          xh.setAttribute("visibility", "hidden");
-        } else {
-          const parts = [];
-          for (const q of series) {
-            if (q.type === "hist") { const d = q.data.find(d => xv >= d[0] && xv < d[1]); if (d) parts.push(`${q.name ? q.name + " " : ""}[${xf(d[0])}, ${xf(d[1])}): <b>${yfm(d[2])}</b>`); }
-            else if (q.type !== "dot" && !q.noTip) {
-              let best = null, bd = Infinity; for (const d of q.data) { const dd = Math.abs(d[0] - xv); if (dd < bd) { bd = dd; best = d; } }
-              if (best) parts.push(`${q.name ? q.name + ": " : ""}<b>${yfm(best[1])}</b> <span class="muted">(${(o.x && o.x.label) || "x"} = ${xf(best[0])})</span>`);
-            }
-          }
-          html = parts.join("<br>");
-          xh.setAttribute("x1", p.x); xh.setAttribute("x2", p.x); xh.setAttribute("visibility", "visible");
-        }
-      }
-      if (html) showTip(html, ev); else hideTip();
-    });
-    hit.addEventListener("mouseleave", () => { hideTip(); xh.setAttribute("visibility", "hidden"); });
-  };
-  H._cid = 0;
-
-  // sequential blue ramp (light -> dark); diverging blue <-> red with grey midpoint
-  const RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
-  function hex2rgb(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
-  function lerpRamp(ramp, t) {
-    t = Math.max(0, Math.min(1, t)); const f = t * (ramp.length - 1), i = Math.min(ramp.length - 2, Math.floor(f)), u = f - i;
-    const a = hex2rgb(ramp[i]), b = hex2rgb(ramp[i + 1]);
-    return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * u)).join(",")})`;
-  }
-  H.seq = t => lerpRamp(RAMP, t);
-  H.div = t => t < 0.5 ? lerpRamp(["#0e3d7e", "#338ced", "#9dc8f7", "#efefef"], t * 2) : lerpRamp(["#efefef", "#f5a3a3", "#ec4647", "#a51d1e"], (t - 0.5) * 2);
-
-  /* H.heatmap(target, {matrix, rowLabels, colLabels, min, max, title, caption, xLabel, yLabel, fmt, diverging}) */
-  H.heatmap = function (target, o) {
-    const root = typeof target === "string" ? H.$(target) : target;
-    const R = o.matrix.length, C = o.matrix[0].length;
-    let mn = o.min, mx = o.max;
-    if (mn === undefined || mx === undefined) { const all = o.matrix.flat(); if (mn === undefined) mn = Math.min(...all); if (mx === undefined) mx = Math.max(...all); }
-    const cell = Math.max(10, Math.min(44, Math.floor(640 / C))), ml = 64, mt = 10, mb = 44;
-    const W = ml + C * cell + 90, Hh = mt + R * cell + mb, fmt = o.fmt || (v => H.fmt(v, 3));
-    let s = `<svg class="chart-svg" viewBox="0 0 ${W} ${Hh}" style="max-width:${W}px" role="img" aria-label="${o.title || "heatmap"}">`;
-    for (let i = 0; i < R; i++) for (let j = 0; j < C; j++) {
-      const v = o.matrix[i][j], t = (v - mn) / (mx - mn || 1);
-      s += `<rect data-i="${i}" data-j="${j}" x="${ml + j * cell + 1}" y="${mt + i * cell + 1}" width="${cell - 2}" height="${cell - 2}" rx="2" fill="${o.diverging ? H.div(t) : H.seq(t)}"/>`;
-      if (o.showValues && cell >= 34) s += `<text x="${ml + j * cell + cell / 2}" y="${mt + i * cell + cell / 2 + 4}" text-anchor="middle" style="fill:${t > 0.55 && !o.diverging ? "#fff" : "#191919"};font-size:10px;pointer-events:none">${fmt(v)}</text>`;
-    }
-    const every = Math.ceil(C / 24);
-    (o.colLabels || []).forEach((l, j) => { if (j % every === 0) s += `<text x="${ml + j * cell + cell / 2}" y="${mt + R * cell + 14}" text-anchor="middle">${l}</text>`; });
-    const everyR = Math.ceil(R / 24);
-    (o.rowLabels || []).forEach((l, i) => { if (i % everyR === 0) s += `<text x="${ml - 6}" y="${mt + i * cell + cell / 2 + 4}" text-anchor="end">${l}</text>`; });
-    if (o.xLabel) s += `<text class="axis-title" x="${ml + C * cell / 2}" y="${Hh - 6}" text-anchor="middle">${o.xLabel}</text>`;
-    if (o.yLabel) s += `<text class="axis-title" transform="translate(12 ${mt + R * cell / 2}) rotate(-90)" text-anchor="middle">${o.yLabel}</text>`;
-    // colour bar
-    const bx = ml + C * cell + 26, bh = R * cell;
-    for (let k = 0; k < 40; k++) s += `<rect x="${bx}" y="${mt + bh - (k + 1) * bh / 40}" width="12" height="${bh / 40 + 0.5}" fill="${o.diverging ? H.div(k / 39) : H.seq(k / 39)}"/>`;
-    s += `<text x="${bx + 16}" y="${mt + 9}">${fmt(mx)}</text><text x="${bx + 16}" y="${mt + bh}">${fmt(mn)}</text></svg>`;
-    root.innerHTML = `<figure class="chart">${o.title ? `<div class="ttl">${o.title}</div>` : ""}${s}${o.caption ? `<figcaption>${o.caption}</figcaption>` : ""}</figure>`;
-    root.querySelectorAll("rect[data-i]").forEach(r => {
-      r.addEventListener("mousemove", ev => { const i = +r.dataset.i, j = +r.dataset.j; showTip(`${o.yLabel || "row"}: <b>${(o.rowLabels || [])[i] ?? i}</b><br>${o.xLabel || "col"}: <b>${(o.colLabels || [])[j] ?? j}</b><br>value: <b>${fmt(o.matrix[i][j])}</b>`, ev); });
-      r.addEventListener("mouseleave", hideTip);
-    });
-  };
-
-  // theme toggle (respects OS setting until the reader chooses)
-  H.themeToggle = function () {
-    const b = H.el("button", { class: "ghost theme-toggle", "aria-label": "Toggle dark mode" }, "◐");
-    b.onclick = () => {
-      const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
-      document.dispatchEvent(new Event("themechange"));
-    };
-    document.body.appendChild(b);
-  };
-  // show the exact source of running functions (so displayed code == executed code)
-  H.showSource = function (target, fns) {
-    const t = typeof target === "string" ? H.$(target) : target;
-    t.innerHTML = "<pre><code>" + fns.map(f => f.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;")).join("\n\n") + "</code></pre>";
-  };
-})();
-</script>
-<script>
-"use strict";
-let SIM = null;
-const par = () => ({ model: H.$("#model").value, p: +H.$("#p").value, n: Math.max(10, +H.$("#n").value | 0), m: Math.max(10, +H.$("#m").value | 0), seed: +H.$("#seed").value | 0 });
-const moments = q => q.model === "rad" ? { mu: 0, s2: 1, rho: 1, a: -1, b: 1 } : { mu: q.p, s2: q.p * (1 - q.p), rho: q.p * (1 - q.p) * ((1 - q.p) ** 2 + q.p ** 2), a: 0, b: 1 };
-function step(u, q) { return q.model === "rad" ? (u() < 0.5 ? -1 : 1) : (u() < q.p ? 1 : 0); }
-// final scores of m attackers after n attempts (no path storage)
-function finals(q, n, m, u) { const S = new Float64Array(m); for (let j = 0; j < m; j++) { let s = 0; for (let i = 0; i < n; i++) s += step(u, q); S[j] = s; } return S; }
-
-function simulate() {
-  const q = par(), M = moments(q), u = H.rng(q.seed), t0 = performance.now();
-  const K = 40, every = Math.max(1, Math.floor(q.n / 400)), paths = [], S = new Float64Array(q.m);
-  for (let j = 0; j < q.m; j++) {
-    let s = 0; const path = [];
-    for (let i = 1; i <= q.n; i++) { s += step(u, q); if (j < K && (i % every === 0 || i === 1)) path.push([i, s]); }
-    S[j] = s; if (j < K) paths.push(path);
-  }
-  SIM = { q, M, S, paths };
-  const lin = (f, name, col, dash) => ({ name, type: "line", noTip: false, color: col, dash, width: 1.5, data: Array.from({ length: 200 }, (_, t) => { const k = Math.max(1, Math.round((t + 1) * q.n / 200)); return [k, f(k)]; }) });
-  const tr = (fn) => paths.map((p, j) => ({ name: j === 0 ? `trajectories (first ${K} attackers)` : undefined, type: "line", data: p.map(([k, s]) => [k, fn(k, s)]), color: "var(--s1)", width: 1, opacity: 0.35, noTip: true }));
-  H.chart("#trS", { title: "Total score S_k", height: 300, series: [...tr((k, s) => s), lin(k => k * M.mu, "mean kμ", "var(--text-primary)"), lin(k => k * M.mu + 2 * Math.sqrt(k * M.s2), "kμ ± 2σ√k", "var(--s2)", "6 4"), lin(k => k * M.mu - 2 * Math.sqrt(k * M.s2), undefined, "var(--s2)", "6 4")], x: { label: "systems attempted k" }, y: { label: "S_k" }, table: false });
-  H.chart("#trA", { title: "Average score S_k / k (LLN)", height: 260, series: [...tr((k, s) => s / k), lin(k => M.mu + 2 * Math.sqrt(M.s2 / k), "μ ± 2σ/√k", "var(--s2)", "6 4"), lin(k => M.mu - 2 * Math.sqrt(M.s2 / k), undefined, "var(--s2)", "6 4")], x: { label: "k" }, y: { label: "S_k / k", min: M.mu - 1, max: M.mu + 1 }, hlines: [{ v: M.mu, label: "μ" }], table: false });
-  H.chart("#trN", { title: q.model === "rad" ? "Normalised score S_k / √k (CLT scale)" : "Centred normalised (S_k − kp) / √k", height: 260, series: [...tr((k, s) => (s - k * M.mu) / Math.sqrt(k)), lin(k => 2 * Math.sqrt(M.s2), "±2σ", "var(--s2)", "6 4"), lin(k => -2 * Math.sqrt(M.s2), undefined, "var(--s2)", "6 4")], x: { label: "k" }, y: { label: "normalised score", min: -4 * Math.sqrt(M.s2), max: 4 * Math.sqrt(M.s2) }, table: false });
-  H.$("#trT").innerHTML = `The fan of total scores widens like \\(\\sqrt k\\), the averages collapse onto \\(\\mu = ${H.fmt(M.mu, 3)}\\), and the normalised paths keep wandering inside a band of constant width without settling. Each normalisation removes a different power of \\(k\\).`;
-  // histograms
-  const Sa = Array.from(S), A = Sa.map(s => s / q.n), Z = Sa.map(s => (s - q.n * M.mu) / Math.sqrt(q.n));
-  // bins aligned to the lattice of S_n (spacing 2 for ±1 steps, 1 for 0/1 steps), so every bin holds the same number of lattice points
-  const latt = q.model === "rad" ? 2 : 1, anchorS = q.model === "rad" ? (q.n % 2) : 0;
-  const hist = (id, data, title, mean, sd, xl, col, scale, shift) => {
-    const st = latt * scale, a0 = (anchorS - shift) * scale, w = st * Math.max(1, Math.ceil(9 * sd / 40 / st));
-    const lo = a0 + st * Math.floor((mean - 4.5 * sd - a0) / st) - st / 2, nb = Math.ceil(9 * sd / w) + 1, hi = lo + nb * w, h = H.hist(data, nb, lo, hi);
-    H.chart(id, { title, height: 230, series: [{ name: "simulated", type: "hist", data: h.bins.map(b => [b[0], b[1], b[2] / data.length / h.w]), color: col }, { name: "normal approx.", type: "line", data: Array.from({ length: 121 }, (_, t) => { const x = lo + t * (hi - lo) / 120; return [x, H.normPdf((x - mean) / sd) / sd]; }), color: "var(--text-primary)", dash: "5 4", width: 1.5 }], x: { label: xl }, y: { label: "density" }, table: false });
-  };
-  const sdS = Math.sqrt(q.n * M.s2);
-  hist("#hS", Sa, "S_n", q.n * M.mu, sdS, "S_n", "var(--s1)", 1, 0);
-  hist("#hA", A, "S_n / n", M.mu, sdS / q.n, "S_n / n", "var(--s3)", 1 / q.n, 0);
-  hist("#hN", Z, q.model === "rad" ? "S_n / √n" : "(S_n − np) / √n", 0, Math.sqrt(M.s2), "normalised", "var(--s2)", 1 / Math.sqrt(q.n), q.n * M.mu);
-  H.table("#momTab", ["quantity", "empirical mean", "theoretical mean", "empirical variance", "theoretical variance"], [
-    ["S_n", H.fmt(H.mean(Sa), 3), H.fmt(q.n * M.mu, 3), H.fmt(H.variance(Sa), 3), H.fmt(q.n * M.s2, 3)],
-    ["S_n / n", H.fmt(H.mean(A), 5), H.fmt(M.mu, 5), H.fmt(H.variance(A), 7), H.fmt(M.s2 / q.n, 7)],
-    [q.model === "rad" ? "S_n / √n" : "S_n / √n (uncentred)", H.fmt(H.mean(Sa.map(s => s / Math.sqrt(q.n))), 4), H.fmt(Math.sqrt(q.n) * M.mu, 4), H.fmt(H.variance(Sa.map(s => s / Math.sqrt(q.n))), 4), H.fmt(M.s2, 4)]], { leftCols: [0] });
-  H.$("#info").textContent = `${(q.n * q.m).toLocaleString("en")} attempts simulated in ${H.fmt(performance.now() - t0, 0)} ms`;
-  study();
-  if (window.__mathOK) renderMathInElement(H.$("#trT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
-}
-
-let STUDY = null;
-function study() {
-  const q = SIM.q, M = SIM.M, ns = [10, 30, 100, 300, 1000, 3000, 10000], u = H.rng(q.seed + 1), m = Math.min(q.m, 2000);
-  const res = ns.map(n => { const S = Array.from(finals(q, n, m, u)); return { n, S }; });
-  STUDY = { ns, res, m };
-  const vS = res.map(r => H.variance(r.S)), vA = res.map(r => H.variance(r.S.map(s => s / r.n))), vN = res.map(r => H.variance(r.S.map(s => s / Math.sqrt(r.n))));
-  const L = Math.log10;
-  H.chart("#varChart", { title: `Empirical variance vs n (log–log, ${m} attackers per n); dashed = theory`, height: 300, series: [
-    { name: "Var(S_n)", type: "line", data: ns.map((n, i) => [L(n), L(vS[i])]), color: "var(--s1)" }, { name: "theory nσ²", type: "line", data: ns.map(n => [L(n), L(n * M.s2)]), color: "var(--s1)", dash: "4 4", width: 1.2, noTip: true },
-    { name: "Var(S_n/√n)", type: "line", data: ns.map((n, i) => [L(n), L(vN[i])]), color: "var(--s2)" }, { name: "theory σ²", type: "line", data: ns.map(n => [L(n), L(M.s2)]), color: "var(--s2)", dash: "4 4", width: 1.2, noTip: true },
-    { name: "Var(S_n/n)", type: "line", data: ns.map((n, i) => [L(n), L(vA[i])]), color: "var(--s3)" }, { name: "theory σ²/n", type: "line", data: ns.map(n => [L(n), L(M.s2 / n)]), color: "var(--s3)", dash: "4 4", width: 1.2, noTip: true }],
-    x: { label: "log₁₀ n" }, y: { label: "log₁₀ variance" } });
-  const slope = v => { const x = ns.map(L), y = v.map(L), mx = H.mean(x), my = H.mean(y); let a = 0, b = 0; for (let i = 0; i < x.length; i++) { a += (x[i] - mx) * (y[i] - my); b += (x[i] - mx) ** 2; } return a / b; };
-  H.table("#varTab", ["n", "Var(S_n)", "Var(S_n/n)", "Var(S_n/√n)"], ns.map((n, i) => [n, H.fmt(vS[i], 2), H.fmt(vA[i], 6), H.fmt(vN[i], 4)]).concat([["fitted log–log slope", H.fmt(slope(vS), 3), H.fmt(slope(vA), 3), H.fmt(slope(vN), 3)]]));
-  lln(); clt(); attackers();
-}
-function lln() {
-  const q = SIM.q, M = SIM.M, eps = +H.$("#eps").value, { ns, res } = STUDY;
-  const emp = res.map(r => r.S.filter(s => Math.abs(s / r.n - M.mu) > eps).length / r.S.length);
-  const cheb = ns.map(n => Math.min(1, M.s2 / (n * eps * eps))), hoef = ns.map(n => Math.min(1, 2 * Math.exp(-2 * n * eps * eps / (M.b - M.a) ** 2)));
-  const exact = ns.map(n => 2 * (1 - H.normCdf(eps * Math.sqrt(n / M.s2))));
-  // exact binomial tail: S_n ~ Bin(n, p) (Bernoulli) or S_n = 2B − n with B ~ Bin(n, ½) (Rademacher)
-  const qb = SIM.q.model === "rad" ? 0.5 : SIM.q.p, toMean = (k, n) => SIM.q.model === "rad" ? (2 * k - n) / n : k / n;
-  const binom = ns.map(n => { let s = 0; for (let k = 0; k <= n; k++) if (Math.abs(toMean(k, n) - M.mu) > eps) s += Math.exp(H.logFact(n) - H.logFact(k) - H.logFact(n - k) + k * Math.log(qb) + (n - k) * Math.log1p(-qb)); return Math.min(1, s); });
-  const L = Math.log10;
-  H.chart("#llnChart", { title: `P(|S_n/n − μ| > ε), ε = ${eps}: simulation vs bounds`, height: 300, series: [
-    { name: "simulated", type: "line", data: ns.map((n, i) => [L(n), emp[i]]), color: "var(--s1)" }, { name: "exact (binomial)", type: "dot", data: ns.map((n, i) => [L(n), binom[i]]), color: "var(--s4)", r: 4 }, { name: "CLT approximation 2(1−Φ(ε√n/σ))", type: "line", data: ns.map((n, i) => [L(n), exact[i]]), color: "var(--s3)", dash: "2 3" },
-    { name: "Chebyshev σ²/(nε²)", type: "line", data: ns.map((n, i) => [L(n), cheb[i]]), color: "var(--s2)", dash: "6 4" }, { name: "Hoeffding", type: "line", data: ns.map((n, i) => [L(n), hoef[i]]), color: "var(--text-primary)", dash: "6 4" }],
-    x: { label: "log₁₀ n" }, y: { label: "probability", min: 0, max: 1 } });
-  H.$("#llnT").innerHTML = `The simulated exceedance probability falls to 0 as \\(n\\) grows: convergence in probability. Chebyshev is valid but loose (polynomial decay). Hoeffding decays exponentially and becomes the useful bound for large \\(n\\). The exact binomial probabilities (dots) match the simulation, and the CLT approximation tracks both closely. At \\(n = 10000\\) the simulated probability is ${H.fmt(emp[emp.length - 1], 4)}.`;
-  if (window.__mathOK) renderMathInElement(H.$("#llnT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
-}
-function clt() {
-  const M = SIM.M, { ns, res, m } = STUDY;
-  const ks = res.map(r => H.ks(r.S.map(s => (s - r.n * M.mu) / Math.sqrt(r.n * M.s2)), H.normCdf));
-  const be = ns.map(n => 0.4748 * M.rho / (M.s2 ** 1.5 * Math.sqrt(n))), noise = 1.36 / Math.sqrt(m);
-  const L = Math.log10;
-  H.chart("#ksChart", { title: "KS distance to N(0,1) of the standardised score", height: 280, series: [
-    { name: "empirical sup|F̂ − Φ|", type: "line", data: ns.map((n, i) => [L(n), ks[i].D]), color: "var(--s1)" }, { name: "Berry–Esseen bound", type: "line", data: ns.map((n, i) => [L(n), be[i]]), color: "var(--s2)", dash: "6 4" },
-    { name: `Monte Carlo noise floor (95%, m = ${m})`, type: "line", data: ns.map(n => [L(n), noise]), color: "var(--axis)", dash: "3 4", width: 1.5 }], x: { label: "log₁₀ n" }, y: { label: "KS distance", min: 0 } });
-  const r = res[4], z = r.S.map(s => (s - r.n * M.mu) / Math.sqrt(r.n * M.s2)).sort((a, b) => a - b), probs = Array.from({ length: 199 }, (_, i) => (i + 1) / 200);
-  const inv = pr => { let lo = -8, hi = 8; for (let t = 0; t < 60; t++) { const mid = (lo + hi) / 2; if (H.normCdf(mid) < pr) lo = mid; else hi = mid; } return (lo + hi) / 2; };
-  H.chart("#qq", { title: `Normal QQ-plot, n = ${r.n}`, height: 280, series: [{ name: "quantiles", type: "dot", data: probs.map(pr => [inv(pr), H.quantile(z, pr)]), color: "var(--s1)", r: 3 }, { name: "y = x", type: "line", data: [[-3, -3], [3, 3]], color: "var(--text-primary)", dash: "5 4", width: 1.2 }], x: { label: "N(0,1) quantile" }, y: { label: "sample quantile" } });
-  H.$("#cltT").innerHTML = `KS p-values (H₀: standard normal) by n: ${ns.map((n, i) => `n=${n}: ${H.p(ks[i].p)}`).join(", ")}. ` +
-    `For small \\(n\\) the normal approximation is rejected. The reason is discreteness: \\(S_n\\) lives on a lattice with spacing ${SIM.q.model === "rad" ? 2 : 1}, so the standardised CDF is a staircase with jumps of order \\(1/\\sqrt n\\), and no continuous law can fit it closer than that. Berry–Esseen states exactly this \\(n^{-1/2}\\) rate. Once the staircase is finer than the Monte Carlo resolution \\(\\approx 1.36/\\sqrt m\\), the KS test can no longer tell the simulation from \\(\\mathcal N(0,1)\\). Note the CLT is a statement about the <em>distribution across attackers</em>; the single paths in §2 never converge.`;
-  if (window.__mathOK) renderMathInElement(H.$("#cltT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
-}
-function attackers() {
-  const q = SIM.q, M = SIM.M, n = 1000, u = H.rng(q.seed + 7), ms = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000], R = 25;
-  const meanMax = ms.map(m => { let acc = 0; for (let r = 0; r < R; r++) { let best = -Infinity; const S = finals(q, n, m, u); for (const s of S) best = Math.max(best, (s - n * M.mu) / Math.sqrt(n * M.s2)); acc += best; } return acc / R; });
-  H.chart("#maxChart", { title: `Best attacker among m: E[max standardised score], n = ${n}`, height: 260, series: [
-    { name: "simulated", type: "line", data: ms.map((m, i) => [Math.log10(m), meanMax[i]]), color: "var(--s1)" }, { name: "√(2 ln m)", type: "line", data: ms.map(m => [Math.log10(m), Math.sqrt(2 * Math.log(m))]), color: "var(--s2)", dash: "6 4" }],
-    x: { label: "log₁₀ m (number of attackers)" }, y: { label: "max of (S_n − nμ)/(σ√n)" } });
-  const mm = [10, 100, 1000], T = 3 * Math.sqrt(n * M.s2);
-  H.chart("#aggChart", { title: `P(at least one attacker exceeds nμ + 3σ√n), n = ${n}`, height: 260, series: [{ name: "1 − (1 − q)^m, q = 1 − Φ(3)", type: "line", data: Array.from({ length: 41 }, (_, i) => { const m = 10 ** (i / 10); return [i / 10, 1 - (1 - (1 - H.normCdf(3))) ** m]; }), color: "var(--s3)" }], x: { label: "log₁₀ m" }, y: { label: "probability", min: 0, max: 1 } });
-  // system view: a system counts as compromised if at least one of the m attackers succeeds on it (Bernoulli: X = 1)
-  const pc = q.model === "rad" ? 0.5 : q.p, nsys = 1000, mlist = [1, 2, 3, 5, 8, 12, 20, 30, 50], uc = H.rng(q.seed + 11);
-  const cov = mlist.map(m => { let hit = 0; for (let i = 0; i < nsys; i++) { let any = false; for (let j = 0; j < m && !any; j++) any = uc() < pc; if (any) hit++; } return hit / nsys; });
-  H.chart("#coverChart", { title: `Share of ${nsys} systems compromised by at least one of m attackers (per-attempt success ${pc})`, height: 240, series: [{ name: "simulated", type: "dot", data: mlist.map((m, i) => [m, cov[i]]), color: "var(--s1)", r: 4 }, { name: "1 − (1 − p)^m", type: "line", data: Array.from({ length: 50 }, (_, i) => [i + 1, 1 - (1 - pc) ** (i + 1)]), color: "var(--text-primary)", dash: "5 4", width: 1.5 }], x: { label: "number of attackers m" }, y: { label: "share compromised", min: 0, max: 1 } });
-  H.$("#mT").innerHTML = `<b>System view.</b> Each system survives all \\(m\\) independent attackers with probability \\((1-p)^m\\), so the compromised share \\(1-(1-p)^m\\) saturates exponentially fast in \\(m\\). With p = ${pc}, ${Math.ceil(Math.log(0.05) / Math.log(1 - pc))} attackers already compromise 95% of the systems. Defence must lower \\(p\\) per attempt, since it cannot rely on few attackers. ` + `With \\(n\\) fixed, adding attackers does not make any attacker stronger, but the <em>maximum</em> grows like \\(\\sqrt{2\\ln m}\\) standard deviations. A 3σ outlier, rare for one attacker (probability ${H.fmt(1 - H.normCdf(3), 5)}), becomes almost certain with a few thousand. Aggregated over all attackers, the total number of compromises \\(T = \\sum_j S_n^{(j)}\\) has mean \\(nm\\mu\\) and standard deviation \\(\\sigma\\sqrt{nm}\\). Its relative error \\(\\sigma/(\\mu\\sqrt{nm})\\) shrinks with both \\(n\\) and \\(m\\), so system-wide incident counts are highly predictable while individual attackers are not.`;
-  if (window.__mathOK) renderMathInElement(H.$("#mT"), { delimiters: [{ left: "\\(", right: "\\)", display: false }] });
-}
-H.$("#go").onclick = simulate; H.$("#epsGo").onclick = lln; H.$("#model").onchange = simulate;
-H.themeToggle(); simulate();
-</script>
-</body></html>
+<footer class="footer">
+<div class="refs">References: W. Feller, <em>An Introduction to Probability Theory and Its Applications</em>, Vol. I, ch. III & X · P. Billingsley, <em>Probability and Measure</em>, §6, §27 · I. Shevtsova (2011), Berry–Esseen constant 0.4748 · W. Hoeffding (1963), JASA 58.</div>
+<nav class="pager" aria-label="Homework navigation">
+  <a class="prev" href="../02/" rel="prev"><small>← Previous · Homework 2</small>Toy EC-ElGamal, Caesar cipher, statistical cryptanalysis, restricted-key attacks</a>
+  <a class="home" href="../../">All homework</a>
+  <a class="next" href="../04/" rel="next"><small>Next · Homework 4 →</small>Welford&#x27;s recurrences (4.1); sampling mean and variance (4.2)</a>
+</nav>
+</footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,2 @@
+/* Homework 8 — page-specific styles (shared styles: assets/css/site.css) */
+textarea{width:100%;font:400 .85rem/1.4 var(--mono);background:var(--surface-2);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;padding:.5rem}
